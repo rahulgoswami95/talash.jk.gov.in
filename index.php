@@ -20,8 +20,6 @@
  * @license       http://www.opensource.org/licenses/mit-license.php MIT License
  */
 
-//check for deployment again again
-
 /**
  *  Get CakePHP's root directory
  */
