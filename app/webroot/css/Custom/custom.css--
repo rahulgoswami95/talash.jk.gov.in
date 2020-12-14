@@ -1,0 +1,41 @@
+/*
+Custom CSS
+*/
+
+.table tr td {
+    white-space: nowrap;
+}
+
+.stepy-header li div:after {
+    content: '' !important;
+}
+
+.stepy-header li div {
+    border-color: #eeeeee;
+    background-color: #fff;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.stepy-header li:before, .stepy-header li:after {
+    background-color: #f5f5f5 !important;
+    top: 39px;
+}
+
+.stepy-header li.active div {
+    cursor: auto;
+    border-color: #00bcd4;
+    background-color: #fff;
+    color: #00bcd4;
+}
+
+.stepy-header li.validated div {
+    border-color: #00bcd4;
+    background-color: #00bcd4;
+    color: #fff;
+}
+
+.stepy-header li.active:before, .stepy-header li.validated:before, .stepy-header li.validated:after {
+    background-color: #00bcd4 !important;
+    top: 39px;
+}

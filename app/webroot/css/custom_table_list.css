@@ -1,0 +1,177 @@
+#user_fe, #zone-fetching-error, #municipal-corporation-fetching-error {
+    display: none;
+}
+
+#monthly_receipt_date, #monthly_client_details_section, #bank_ref_no_section, #regular_client, #monthly_bill_section1, #monthly_bill_section2, #monthly_billing_copy, #monthly_billing_case_information {
+    display: none;
+}
+
+#client_area-error, #party_area-error, #billing_office-error, #firing_agency-error, #case_type-error, #site_zone-error, #site_area-error, #refer_case_number-error, #document_title-error, #file-error, #case_zone-error, #case_area-error {
+    display: none;
+}
+
+#search_criteria_value {
+    display: none;
+}
+
+#locality_suggestions {
+    display: none;
+}
+
+.p-info ul {
+    vertical-align: top;
+}
+
+.page-header .leftside-header .logo img {
+    width: auto !important;
+}
+
+html.accounts .logo img {
+    width: auto !important;
+}
+
+.modal-dialog {
+    margin: 30px auto !important;
+}
+
+.panel {
+    margin-bottom: 10px !important;
+}
+
+.form-group {
+    margin-bottom: 10px !important;
+}
+
+.content .content-header ul.breadcrumbs {
+    line-height: 30px !important;
+}
+
+.content .content-header ul.breadcrumbs li {
+    font-size: 12px !important;
+}
+
+.content-header {
+    height: 30px !important;
+}
+@media only screen and (min-width: 768px) {
+    .content {
+        margin-top: 0px !important;
+        padding: 0px 20px !important;
+    }
+}
+
+
+.left-sidebar .left-sidebar-header .left-sidebar-toggle {
+    display: none;
+}
+
+.left-sidebar .left-sidebar-header {
+    height: 30px !important;
+}
+
+.left-sidebar .left-sidebar-header .left-sidebar-title {
+    padding: 5px 10px;
+}
+
+table.dataTable.nowrap th, table.dataTable.nowrap td {
+    padding: 12px;
+}
+
+table.case_list tr th, table.case_list tr td {
+    font-size: 10px;
+}
+
+#coordinator-submit-modal, #site-visit-submit-modal, #legal-submit-modal, #audit-submit-modal {
+    display: none;
+}
+
+#type_of_document_other {
+    display: none;
+}
+
+label {
+    margin-bottom: 0px !important;
+}
+
+#timeline-hover-scroll {
+    max-height: 1400px; 
+    overflow-y: hidden;
+}
+
+#timeline-hover-scroll:hover {
+    overflow-y: scroll !important;
+}
+
+#timeline-hover-scroll::-webkit-scrollbar-track
+{
+	-webkit-box-shadow: inset 0 0 6px #006ac3;
+	background-color: #F5F5F5;
+}
+
+#timeline-hover-scroll::-webkit-scrollbar
+{
+	width: 5px;
+	background-color: #F5F5F5;
+}
+
+#timeline-hover-scroll::-webkit-scrollbar-thumb
+{
+	background-color: #006ac3;
+	border: 1px solid #006ac3;
+}
+
+#additional_legal_check_form, #remove_legal_form, #remove_floor, #remove_remark, #remove_builder_floor {
+    display: none;
+}
+
+#accordion_group12, #accordion_group13 {
+    display: none;
+}
+
+.table_list_count label {
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.table_list_count select {
+    display: inline-block;
+    width: 75px;
+}
+
+.table_entries {
+    padding-top: 8px;
+    white-space: nowrap;
+}
+
+.table_pagination {
+    margin: 0;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.table_pagination ul.pagination {
+    margin: 2px 0;
+    white-space: nowrap;
+}
+
+@media only screen and (min-width: 1258px) {
+    .form-wizard.wizard-icons .tab-steps ul {
+        height: auto !important;
+    }
+}
+
+@media only screen and (max-width: 1258px) {
+
+    .form-wizard.wizard-scroll-tabs .tab-steps ul, .form-wizard.wizard-arrows .tab-steps ul, .form-wizard.wizard-icons .tab-steps ul {
+        display: block !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+    }
+}
+
+.custom_logo {
+    font-size: 1.35rem;
+    font-weight: bold;
+    padding: 14px;
+}

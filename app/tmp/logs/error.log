@@ -1,0 +1,1178 @@
+2020-11-30 10:23:02 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-11-30 10:27:11 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-11-30 10:27:12 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-11-30 10:27:27 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-11-30 10:27:27 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-11-30 10:27:46 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:28:22 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:28:30 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:28:56 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:29:11 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:29:12 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:30:27 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:30:30 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:30:40 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:30:47 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:31:02 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:31:06 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:31:16 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:34:24 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:35:08 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:35:42 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:35:54 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:35:59 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:36:10 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:36:32 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:37:14 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:37:24 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:37:40 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:38:36 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:39:19 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:40:00 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:40:30 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:41:05 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:41:34 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:41:45 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:41:47 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:41:50 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:42:37 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:42:39 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:42:47 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:43:57 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:44:07 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:44:25 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:44:33 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:45:22 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:46:02 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:46:04 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:46:28 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:52:37 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:52:51 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:53:44 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:53:52 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:56:42 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:56:47 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:56:50 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:57:03 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:57:27 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:57:31 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 08:57:33 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 09:06:54 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 09:06:56 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 09:10:38 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/css/Icons/Icomoon/styles.css
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 09:18:01 Error: [PDOException] SQLSTATE[HY000]: General error: 1364 Field 'ohd_assembly_id' doesn't have a default value
+Request URL: /oosc-prototype/api/postSurveyDetails
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('INSERT INTO `oo...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1019): DboSource->execute('INSERT INTO `oo...')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1933): DboSource->create(Object(OoscHouseholdTempDetail), Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1751): Model->_doSave(Array, Array)
+#5 C:\wamp64\www\oosc-prototype\app\Model\OoscHouseholdTempDetail.php(558): Model->save(Array)
+#6 C:\wamp64\www\oosc-prototype\app\Controller\ApiController.php(2669): OoscHouseholdTempDetail->insertDetails('2', '20021202901', Array, '2020')
+#7 [internal function]: ApiController->postSurveyDetails()
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(ApiController), Array)
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(ApiController), Object(CakeRequest))
+#11 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#12 {main}
+2020-12-01 09:26:59 Error: [PDOException] SQLSTATE[HY000]: General error: 1364 Field 'ohd_assembly_id' doesn't have a default value
+Request URL: /oosc-prototype/api/postSurveyDetails
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('INSERT INTO `oo...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1019): DboSource->execute('INSERT INTO `oo...')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1933): DboSource->create(Object(OoscHouseholdTempDetail), Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1751): Model->_doSave(Array, Array)
+#5 C:\wamp64\www\oosc-prototype\app\Model\OoscHouseholdTempDetail.php(558): Model->save(Array)
+#6 C:\wamp64\www\oosc-prototype\app\Controller\ApiController.php(2669): OoscHouseholdTempDetail->insertDetails('2', '20021202901', Array, '2020')
+#7 [internal function]: ApiController->postSurveyDetails()
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(ApiController), Array)
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(ApiController), Object(CakeRequest))
+#11 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#12 {main}
+2020-12-01 09:44:13 Error: [PDOException] SQLSTATE[HY000]: General error: 1364 Field 'ohd_total_members' doesn't have a default value
+Request URL: /oosc-prototype/api/postSurveyDetails
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('INSERT INTO `oo...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1019): DboSource->execute('INSERT INTO `oo...')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1933): DboSource->create(Object(OoscHouseholdTempDetail), Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1751): Model->_doSave(Array, Array)
+#5 C:\wamp64\www\oosc-prototype\app\Model\OoscHouseholdTempDetail.php(558): Model->save(Array)
+#6 C:\wamp64\www\oosc-prototype\app\Controller\ApiController.php(2669): OoscHouseholdTempDetail->insertDetails('2', '20021202901', Array, '2020')
+#7 [internal function]: ApiController->postSurveyDetails()
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(ApiController), Array)
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(ApiController), Object(CakeRequest))
+#11 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#12 {main}
+2020-12-01 09:56:44 Error: [PDOException] SQLSTATE[HY000]: General error: 1364 Field 'ohd_migration_category' doesn't have a default value
+Request URL: /oosc-prototype/api/postSurveyDetails
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('INSERT INTO `oo...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1019): DboSource->execute('INSERT INTO `oo...')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1933): DboSource->create(Object(OoscHouseholdTempDetail), Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1751): Model->_doSave(Array, Array)
+#5 C:\wamp64\www\oosc-prototype\app\Model\OoscHouseholdTempDetail.php(558): Model->save(Array)
+#6 C:\wamp64\www\oosc-prototype\app\Controller\ApiController.php(2669): OoscHouseholdTempDetail->insertDetails('2', '20021202901', Array, '2020')
+#7 [internal function]: ApiController->postSurveyDetails()
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(ApiController), Array)
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(ApiController), Object(CakeRequest))
+#11 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#12 {main}
+2020-12-01 12:01:12 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-01 12:19:26 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-02 04:04:26 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-02 07:32:26 Error: [PDOException] SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'oa_id' at row 1
+Request URL: /oosc-prototype/systems/addAssembly
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('INSERT INTO `oo...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1019): DboSource->execute('INSERT INTO `oo...')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1933): DboSource->create(Object(OoscAssembly), Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1751): Model->_doSave(Array, Array)
+#5 C:\wamp64\www\oosc-prototype\app\Controller\SystemsController.php(849): Model->save(Array)
+#6 [internal function]: SystemsController->addAssembly()
+#7 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2020-12-02 07:33:11 Error: [Error] Call to a member function checkRecordExists() on null
+Request URL: /oosc-prototype/systems/addAssembly
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly()
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 07:35:41 Error: [PDOException] SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'getAssembly' at line 1
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('getAssembly', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(664): DboSource->execute('getAssembly', Array, Array)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(607): DboSource->fetchAll('getAssembly', Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(827): DboSource->query('getAssembly', Array, Object(OoscAssembly))
+#5 C:\wamp64\www\oosc-prototype\app\Controller\SystemsController.php(770): Model->__call('getAssembly', Array)
+#6 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#7 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2020-12-02 07:38:15 Error: [PDOException] SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'getAssembly' at line 1
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('getAssembly', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(664): DboSource->execute('getAssembly', Array, Array)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(607): DboSource->fetchAll('getAssembly', Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(827): DboSource->query('getAssembly', Array, Object(OoscAssembly))
+#5 C:\wamp64\www\oosc-prototype\app\Controller\SystemsController.php(770): Model->__call('getAssembly', Array)
+#6 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#7 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2020-12-02 07:43:48 Error: [PDOException] SQLSTATE[42S22]: Column not found: 1054 Unknown column 'oa_status' in 'where clause'
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('SELECT `OoscDis...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(664): DboSource->execute('SELECT `OoscDis...', Array, Array)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1113): DboSource->fetchAll('SELECT `OoscDis...', Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(3031): DboSource->read(Object(OoscDistrict), Array)
+#5 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(3003): Model->_readDataSource('all', Array)
+#6 C:\wamp64\www\oosc-prototype\app\Model\OoscDistrict.php(89): Model->find('all', Array)
+#7 C:\wamp64\www\oosc-prototype\app\Controller\SystemsController.php(752): OoscDistrict->getDistrictList(1, 'assembly', '2013005')
+#8 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#10 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#11 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#12 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#13 {main}
+2020-12-02 07:45:55 Error: [PDOException] SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'getAssembly' at line 1
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('getAssembly', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(664): DboSource->execute('getAssembly', Array, Array)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(607): DboSource->fetchAll('getAssembly', Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(827): DboSource->query('getAssembly', Array, Object(OoscAssembly))
+#5 C:\wamp64\www\oosc-prototype\app\Controller\SystemsController.php(770): Model->__call('getAssembly', Array)
+#6 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#7 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2020-12-02 07:46:17 Error: [PDOException] SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'getAssembly' at line 1
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('getAssembly', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(664): DboSource->execute('getAssembly', Array, Array)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(607): DboSource->fetchAll('getAssembly', Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(827): DboSource->query('getAssembly', Array, Object(OoscAssembly))
+#5 C:\wamp64\www\oosc-prototype\app\Controller\SystemsController.php(770): Model->__call('getAssembly', Array)
+#6 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#7 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2020-12-02 07:52:48 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 07:52:54 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 07:57:22 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 07:57:24 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 07:57:25 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 07:57:25 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 07:57:26 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 07:59:33 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 08:00:53 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 08:00:55 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 08:00:55 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 08:00:56 Error: [Error] Call to a member function getAssemblyDetails() on null
+Request URL: /oosc-prototype/systems/addAssembly/edit/2013005
+Stack Trace:
+#0 [internal function]: SystemsController->addAssembly('edit', '2013005')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#4 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#5 {main}
+2020-12-02 10:29:58 Error: [ParseError] syntax error, unexpected ''onchange'' (T_CONSTANT_ENCAPSED_STRING), expecting ')'
+Request URL: /oosc-prototype/systems/panchayatList
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(933): View->_evaluate('C:\\wamp64\\www\\o...', Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(473): View->_render('C:\\wamp64\\www\\o...')
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(963): View->render(NULL, NULL)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(200): Controller->render()
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#5 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#6 {main}
+2020-12-03 10:42:04 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-03 13:27:13 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-03 14:26:03 Error: [PDOException] SQLSTATE[HY000]: General error: 1364 Field 'ov_assembly_id' doesn't have a default value
+Request URL: /oosc-prototype/systems/addVillage
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('INSERT INTO `oo...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1019): DboSource->execute('INSERT INTO `oo...')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1933): DboSource->create(Object(OoscVillage), Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1751): Model->_doSave(Array, Array)
+#5 C:\wamp64\www\oosc-prototype\app\Controller\SystemsController.php(1938): Model->save(Array)
+#6 [internal function]: SystemsController->addVillage()
+#7 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2020-12-03 16:42:51 Error: [PDOException] SQLSTATE[HY000]: General error: 1364 Field 'oh_assembly_id' doesn't have a default value
+Request URL: /oosc-prototype/systems/addHabitation
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('INSERT INTO `oo...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1019): DboSource->execute('INSERT INTO `oo...')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1933): DboSource->create(Object(OoscHabitation), Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1751): Model->_doSave(Array, Array)
+#5 C:\wamp64\www\oosc-prototype\app\Controller\SystemsController.php(2348): Model->save(Array)
+#6 [internal function]: SystemsController->addHabitation()
+#7 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(SystemsController), Array)
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SystemsController), Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2020-12-04 10:38:39 Error: [ParseError] syntax error, unexpected '{'
+Request URL: /oosc-prototype/survey/addChildrenInformation/edit/25
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(933): View->_evaluate('C:\\wamp64\\www\\o...', Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(473): View->_render('C:\\wamp64\\www\\o...')
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(963): View->render(NULL, NULL)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(200): Controller->render()
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SurveyController), Object(CakeRequest))
+#5 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#6 {main}
+2020-12-04 10:39:07 Error: [ParseError] syntax error, unexpected '{'
+Request URL: /oosc-prototype/survey/addChildrenInformation/edit/25
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(933): View->_evaluate('C:\\wamp64\\www\\o...', Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(473): View->_render('C:\\wamp64\\www\\o...')
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(963): View->render(NULL, NULL)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(200): Controller->render()
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SurveyController), Object(CakeRequest))
+#5 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#6 {main}
+2020-12-04 10:39:09 Error: [ParseError] syntax error, unexpected '{'
+Request URL: /oosc-prototype/survey/addChildrenInformation/edit/25
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(933): View->_evaluate('C:\\wamp64\\www\\o...', Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(473): View->_render('C:\\wamp64\\www\\o...')
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(963): View->render(NULL, NULL)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(200): Controller->render()
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SurveyController), Object(CakeRequest))
+#5 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#6 {main}
+2020-12-04 10:39:51 Error: [ParseError] syntax error, unexpected '{'
+Request URL: /oosc-prototype/survey/addChildrenInformation/edit/25
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(933): View->_evaluate('C:\\wamp64\\www\\o...', Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(473): View->_render('C:\\wamp64\\www\\o...')
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(963): View->render(NULL, NULL)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(200): Controller->render()
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SurveyController), Object(CakeRequest))
+#5 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#6 {main}
+2020-12-04 10:39:52 Error: [ParseError] syntax error, unexpected '{'
+Request URL: /oosc-prototype/survey/addChildrenInformation/edit/25
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(933): View->_evaluate('C:\\wamp64\\www\\o...', Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(473): View->_render('C:\\wamp64\\www\\o...')
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(963): View->render(NULL, NULL)
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(200): Controller->render()
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SurveyController), Object(CakeRequest))
+#5 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#6 {main}
+2020-12-05 08:08:45 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-05 08:27:33 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-05 08:27:55 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-05 08:28:56 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-05 08:28:58 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-05 08:35:28 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-05 08:48:13 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-05 08:56:44 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-10 12:18:35 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-11 08:20:06 Error: [PDOException] SQLSTATE[HY000]: General error: 1364 Field 'ohd_surveyor_designation' doesn't have a default value
+Request URL: /oosc-prototype/api/postSurveyDetails
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('INSERT INTO `oo...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1019): DboSource->execute('INSERT INTO `oo...')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1933): DboSource->create(Object(OoscHouseholdTempDetail), Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1751): Model->_doSave(Array, Array)
+#5 C:\wamp64\www\oosc-prototype\app\Model\OoscHouseholdTempDetail.php(561): Model->save(Array)
+#6 C:\wamp64\www\oosc-prototype\app\Controller\ApiController.php(2681): OoscHouseholdTempDetail->insertDetails('2', '20021202901', Array, '2020')
+#7 [internal function]: ApiController->postSurveyDetails()
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(ApiController), Array)
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(ApiController), Object(CakeRequest))
+#11 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#12 {main}
+2020-12-11 08:23:03 Error: [PDOException] SQLSTATE[HY000]: General error: 1364 Field 'ohd_surveyor_designation' doesn't have a default value
+Request URL: /oosc-prototype/api/postSurveyDetails
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('INSERT INTO `oo...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1019): DboSource->execute('INSERT INTO `oo...')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1933): DboSource->create(Object(OoscHouseholdTempDetail), Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1751): Model->_doSave(Array, Array)
+#5 C:\wamp64\www\oosc-prototype\app\Model\OoscHouseholdTempDetail.php(561): Model->save(Array)
+#6 C:\wamp64\www\oosc-prototype\app\Controller\ApiController.php(2681): OoscHouseholdTempDetail->insertDetails('2', '20021202901', Array, '2020')
+#7 [internal function]: ApiController->postSurveyDetails()
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(ApiController), Array)
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(ApiController), Object(CakeRequest))
+#11 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#12 {main}
+2020-12-11 09:08:19 Error: [PDOException] SQLSTATE[22003]: Numeric value out of range: 1264 Out of range value for column 'ohd_surveyor_mobile' at row 1
+Request URL: /oosc-prototype/api/postSurveyDetails
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(461): PDOStatement->execute(Array)
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(427): DboSource->_execute('INSERT INTO `oo...', Array)
+#2 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Datasource\DboSource.php(1019): DboSource->execute('INSERT INTO `oo...')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1933): DboSource->create(Object(OoscHouseholdTempDetail), Array, Array)
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\Model\Model.php(1751): Model->_doSave(Array, Array)
+#5 C:\wamp64\www\oosc-prototype\app\Model\OoscHouseholdTempDetail.php(564): Model->save(Array)
+#6 C:\wamp64\www\oosc-prototype\app\Controller\ApiController.php(2681): OoscHouseholdTempDetail->insertDetails('2', '20021202901', Array, '2020')
+#7 [internal function]: ApiController->postSurveyDetails()
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(491): ReflectionMethod->invokeArgs(Object(ApiController), Array)
+#9 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#10 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(ApiController), Object(CakeRequest))
+#11 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#12 {main}
+2020-12-11 10:23:20 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-11 10:23:29 Error: [MissingActionException] Action SurveyController::childrenList]() could not be found.
+Exception Attributes: array (
+  'controller' => 'SurveyController',
+  'action' => 'childrenList]',
+)
+Request URL: /oosc-prototype/survey/childrenList]
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SurveyController), Object(CakeRequest))
+#2 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2020-12-11 18:23:42 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-12 06:33:59 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-14 06:41:05 Error: [MissingHelperException] Helper class UrlHelper could not be found.
+Exception Attributes: array (
+  'class' => 'UrlHelper',
+  'plugin' => false,
+)
+Request URL: /oosc-prototype/users/login
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\lib\Cake\View\HelperCollection.php(63): HelperCollection->load('Url')
+#1 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(858): HelperCollection->__isset('Url')
+#2 C:\wamp64\www\oosc-prototype\app\View\Users\login.ctp(22): View->__get('Url')
+#3 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(971): include('C:\\wamp64\\www\\o...')
+#4 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(933): View->_evaluate('C:\\wamp64\\www\\o...', Array)
+#5 C:\wamp64\www\oosc-prototype\lib\Cake\View\View.php(473): View->_render('C:\\wamp64\\www\\o...')
+#6 C:\wamp64\www\oosc-prototype\lib\Cake\Controller\Controller.php(963): View->render(NULL, NULL)
+#7 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(200): Controller->render()
+#8 C:\wamp64\www\oosc-prototype\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(UsersController), Object(CakeRequest))
+#9 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#10 {main}
+2020-12-14 07:04:00 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-14 07:04:06 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2020-12-14 07:04:20 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /oosc-prototype/img/backgrounds/panel_bg.png
+Stack Trace:
+#0 C:\wamp64\www\oosc-prototype\app\webroot\index.php(110): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
