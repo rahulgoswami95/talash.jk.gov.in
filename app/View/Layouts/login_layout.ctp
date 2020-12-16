@@ -36,7 +36,7 @@ echo $this->fetch('css');
         <!-- Main navbar -->
         <div class="navbar navbar-inverse">
             <div class="navbar-header">
-                <a class="navbar-brand" href="index.php">Out of School Children - Jharkhand</a>
+                <a class="navbar-brand" href="index.php">Out of School Children - Gujrat</a>
             </div>
         </div>
         <!-- /main navbar -->

@@ -220,7 +220,7 @@
 												
                                                 <th rowspan="2" class="text-center">Dropout Class<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Whether child is dropout or not attending school due to impact of COVID-19<span class="text-danger">*</span></th>
-												<!--<th rowspan="2" class="text-center">Enrolment Status<span class="text-danger">*</span></th>-->
+												<th rowspan="2" class="text-center">Enrolment Status<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Child Status<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">First Reason for not being in School<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Second Reason for not being in School<span class="text-danger">*</span></th>
@@ -679,7 +679,7 @@
                                                                     <option value="2" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_covid_reason']) && $children_detail['OoscChildrenTempDetail']['ocd_covid_reason'] == '2') echo 'selected'; ?>>Yes</option>
                                                                 </select>
                                                             </td>
-															<!--<td>
+															<td>
                                                                 <select class="form-control select_tabular" id="plan_enrolment_status_<?php echo $counter;?>" name="plan_enrolment_status_<?php echo $counter;?>" data-rule-mandatory="true">
 																	<option value="">Select Enrolment Status</option>
 																	<?php
@@ -694,7 +694,7 @@
 																	}
 																	?>
 																</select>
-                                                            </td>-->
+                                                            </td>
                                                             <td>
                                                                 <select class="form-control select_tabular multiselectCheckbox" multiple="multiple" name="child_status_<?php echo $counter;?>[]" data-rule-mandatory="true">
                                                                     <option value="">Select</option>
@@ -1075,7 +1075,7 @@
                                                                 <option value="2">Yes</option>
                                                             </select>
                                                         </td>
-														<!--<td>
+														<td>
 															<select class="form-control select_tabular" id="plan_enrolment_status_<?php echo $counter;?>" name="plan_enrolment_status_<?php echo $counter;?>" data-rule-mandatory="true">
 																<option value="">Select Enrolment Status</option>
 																<?php
@@ -1086,7 +1086,7 @@
 																}
 																?>
 															</select>
-														</td>-->
+														</td>
                                                         <td>
                                                             <select class="form-control select_tabular multiselectCheckbox" multiple="multiple" name="child_status_<?php echo $counter;?>[]" data-rule-mandatory="true">
                                                                 <option value="">Select</option>

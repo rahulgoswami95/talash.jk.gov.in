@@ -3,7 +3,7 @@
     <div class="navbar navbar-inverse navbar-fixed-top">
         <div class="col-md-2">
             <div class="navbar-header">
-                <a class="navbar-brand" href="<?php echo $this->Html->url("/"); ?>">Out of School Children - Jharkhand</a>
+                <a class="navbar-brand" href="<?php echo $this->Html->url("/"); ?>">Out of School Children - Gujrat</a>
                 <ul class="nav navbar-nav visible-xs-block">
                     <li><a data-toggle="collapse" data-target="#navbar-mobile"><i class="icon-tree5"></i></a></li>
                     <li><a class="sidebar-mobile-main-toggle"><i class="icon-paragraph-justify3"></i></a></li>
