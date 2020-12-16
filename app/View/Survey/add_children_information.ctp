@@ -187,39 +187,46 @@
                                     <table id="household_table" class="table table-bordered table-responsive">
                                         <thead>
                                             <tr>
-                                                <th rowspan="2" class="text-center">1-Household Code<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">2-S.No. of OOSC<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">3-Child Name<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">4-Father's Name<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">5-Mother's Name<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">6-Status of Aadhaar<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">7-Aadhar Number<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">8-Date of Birth<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Household Code<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">S.No. of OOSC<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Child Name<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Father's Name<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Mother's Name<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Status of Aadhaar<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Aadhar Number<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Date of Birth<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Source of Verification of Date of Birth<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">9-Age in completed years (As on 31/03/2020)<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">10-Gender<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">11-Marital Status<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">12-Is Child Disabled ?<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">13-Disability Type<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Age in completed years (As on 31/03/2020)<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Gender<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Marital Status<span class="text-danger">*</span></th>
+                                                <!--<th rowspan="2" class="text-center">Is Child Disabled ?<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Disability Type<span class="text-danger">*</span></th>-->
+												
 												<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
-                                                <!--<th colspan="10" class="text-center">Child Functioning<span class="text-danger">*</span></th>
+												
+                                                <th colspan="10" class="text-center">Child Functioning<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Is the child engaged in work ?<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">Work Status (During last 30 days)<span class="text-danger">*</span></th>-->
-                                                <th rowspan="2" class="text-center">14-Educational Status<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Work Status (During last 30 days)<span class="text-danger">*</span></th>
+												
+                                                <th rowspan="2" class="text-center">Educational Status<span class="text-danger">*</span></th>
+												
 												<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
-                                                <!--<th rowspan="2" class="text-center">Currently Enrolled in Class<span class="text-danger">*</span></th>
+												
+                                                <th rowspan="2" class="text-center">Currently Enrolled in Class<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Currently Enrolled in Institute<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Is commuting outside ?<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Mode of Transport<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">School Distance (In KM.)<span class="text-danger">*</span></th>-->
-                                                <th rowspan="2" class="text-center">15-Dropout Class<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">17-Whether child is dropout or not attending school due to impact of COVID-19<span class="text-danger">*</span></th>
-												<th rowspan="2" class="text-center">Enrolment Status<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">16-Child Status<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">18.1-First Reason for not being in School<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">18.2-Second Reason for not being in School<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">School Distance (In KM.)<span class="text-danger">*</span></th>
+												
+                                                <th rowspan="2" class="text-center">Dropout Class<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Whether child is dropout or not attending school due to impact of COVID-19<span class="text-danger">*</span></th>
+												<!--<th rowspan="2" class="text-center">Enrolment Status<span class="text-danger">*</span></th>-->
+                                                <th rowspan="2" class="text-center">Child Status<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">First Reason for not being in School<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Second Reason for not being in School<span class="text-danger">*</span></th>
+												
                                             </tr>
-                                            <!--<tr>
+                                            <tr>
                                                 <th class="text-center">Seeing<span class="text-danger">*</span></th>
                                                 <th class="text-center">Hearing<span class="text-danger">*</span></th>
                                                 <th class="text-center">Walking<span class="text-danger">*</span></th>
@@ -230,7 +237,7 @@
                                                 <th class="text-center">Accepting Change<span class="text-danger">*</span></th>
                                                 <th class="text-center">Controlling Behaviour<span class="text-danger">*</span></th>
                                                 <th class="text-center">Making Friends<span class="text-danger">*</span></th>
-                                            </tr>-->
+                                            </tr>
                                         </thead>
                                         <tbody>
                                             <?php
@@ -329,7 +336,7 @@
                                                                     ?>
                                                                 </select>
                                                             </td>
-                                                            <td>
+                                                            <!--<td>
                                                                 <?php
                                                                 $disability_dependency = 'disabled';
                                                                 if(isset($children_detail['OoscChildrenTempDetail']['ocd_is_child_disabled']) && $children_detail['OoscChildrenTempDetail']['ocd_is_child_disabled'] == "2") {
@@ -357,9 +364,9 @@
                                                                     }
                                                                     ?>
                                                                 </select>
-                                                            </td>
-                                                                                                                    <!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
-                                                            <!--<td>
+                                                            </td>-->
+																			<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
+                                                            <td>
                                                                 <select class="form-control select_tabular" id="seeing_<?php echo $counter;?>" name="seeing_<?php echo $counter;?>" data-rule-mandatory="true">
                                                                     <option value="">Select</option>
                                                                     <?php
@@ -548,7 +555,7 @@
                                                                     }
                                                                     ?>
                                                                 </select>
-                                                            </td>-->
+                                                            </td>
                                                             <td>
                                                                 <select class="form-control select_tabular" name="education_status_<?php echo $counter;?>" data-rule-mandatory="true" onchange="edu_state(this);">
                                                                     <option value="">Select</option>
@@ -565,10 +572,11 @@
                                                                     ?>
                                                                 </select>
                                                             </td>
-                                                                                                                    <!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
-                                                            <!--<td>
+															
+															<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
+                                                            <td>
                                                                 <?php
-                                                                                                                            //Code commented and changes added by Harsh Agarwal as required in OOSC Jharkhand - on 24-Nov-2020
+																		//Code commented and changes added by Harsh Agarwal as required in OOSC Jharkhand - on 24-Nov-2020
                                                                 /*if (isset($children_detail['OoscChildrenTempDetail']['ocd_education_status']) && ($children_detail['OoscChildrenTempDetail']['ocd_education_status'] == '47' || $children_detail['OoscChildrenTempDetail']['ocd_education_status'] == '48')) {
                                                                     $disabled = '';
                                                                 } else {
@@ -647,7 +655,7 @@
                                                             </td>
                                                             <td>
                                                                 <input type="text" class="form-control" name="school_distance_<?php echo $counter;?>" value="<?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_school_distance']) && !empty($children_detail['OoscChildrenTempDetail']['ocd_school_distance'])) echo $children_detail['OoscChildrenTempDetail']['ocd_school_distance'];?>" style="width:200px;"  data-rule-mandatory="true"  <?php echo $commuting_outside_dependent_disable;?>/>
-                                                            </td>-->
+                                                            </td>
                                                             <td>
                                                                 <select class="form-control select_tabular" id="dropout_class_<?php echo $counter;?>" name="dropout_class_<?php echo $counter;?>" data-rule-mandatory="true" <?php echo $disabled; ?>  onchange="dropout_class_validation(<?php echo $counter;?>);">
                                                                     <option value="0">Select</option>
@@ -671,7 +679,7 @@
                                                                     <option value="2" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_covid_reason']) && $children_detail['OoscChildrenTempDetail']['ocd_covid_reason'] == '2') echo 'selected'; ?>>Yes</option>
                                                                 </select>
                                                             </td>
-															<td>
+															<!--<td>
                                                                 <select class="form-control select_tabular" id="plan_enrolment_status_<?php echo $counter;?>" name="plan_enrolment_status_<?php echo $counter;?>" data-rule-mandatory="true">
 																	<option value="">Select Enrolment Status</option>
 																	<?php
@@ -686,7 +694,7 @@
 																	}
 																	?>
 																</select>
-                                                            </td>
+                                                            </td>-->
                                                             <td>
                                                                 <select class="form-control select_tabular multiselectCheckbox" multiple="multiple" name="child_status_<?php echo $counter;?>[]" data-rule-mandatory="true">
                                                                     <option value="">Select</option>
@@ -816,7 +824,7 @@
                                                                 ?>
                                                             </select>
                                                         </td>
-                                                        <td>
+                                                        <!--<td>
                                                             <?php
                                                             $disability_dependency = 'disabled';
                                                             ?>
@@ -837,9 +845,9 @@
                                                                 }
                                                                 ?>
                                                             </select>
-                                                        </td>
+                                                        </td>-->
 														<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
-                                                        <!--<td>
+                                                        <td>
                                                             <select class="form-control select_tabular" id="seeing_<?php echo $counter;?>" name="seeing_<?php echo $counter;?>" data-rule-mandatory="true">
                                                                 <option value="">Select</option>
                                                                 <?php
@@ -981,7 +989,7 @@
                                                                 }
                                                                 ?>
                                                             </select>
-                                                        </td>-->
+                                                        </td>
                                                         <td>
                                                             <select class="form-control select_tabular" name="education_status_<?php echo $counter;?>" data-rule-mandatory="true" onchange="edu_state(this);">
                                                                 <option value="">Select</option>
@@ -995,7 +1003,7 @@
                                                             </select>
                                                         </td>
 														<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
-                                                        <!--<td>
+                                                        <td>
                                                             <?php
                                                             $disabled = 'disabled';
                                                             ?>
@@ -1047,7 +1055,7 @@
                                                         </td>
                                                         <td>
                                                             <input type="text" class="form-control" name="school_distance_<?php echo $counter;?>" value="" style="width:200px;"  data-rule-mandatory="true" <?php echo $commuting_outside_dependent_disable;?>/>
-                                                        </td>-->
+                                                        </td>
                                                         <td>
                                                             <select class="form-control select_tabular" id="dropout_class_<?php echo $counter;?>" name="dropout_class_<?php echo $counter;?>" data-rule-mandatory="true" <?php echo $disabled; ?>  onchange="dropout_class_validation(<?php echo $counter;?>);">
                                                                 <option value="0">Select</option>
@@ -1067,7 +1075,7 @@
                                                                 <option value="2">Yes</option>
                                                             </select>
                                                         </td>
-														<td>
+														<!--<td>
 															<select class="form-control select_tabular" id="plan_enrolment_status_<?php echo $counter;?>" name="plan_enrolment_status_<?php echo $counter;?>" data-rule-mandatory="true">
 																<option value="">Select Enrolment Status</option>
 																<?php
@@ -1078,7 +1086,7 @@
 																}
 																?>
 															</select>
-														</td>
+														</td>-->
                                                         <td>
                                                             <select class="form-control select_tabular multiselectCheckbox" multiple="multiple" name="child_status_<?php echo $counter;?>[]" data-rule-mandatory="true">
                                                                 <option value="">Select</option>

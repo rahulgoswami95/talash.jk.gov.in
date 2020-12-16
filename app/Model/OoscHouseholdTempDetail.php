@@ -342,13 +342,13 @@ class OoscHouseholdTempDetail extends AppModel {
                 'ohd_main_occupation' => (int) $data['main_occupation'],
                 'ohd_is_in_bpl' => (int) $data['is_in_bpl'],
                 //Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020
-                /*'ohd_total_members' => (int) $data['total_members'],
+                'ohd_total_members' => (int) $data['total_members'],
                 'ohd_male_members' => (int) $data['total_male'],
                 'ohd_female_members' => (int) $data['total_female'],
                 'ohd_0_2_yr_members' => (int) $data['0_2_years'],
                 'ohd_3_5_yr_members' => (int) $data['3_5_years'],
                 'ohd_6_13_yr_members' => (int) $data['6_13_years'],
-                'ohd_14_18_yr_members' => (int) $data['14_18_years'],*/
+                'ohd_14_18_yr_members' => (int) $data['14_18_years'],
                 //BOC-Columns added to capture OOSC Count by Population, Enrolment and Other Status - added by Harsh Agarwal on 23-Nov-2020
                 //Total Population
                 'ohd_3_5_population_boys' => (int) $data['population_boys_35'],
@@ -419,12 +419,12 @@ class OoscHouseholdTempDetail extends AppModel {
                 //EOC-Columns added to capture OOSC Count by Population, Enrolment and Other Status - added by Harsh Agarwal on 23-Nov-2020
                 'ohd_is_migrated' => (int) $data['is_migrated'],
                 //Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020
-                /*'ohd_migration_category' => (int) $data['migration_category'],
+                'ohd_migration_category' => (int) $data['migration_category'],
                 'ohd_when_migrated' => $data['when_migrated'],
                 'ohd_when_return' => $data['when_return'],
                 'ohd_where_migrated' => (int) $data['where_migrated'],
                 'ohd_outside_state' => (int) $data['state_where_migrated'],
-                'ohd_who_migrated' => (int) $data['who_migrated'],*/
+                'ohd_who_migrated' => (int) $data['who_migrated'],
                 'ohd_latitude' => $data['latitude'],
                 'ohd_approval_status' => $data['approval_status'],
                 'ohd_longitude' => $data['longitude']
@@ -475,13 +475,13 @@ class OoscHouseholdTempDetail extends AppModel {
                     'ohd_main_occupation' => (int) $data['main_occupation'],
                     'ohd_is_in_bpl' => (int) $data['is_in_bpl'],
                     //Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020
-                    /*'ohd_total_members' => (int) $data['total_members'],
+                    'ohd_total_members' => (int) $data['total_members'],
                     'ohd_male_members' => (int) $data['total_male'],
                     'ohd_female_members' => (int) $data['total_female'],
                     'ohd_0_2_yr_members' => (int) $data['0_2_years'],
                     'ohd_3_5_yr_members' => (int) $data['3_5_years'],
                     'ohd_6_13_yr_members' => (int) $data['6_13_years'],
-                    'ohd_14_18_yr_members' => (int) $data['14_18_years'],*/
+                    'ohd_14_18_yr_members' => (int) $data['14_18_years'],
                     //BOC-Columns added to capture OOSC Count by Population, Enrolment and Other Status - added by Harsh Agarwal on 23-Nov-2020
                     //Total Population
                     'ohd_3_5_population_boys' => (int) $data['population_boys_35'],
@@ -552,12 +552,12 @@ class OoscHouseholdTempDetail extends AppModel {
                     //EOC-Columns added to capture OOSC Count by Population, Enrolment and Other Status - added by Harsh Agarwal on 23-Nov-2020
                     'ohd_is_migrated' => (int) $data['is_migrated'],
                     //Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020
-                    /*'ohd_migration_category' => (int) $data['migration_category'],
+                    'ohd_migration_category' => (int) $data['migration_category'],
                     'ohd_when_migrated' => $data['when_migrated'],
                     'ohd_when_return' => $data['when_return'],
                     'ohd_where_migrated' => (int) $data['where_migrated'],
                     'ohd_outside_state' => (int) $data['state_where_migrated'],
-                    'ohd_who_migrated' => (int) $data['who_migrated'],*/
+                    'ohd_who_migrated' => (int) $data['who_migrated'],
                     'ohd_survey_date' => date("Y-m-d H:i:s"),
                     'ohd_survey_year' => $survey_year,
                     'ohd_latitude' => $data['latitude'],

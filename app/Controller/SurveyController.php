@@ -1678,6 +1678,7 @@ class SurveyController extends AppController {
                 $social_group = $this->request->data['social_group_'.$current_index];
                 $main_occupation = $this->request->data['main_occupation_'.$current_index];
                 $is_in_bpl = $this->request->data['is_in_bpl_'.$current_index];
+                
                 $total_male = isset($this->request->data['total_male_'.$current_index]) ? $this->request->data['total_male_'.$current_index] : 0;
                 $total_female = isset($this->request->data['total_female_'.$current_index]) ? $this->request->data['total_female_'.$current_index] : 0;
                 $total_members = isset($this->request->data['total_members_'.$current_index]) ? $this->request->data['total_members_'.$current_index] : 0;
@@ -1685,82 +1686,85 @@ class SurveyController extends AppController {
                 $tf_years = isset($this->request->data['3_5_years_'.$current_index]) ? $this->request->data['3_5_years_'.$current_index] : 0;
                 $st_years = isset($this->request->data['6_13_years_'.$current_index]) ? $this->request->data['6_13_years_'.$current_index] : 0;
                 $fe_years = isset($this->request->data['14_18_years_'.$current_index]) ? $this->request->data['14_18_years_'.$current_index] : 0;
+                
                 //BOC-Columns added to capture OOSC Count by Population, Enrolment and Other Status - added by Harsh Agarwal on 23-Nov-2020
                 //Age Group 3-5+
-                $population_boys_35 = $this->request->data['population_boys_35_'.$current_index];
-                $population_girls_35 = $this->request->data['population_girls_35_'.$current_index];
-                $govt_boys_35 = $this->request->data['govt_boys_35_'.$current_index];
-                $govt_girls_35 = $this->request->data['govt_girls_35_'.$current_index];
-                $pvt_boys_35 = $this->request->data['pvt_boys_35_'.$current_index];
-                $pvt_girls_35 = $this->request->data['pvt_girls_35_'.$current_index];
-                $non_boys_35 = $this->request->data['non_boys_35_'.$current_index];
-                $non_girls_35 = $this->request->data['non_girls_35_'.$current_index];
-                $oosc_boys_35 = $this->request->data['oosc_boys_35_'.$current_index];
-                $oosc_girls_35 = $this->request->data['oosc_girls_35_'.$current_index];
-                $drop_boys_35 = $this->request->data['drop_boys_35_'.$current_index];
-                $drop_girls_35 = $this->request->data['drop_girls_35_'.$current_index];
+                $population_boys_35 = isset($this->request->data['population_boys_35_'.$current_index]) ? $this->request->data['population_boys_35_'.$current_index] : 0;
+                $population_girls_35 = isset($this->request->data['population_girls_35_'.$current_index]) ? $this->request->data['population_girls_35_'.$current_index] : 0;
+                $govt_boys_35 = isset($this->request->data['govt_boys_35_'.$current_index]) ? $this->request->data['govt_boys_35_'.$current_index]: 0;
+                $govt_girls_35 = isset($this->request->data['govt_girls_35_'.$current_index]) ? $this->request->data['govt_girls_35_'.$current_index] : 0;
+                $pvt_boys_35 = isset($this->request->data['pvt_boys_35_'.$current_index]) ? $this->request->data['pvt_boys_35_'.$current_index] : 0;
+                $pvt_girls_35 = isset($this->request->data['pvt_girls_35_'.$current_index]) ? $this->request->data['pvt_girls_35_'.$current_index] : 0;
+                $non_boys_35 = isset($this->request->data['non_boys_35_'.$current_index]) ? $this->request->data['non_boys_35_'.$current_index] : 0;
+                $non_girls_35 = isset($this->request->data['non_girls_35_'.$current_index]) ? $this->request->data['non_girls_35_'.$current_index] : 0;
+                $oosc_boys_35 = isset($this->request->data['oosc_boys_35_'.$current_index]) ? $this->request->data['oosc_boys_35_'.$current_index] : 0;
+                $oosc_girls_35 = isset($this->request->data['oosc_girls_35_'.$current_index]) ? $this->request->data['oosc_girls_35_'.$current_index] : 0;
+                $drop_boys_35 = isset($this->request->data['drop_boys_35_'.$current_index]) ? $this->request->data['drop_boys_35_'.$current_index] : 0;
+                $drop_girls_35 = isset($this->request->data['drop_girls_35_'.$current_index]) ? $this->request->data['drop_girls_35_'.$current_index] : 0;
                 //Age Group 6-10+
-                $population_boys_610 = $this->request->data['population_boys_610_'.$current_index];
-                $population_girls_610 = $this->request->data['population_girls_610_'.$current_index];
-                $govt_boys_610 = $this->request->data['govt_boys_610_'.$current_index];
-                $govt_girls_610 = $this->request->data['govt_girls_610_'.$current_index];
-                $pvt_boys_610 = $this->request->data['pvt_boys_610_'.$current_index];
-                $pvt_girls_610 = $this->request->data['pvt_girls_610_'.$current_index];
-                $non_boys_610 = $this->request->data['non_boys_610_'.$current_index];
-                $non_girls_610 = $this->request->data['non_girls_610_'.$current_index];
-                $oosc_boys_610 = $this->request->data['oosc_boys_610_'.$current_index];
-                $oosc_girls_610 = $this->request->data['oosc_girls_610_'.$current_index];
-                $drop_boys_610 = $this->request->data['drop_boys_610_'.$current_index];
-                $drop_girls_610 = $this->request->data['drop_girls_610_'.$current_index];
+                $population_boys_610 = isset($this->request->data['population_boys_610_'.$current_index]) ? $this->request->data['population_boys_610_'.$current_index] : 0;
+                $population_girls_610 = isset($this->request->data['population_girls_610_'.$current_index]) ? $this->request->data['population_girls_610_'.$current_index] : 0;
+                $govt_boys_610 = isset($this->request->data['govt_boys_610_'.$current_index]) ? $this->request->data['govt_boys_610_'.$current_index] : 0;
+                $govt_girls_610 = isset($this->request->data['govt_girls_610_'.$current_index]) ? $this->request->data['govt_girls_610_'.$current_index] : 0;
+                $pvt_boys_610 = isset($this->request->data['pvt_boys_610_'.$current_index]) ? $this->request->data['pvt_boys_610_'.$current_index] : 0;
+                $pvt_girls_610 = isset($this->request->data['pvt_girls_610_'.$current_index]) ? $this->request->data['pvt_girls_610_'.$current_index] : 0;
+                $non_boys_610 = isset($this->request->data['non_boys_610_'.$current_index]) ? $this->request->data['non_boys_610_'.$current_index] : 0;
+                $non_girls_610 = isset($this->request->data['non_girls_610_'.$current_index]) ? $this->request->data['non_girls_610_'.$current_index] : 0;
+                $oosc_boys_610 = isset($this->request->data['oosc_boys_610_'.$current_index]) ? $this->request->data['oosc_boys_610_'.$current_index] : 0;
+                $oosc_girls_610 = isset($this->request->data['oosc_girls_610_'.$current_index]) ? $this->request->data['oosc_girls_610_'.$current_index] : 0;
+                $drop_boys_610 = isset($this->request->data['drop_boys_610_'.$current_index]) ? $this->request->data['drop_boys_610_'.$current_index] : 0;
+                $drop_girls_610 = isset($this->request->data['drop_girls_610_'.$current_index]) ? $this->request->data['drop_girls_610_'.$current_index] : 0;
                 //Age Group 11-13+
-                $population_boys_1113 = $this->request->data['population_boys_1113_'.$current_index];
-                $population_girls_1113 = $this->request->data['population_girls_1113_'.$current_index];
-                $govt_boys_1113 = $this->request->data['govt_boys_1113_'.$current_index];
-                $govt_girls_1113 = $this->request->data['govt_girls_1113_'.$current_index];
-                $pvt_boys_1113 = $this->request->data['pvt_boys_1113_'.$current_index];
-                $pvt_girls_1113 = $this->request->data['pvt_girls_1113_'.$current_index];
-                $non_boys_1113 = $this->request->data['non_boys_1113_'.$current_index];
-                $non_girls_1113 = $this->request->data['non_girls_1113_'.$current_index];
-                $oosc_boys_1113 = $this->request->data['oosc_boys_1113_'.$current_index];
-                $oosc_girls_1113 = $this->request->data['oosc_girls_1113_'.$current_index];
-                $drop_boys_1113 = $this->request->data['drop_boys_1113_'.$current_index];
-                $drop_girls_1113 = $this->request->data['drop_girls_1113_'.$current_index];
+                $population_boys_1113 = isset($this->request->data['population_boys_1113_'.$current_index]) ? $this->request->data['population_boys_1113_'.$current_index] : 0;
+                $population_girls_1113 = isset($this->request->data['population_girls_1113_'.$current_index]) ? $this->request->data['population_girls_1113_'.$current_index] : 0;
+                $govt_boys_1113 = isset($this->request->data['govt_boys_1113_'.$current_index]) ? $this->request->data['govt_boys_1113_'.$current_index] : 0;
+                $govt_girls_1113 = isset($this->request->data['govt_girls_1113_'.$current_index]) ? $this->request->data['govt_girls_1113_'.$current_index] : 0;
+                $pvt_boys_1113 = isset($this->request->data['pvt_boys_1113_'.$current_index]) ? $this->request->data['pvt_boys_1113_'.$current_index] : 0;
+                $pvt_girls_1113 = isset($this->request->data['pvt_girls_1113_'.$current_index]) ? $this->request->data['pvt_girls_1113_'.$current_index] : 0;
+                $non_boys_1113 = isset($this->request->data['non_boys_1113_'.$current_index]) ? $this->request->data['non_boys_1113_'.$current_index] : 0;
+                $non_girls_1113 = isset($this->request->data['non_girls_1113_'.$current_index]) ? $this->request->data['non_girls_1113_'.$current_index] : 0;
+                $oosc_boys_1113 = isset($this->request->data['oosc_boys_1113_'.$current_index]) ? $this->request->data['oosc_boys_1113_'.$current_index] : 0;
+                $oosc_girls_1113 = isset($this->request->data['oosc_girls_1113_'.$current_index]) ? $this->request->data['oosc_girls_1113_'.$current_index] : 0;
+                $drop_boys_1113 = isset($this->request->data['drop_boys_1113_'.$current_index]) ? $this->request->data['drop_boys_1113_'.$current_index] : 0;
+                $drop_girls_1113 = isset($this->request->data['drop_girls_1113_'.$current_index]) ? $this->request->data['drop_girls_1113_'.$current_index] : 0;
                 //Age Group 14-15+
-                $population_boys_1415 = $this->request->data['population_boys_1415_'.$current_index];
-                $population_girls_1415 = $this->request->data['population_girls_1415_'.$current_index];
-                $govt_boys_1415 = $this->request->data['govt_boys_1415_'.$current_index];
-                $govt_girls_1415 = $this->request->data['govt_girls_1415_'.$current_index];
-                $pvt_boys_1415 = $this->request->data['pvt_boys_1415_'.$current_index];
-                $pvt_girls_1415 = $this->request->data['pvt_girls_1415_'.$current_index];
-                $non_boys_1415 = $this->request->data['non_boys_1415_'.$current_index];
-                $non_girls_1415 = $this->request->data['non_girls_1415_'.$current_index];
-                $oosc_boys_1415 = $this->request->data['oosc_boys_1415_'.$current_index];
-                $oosc_girls_1415 = $this->request->data['oosc_girls_1415_'.$current_index];
-                $drop_boys_1415 = $this->request->data['drop_boys_1415_'.$current_index];
-                $drop_girls_1415 = $this->request->data['drop_girls_1415_'.$current_index];
+                $population_boys_1415 = isset($this->request->data['population_boys_1415_'.$current_index]) ? $this->request->data['population_boys_1415_'.$current_index] : 0;
+                $population_girls_1415 = isset($this->request->data['population_girls_1415_'.$current_index]) ? $this->request->data['population_girls_1415_'.$current_index] : 0;
+                $govt_boys_1415 = isset($this->request->data['govt_boys_1415_'.$current_index]) ? $this->request->data['govt_boys_1415_'.$current_index] : 0;
+                $govt_girls_1415 = isset($this->request->data['govt_girls_1415_'.$current_index]) ? $this->request->data['govt_girls_1415_'.$current_index] : 0;
+                $pvt_boys_1415 = isset($this->request->data['pvt_boys_1415_'.$current_index]) ? $this->request->data['pvt_boys_1415_'.$current_index] : 0;
+                $pvt_girls_1415 = isset($this->request->data['pvt_girls_1415_'.$current_index]) ? $this->request->data['pvt_girls_1415_'.$current_index] : 0;
+                $non_boys_1415 = isset($this->request->data['non_boys_1415_'.$current_index]) ? $this->request->data['non_boys_1415_'.$current_index] : 0;
+                $non_girls_1415 = isset($this->request->data['non_girls_1415_'.$current_index]) ? $this->request->data['non_girls_1415_'.$current_index] : 0;
+                $oosc_boys_1415 = isset($this->request->data['oosc_boys_1415_'.$current_index]) ? $this->request->data['oosc_boys_1415_'.$current_index] : 0;
+                $oosc_girls_1415 = isset($this->request->data['oosc_girls_1415_'.$current_index]) ? $this->request->data['oosc_girls_1415_'.$current_index] : 0;
+                $drop_boys_1415 = isset($this->request->data['drop_boys_1415_'.$current_index]) ? $this->request->data['drop_boys_1415_'.$current_index] : 0;
+                $drop_girls_1415 = isset($this->request->data['drop_girls_1415_'.$current_index]) ? $this->request->data['drop_girls_1415_'.$current_index] : 0;
                 //Age Group 16-17+
-                $population_boys_1617 = $this->request->data['population_boys_1617_'.$current_index];
-                $population_girls_1617 = $this->request->data['population_girls_1617_'.$current_index];
-                $govt_boys_1617 = $this->request->data['govt_boys_1617_'.$current_index];
-                $govt_girls_1617 = $this->request->data['govt_girls_1617_'.$current_index];
-                $pvt_boys_1617 = $this->request->data['pvt_boys_1617_'.$current_index];
-                $pvt_girls_1617 = $this->request->data['pvt_girls_1617_'.$current_index];
-                $non_boys_1617 = $this->request->data['non_boys_1617_'.$current_index];
-                $non_girls_1617 = $this->request->data['non_girls_1617_'.$current_index];
-                $oosc_boys_1617 = $this->request->data['oosc_boys_1617_'.$current_index];
-                $oosc_girls_1617 = $this->request->data['oosc_girls_1617_'.$current_index];
-                $drop_boys_1617 = $this->request->data['drop_boys_1617_'.$current_index];
-                $drop_girls_1617 = $this->request->data['drop_girls_1617_'.$current_index];
+                $population_boys_1617 = isset($this->request->data['population_boys_1617_'.$current_index]) ? $this->request->data['population_boys_1617_'.$current_index] : 0;
+                $population_girls_1617 = isset($this->request->data['population_girls_1617_'.$current_index]) ? $this->request->data['population_girls_1617_'.$current_index] : 0;
+                $govt_boys_1617 = isset($this->request->data['govt_boys_1617_'.$current_index]) ? $this->request->data['govt_boys_1617_'.$current_index] : 0;
+                $govt_girls_1617 = isset($this->request->data['govt_girls_1617_'.$current_index]) ? $this->request->data['govt_girls_1617_'.$current_index] : 0;
+                $pvt_boys_1617 = isset($this->request->data['pvt_boys_1617_'.$current_index]) ? $this->request->data['pvt_boys_1617_'.$current_index] : 0;
+                $pvt_girls_1617 = isset($this->request->data['pvt_girls_1617_'.$current_index]) ? $this->request->data['pvt_girls_1617_'.$current_index] : 0;
+                $non_boys_1617 = isset($this->request->data['non_boys_1617_'.$current_index]) ? $this->request->data['non_boys_1617_'.$current_index] : 0;
+                $non_girls_1617 = isset($this->request->data['non_girls_1617_'.$current_index]) ? $this->request->data['non_girls_1617_'.$current_index] : 0;
+                $oosc_boys_1617 = isset($this->request->data['oosc_boys_1617_'.$current_index]) ? $this->request->data['oosc_boys_1617_'.$current_index] : 0;
+                $oosc_girls_1617 = isset($this->request->data['oosc_girls_1617_'.$current_index]) ? $this->request->data['oosc_girls_1617_'.$current_index] : 0;
+                $drop_boys_1617 = isset($this->request->data['drop_boys_1617_'.$current_index]) ? $this->request->data['drop_boys_1617_'.$current_index] : 0;
+                $drop_girls_1617 = isset($this->request->data['drop_girls_1617_'.$current_index]) ? $this->request->data['drop_girls_1617_'.$current_index] : 0;
                 //EOC-Columns added to capture OOSC Count by Population, Enrolment and Other Status - added by Harsh Agarwal on 23-Nov-2020
+                
                 //BOC: Fetching the details of the Migration. By Akash Roshan On 06-November-2020 PM ID: 119819
-                $is_migrated = $this->request->data['is_migrated_'.$current_index];
+                $is_migrated = isset($this->request->data['is_migrated_'.$current_index]) ? $this->request->data['is_migrated_'.$current_index] : 0;
+                
                 //Code commented by Harsh Agarwal as it is not needed in OOSC Jharkhand - on 23-Nov-2020
-                /*$seasonal_migration = $this->request->data['seasonal_migration_'.$current_index];
+                $seasonal_migration = $this->request->data['seasonal_migration_'.$current_index];
                 $when_migrated = isset($this->request->data['when_migrated_'.$current_index]) ? $this->request->data['when_migrated_'.$current_index] : '';
                 $when_return = isset($this->request->data['when_return_'.$current_index]) ? $this->request->data['when_return_'.$current_index] : '';
                 $where_migrated = isset($this->request->data['where_migrated_'.$current_index]) ? $this->request->data['where_migrated_'.$current_index] : 0;
                 $state = isset($this->request->data['state_'.$current_index]) ? $this->request->data['state_'.$current_index] : 0;
-                $who_migrated = isset($this->request->data['who_migrated_'.$current_index]) ? $this->request->data['who_migrated_'.$current_index] : 0;*/
+                $who_migrated = isset($this->request->data['who_migrated_'.$current_index]) ? $this->request->data['who_migrated_'.$current_index] : 0;
                 //EOC: Fetching the details of the Migration. By Akash Roshan On 06-November-2020 PM ID: 119819
                 
                 $children_request = array();

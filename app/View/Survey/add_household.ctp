@@ -382,7 +382,7 @@
                     <div class="row">
                         <div class="col-lg-2 col-md-2 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block" for="household_no">1-Household No.<span class="text-danger"> *</span></label>
+                                <label class="display-block" for="household_no">Household No.<span class="text-danger"> *</span></label>
                                 <!--household_no-->
                                 <input type="text" class="form-control semi_small_fields" name="main_household_code_1" data-rule-requiredMin1Max3="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_household_code'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_household_code']; } ?>"/>
                             </div>
@@ -390,7 +390,7 @@
 
                         <div class="col-lg-6 col-md-6 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block" for="household_head_name">2-Name of Head of Household<span class="text-danger"> *</span></label>
+                                <label class="display-block" for="household_head_name">Name of Head of Household<span class="text-danger"> *</span></label>
                                 <!--household_head_name-->
                                 <input type="text" class="form-control" name="household_head_1" data-rule-requiredMin2Max555="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_household_head'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_household_head']; } ?>" />
                             </div>
@@ -398,14 +398,14 @@
 
                         <div class="col-lg-2 col-md-2 col-sm-12">
                                 <div class="form-group">
-                                        <label class="display-block" for="household_mobile1_1">3.1-Household Mobile 1</label>
+                                        <label class="display-block" for="household_mobile1_1">Household Mobile 1</label>
                                         <input type="number" class="form-control" id="household_mobile1_1" name="household_mobile1_1" data-rule-notRequiredMobile="true" value="<?php echo isset($survey_details['OoscHouseholdTempDetail']['ohd_household_mobile1']) && !empty($survey_details['OoscHouseholdTempDetail']['ohd_household_mobile1']) ? $survey_details['OoscHouseholdTempDetail']['ohd_household_mobile1'] : '';?>"/>
                                 </div>
                         </div>
                         
                         <div class="col-lg-2 col-md-2 col-sm-12">
                                 <div class="form-group">
-                                        <label class="display-block" for="household_mobile2_1">3.2-Household Mobile 2</label>
+                                        <label class="display-block" for="household_mobile2_1">Household Mobile 2</label>
                                         <input type="number" class="form-control" id="household_mobile2_1" name="household_mobile2_1" data-rule-notRequiredMobile="true" value="<?php echo isset($survey_details['OoscHouseholdTempDetail']['ohd_household_mobile2']) && !empty($survey_details['OoscHouseholdTempDetail']['ohd_household_mobile2']) ? $survey_details['OoscHouseholdTempDetail']['ohd_household_mobile2'] : '';?>"/>
                                 </div>
                         </div>
@@ -416,7 +416,7 @@
 
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block" for="gender_head">4-Gender of Family Head<span class="text-danger"> *</span></label>
+                                <label class="display-block" for="gender_head">Gender of Family Head<span class="text-danger"> *</span></label>
                                 <label class="radio-inline">
                                     <input type="radio" name="gender_1" value="2" <?php 
                                             //BOC: Made changes to select the value for persistant. And if not found then by default selecting 'Female'. By Akash Roshan On 11-November-2020 PM ID: 119819
@@ -444,7 +444,7 @@
 
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block" for="marital_status">5-Marital Status<span class="text-danger"> *</span></label>
+                                <label class="display-block" for="marital_status">Marital Status<span class="text-danger"> *</span></label>
                                 <select type="text" class="form-control select" id="marital_status" name="marital_status_1" data-rule-mandatory="true">
                                     <option value="">Select Marital Status</option>
                                     <?php
@@ -464,7 +464,7 @@
 
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block" for="religion">6-Religion<span class="text-danger"> *</span></label>
+                                <label class="display-block" for="religion">Religion<span class="text-danger"> *</span></label>
                                 <select type="text" class="form-control select" id="religion" name="religion_1" data-rule-mandatory="true">
                                     <option value="">Select Religion</option>
                                     <?php
@@ -488,7 +488,7 @@
 
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block" for="social_category">7-Social Category<span class="text-danger"> *</span></label>
+                                <label class="display-block" for="social_category">Social Category<span class="text-danger"> *</span></label>
                                 <select type="text" class="form-control select" id="social_category" name="social_group_1" data-rule-mandatory="true">
                                     <option value="">Select Social Category</option>
                                     <?php
@@ -508,7 +508,7 @@
 
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block" for="main_occupation">8-Main Occupation<span class="text-danger"> *</span></label>
+                                <label class="display-block" for="main_occupation">Main Occupation<span class="text-danger"> *</span></label>
                                 <select type="text" class="form-control select" id="main_occupation" name="main_occupation_1" data-rule-mandatory="true">
                                     <option value="">Select Main Occupation</option>
                                     <?php
@@ -528,7 +528,7 @@
 
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block" for="is_in_bpl_1">9-BPL Status<span class="text-danger"> *</span></label>
+                                <label class="display-block" for="is_in_bpl_1">BPL Status<span class="text-danger"> *</span></label>
                                 <label class="radio-inline">
                                     <input type="radio" name="is_in_bpl_1" value="1" <?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_is_in_bpl']) && $survey_details['OoscHouseholdTempDetail']['ohd_is_in_bpl'] == '1') { echo 'checked'; } else if (!isset($survey_details['OoscHouseholdTempDetail']['ohd_is_in_bpl'])) { echo 'checked'; } ?>>
                                     No
@@ -547,9 +547,10 @@
     <div class="panel panel-default add-campaign-panel">
         <div class="panel-body">
             <div class="default_layout">
-                <div class="default_step">					
-                    <!--Family Details-->
-                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">4</span> OOSC Details <small class="display-block">Fill up the fields given below</small></h5>
+                <div class="default_step">
+
+                    <!--Code commented by Arihant Jain as not needed in OOSC Gujrat - on 15-Dec-2020-->
+                    <!--<h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">4</span> OOSC Details <small class="display-block">Fill up the fields given below</small></h5>
 					
 					<div class="row">
 						<div class="table-responsive col-lg-12 col-md-12 col-sm-12">
@@ -1040,10 +1041,11 @@
 								</table>
 							</div>
 						</div>
-					</div>
-					
-					<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhans - on 23-Nov-2020-->
-                    <!--<div class="row">
+					</div>-->
+                    
+                    <!--Family Details-->
+                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">4</span> OOSC Details <small class="display-block">Fill up the fields given below</small></h5>
+                    <div class="row">
                         <div class="table-responsive col-lg-12 col-md-12 col-sm-12">
                             <div class="form-group">
                                 <table id="household_table" class="table table-bordered table-responsive">
@@ -1130,7 +1132,7 @@
                                 </table>
                             </div>
                         </div>
-                    </div>-->
+                    </div>
                 </div>
             </div>
         </div>
@@ -1139,9 +1141,10 @@
         <div class="panel-body">
             <div class="default_layout">
                 <div class="default_step parent-migration-category-block">
-                    <!--Family Migration Details-->
-                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">5</span> Migration Details <small class="display-block">Fill up the fields given below</small></h5>
-					<div class="row">
+                
+                    <!--Code commented by Arihant Jain as not needed in OOSC Gujrat - on 15-Dec-2020-->
+                    <!--<h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">5</span> Migration Details <small class="display-block">Fill up the fields given below</small></h5>
+                    <div class="row">
 						<div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
                                 <label class="display-block" for="is_migrated">10-Is Migrated ?<span class="text-danger"> *</span></label>
@@ -1155,10 +1158,11 @@
                                 </label>
                             </div>
                         </div>
-					</div>
-					
-					<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020-->
-                    <!--<div class="row">
+                    </div>-->
+                    
+                    <!--Family Migration Details-->
+                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">5</span> Migration Details <small class="display-block">Fill up the fields given below</small></h5>
+                    <div class="row">
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
                                 <label class="display-block" for="seasonal_migration">Seasonal Migration Category<span class="text-danger"> *</span></label>
@@ -1405,7 +1409,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>-->
+                    </div>
 
                     <div class="row">
                         <div class="col-sm-12 mt-20 mb-20 text-center">
