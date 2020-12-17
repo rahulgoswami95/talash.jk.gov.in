@@ -5,7 +5,7 @@
                 <div class="default_step">
 
                     <!--OOSC Details-->
-                    <h5 class="panel-title mb-20 form-wizard-title text-semibold">Children Details <small class="display-block">Children Details are given below</small></h5>
+                    <h5 class="panel-title mb-20 form-wizard-title text-semibold">OOSC Details <small class="display-block">OOSC Details are given below</small></h5>
                     <div class="row">
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
