@@ -24,7 +24,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
         <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
 <?php
-echo $this->Html->meta('icon');
+//echo $this->Html->meta('icon');
 echo $this->Html->css(array('Icons/Icomoon/styles.css', 'bootstrap.css', 'core.css', 'components.css', 'Custom/login_custom.css','custom.css'));
 echo $this->Html->script(array('Core/libraries/jquery.min.js','Core/libraries/bootstrap.min.js', 'Plugins/notifications/pnotify.min.js', 'jquery.validate.js', 'validation.js'), array('block' => 'customBottom'));
 echo $this->fetch('meta');
@@ -36,7 +36,7 @@ echo $this->fetch('css');
         <!-- Main navbar -->
         <div class="navbar navbar-inverse">
             <div class="navbar-header">
-                <a class="navbar-brand" href="index.php">Out of School Children - Gujrat</a>
+                <a class="navbar-brand" href="index.php">Out - of School Children - Gujarat</a>
             </div>
         </div>
         <!-- /main navbar -->

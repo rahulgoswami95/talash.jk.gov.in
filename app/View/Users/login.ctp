@@ -39,10 +39,10 @@
                 <div class="login-form">
                     <div class="text-center">
                         <!--Added the Logo on the login page. By Akash On 27-Nov-2020-->
-                        <!--<div class="border-slate-300 text-slate-300"><?php echo $this->Html->image('apple-touch-icon-logo.png', array('class' => 'logo', 'width' => '180', 'alt' => 'Server Logo'));?></div>-->
+                        <div class="border-slate-300 text-slate-300"><?php echo $this->Html->image('siksha.jpeg', array('class' => 'logo', 'width' => '100%', 'alt' => 'Server Logo'));?></div>
                         <!--<h5 class="content-group">Login to your account <small class="display-block">Enter your credentials below</small></h5>-->
                         <?php //echo $this->element('flash'); ?>
-                        <div class="icon-object border-slate-300 text-slate-300"><i class="icon-reading"></i></div>
+                        <!--<div class="icon-object border-slate-300 text-slate-300"><i class="icon-reading"></i></div>-->
                         <h5 class="content-group"><small class="display-block">Enter your credentials below</small></h5>
                     </div>
 

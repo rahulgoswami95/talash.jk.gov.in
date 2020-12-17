@@ -549,8 +549,8 @@
             <div class="default_layout">
                 <div class="default_step">
 
-                    <!--Code commented by Arihant Jain as not needed in OOSC Gujrat - on 15-Dec-2020-->
-                    <!--<h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">4</span> OOSC Details <small class="display-block">Fill up the fields given below</small></h5>
+                    <!--Code commented by Arihant Jain as not needed in OOSC Gujarat - on 15-Dec-2020-->
+                    <!--<h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">4</span> Family Details <small class="display-block">Fill up the fields given below</small></h5>
 					
 					<div class="row">
 						<div class="table-responsive col-lg-12 col-md-12 col-sm-12">
@@ -565,9 +565,9 @@
 											<th colspan="3" style="text-align:center">Enrollment of children in Govt. and Govt. Added School/Anganwari</th>
 											<th colspan="3" style="text-align:center">Enrollment of children in Private Recognised / Affiliated School</th>
 											<th colspan="3" style="text-align:center">Enrollment of children in Non Recognised / Non Affiliated School / Madersa or any schol</th>
-											<th colspan="3" style="text-align:center">No. of out of school children (Never Enrolled)</th>
-											<th colspan="3" style="text-align:center">No. of out of school children (Dropped Out)</th>
-											<th colspan="3" style="text-align:center">No. of Total out of school children (Never Enrolled & Dropped Out)</th>
+											<th colspan="3" style="text-align:center">No. of out - of school children (Never Enrolled)</th>
+											<th colspan="3" style="text-align:center">No. of out - of school children (Dropped Out)</th>
+											<th colspan="3" style="text-align:center">No. of Total out - of school children (Never Enrolled & Dropped Out)</th>
 										</tr>
 										<tr>
 											<th>Boys</th>
@@ -1044,7 +1044,7 @@
 					</div>-->
                     
                     <!--Family Details-->
-                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">4</span> OOSC Details <small class="display-block">Fill up the fields given below</small></h5>
+                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">4</span> Family Details <small class="display-block">Fill up the fields given below</small></h5>
                     <div class="row">
                         <div class="table-responsive col-lg-12 col-md-12 col-sm-12">
                             <div class="form-group">
@@ -1142,7 +1142,7 @@
             <div class="default_layout">
                 <div class="default_step parent-migration-category-block">
                 
-                    <!--Code commented by Arihant Jain as not needed in OOSC Gujrat - on 15-Dec-2020-->
+                    <!--Code commented by Arihant Jain as not needed in OOSC Gujarat - on 15-Dec-2020-->
                     <!--<h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">5</span> Migration Details <small class="display-block">Fill up the fields given below</small></h5>
                     <div class="row">
 						<div class="col-lg-4 col-md-4 col-sm-12">

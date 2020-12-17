@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-md-12">
-        <h2 class="panel-title text-center">List of Out of School Children</h2><br>
+        <h2 class="panel-title text-center">List of Out - of School Children</h2><br>
     </div>
 </div>
 <div class="row">

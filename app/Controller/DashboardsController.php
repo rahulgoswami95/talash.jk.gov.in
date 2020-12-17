@@ -137,7 +137,7 @@ class DashboardsController extends AppController {
     }
 	
 	/**
-     * Function to show Out of School Children Details on Dashboard
+     * Function to show Out - of School Children Details on Dashboard
      */
     public function ooscDashboard() {
         $breadcrumbs = array(
@@ -145,7 +145,7 @@ class DashboardsController extends AppController {
             array("title" => "Dashboard", "url" => Router::url(array("controller" => "dashboards", "action" => "ooscDashboard"))),
         );
         $this->set('breadcrumbs', $breadcrumbs);
-        $this->set('pagetitle', "Dashboard - Out of School Children");
+        $this->set('pagetitle', "Dashboard - Out - of School Children");
         
     }
     

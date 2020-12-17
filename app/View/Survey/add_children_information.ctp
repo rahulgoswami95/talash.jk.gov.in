@@ -180,7 +180,7 @@
                         <input type="hidden" name="current_index" id="current_index" value="1">
                         <?php //EOC: Added hidden fields of household details so that we can save the children details by the postSurveyDetails API. By Akash Roshan On 08-November-2020 PM ID: 119819 ?>
 
-                        <h5 class="panel-title mt-20 mb-20 form-wizard-title text-semibold">OOSC Details <small class="display-block">Below 18 Years</small></h5>
+                        <h5 class="panel-title mt-20 mb-20 form-wizard-title text-semibold">Children Details <small class="display-block">Below 18 Years</small></h5>
                         <div class="row">
                             <div class="table-responsive col-lg-12 col-md-12 col-sm-12">
                                 <div class="form-group">
@@ -199,8 +199,8 @@
                                                 <th rowspan="2" class="text-center">Age in completed years (As on 31/03/2020)<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Gender<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Marital Status<span class="text-danger">*</span></th>
-                                                <!--<th rowspan="2" class="text-center">Is Child Disabled ?<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">Disability Type<span class="text-danger">*</span></th>-->
+                                                <th rowspan="2" class="text-center">Is Child Disabled ?<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Disability Type<span class="text-danger">*</span></th>
 												
 												<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
 												
@@ -335,7 +335,7 @@
                                                                     ?>
                                                                 </select>
                                                             </td>
-                                                            <!--<td>
+                                                            <td>
                                                                 <?php
                                                                 $disability_dependency = 'disabled';
                                                                 if(isset($children_detail['OoscChildrenTempDetail']['ocd_is_child_disabled']) && $children_detail['OoscChildrenTempDetail']['ocd_is_child_disabled'] == "2") {
@@ -363,7 +363,7 @@
                                                                     }
                                                                     ?>
                                                                 </select>
-                                                            </td>-->
+                                                            </td>
 																			<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
                                                             <td>
                                                                 <select class="form-control select_tabular" id="seeing_<?php echo $counter;?>" name="seeing_<?php echo $counter;?>" data-rule-mandatory="true">
@@ -823,7 +823,7 @@
                                                                 ?>
                                                             </select>
                                                         </td>
-                                                        <!--<td>
+                                                        <td>
                                                             <?php
                                                             $disability_dependency = 'disabled';
                                                             ?>
@@ -844,7 +844,7 @@
                                                                 }
                                                                 ?>
                                                             </select>
-                                                        </td>-->
+                                                        </td>
 														<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
                                                         <td>
                                                             <select class="form-control select_tabular" id="seeing_<?php echo $counter;?>" name="seeing_<?php echo $counter;?>" data-rule-mandatory="true">
@@ -1180,7 +1180,7 @@
         var index = field_name.substring(pos+1);
         if(selection != ''){
             var dob = new Date(selection);
-            var today = new Date('2020-03-31');
+            var today = new Date('2021-03-31');
             var dayDiff = Math.ceil(today.getTime() - dob.getTime()) / (1000 * 60 * 60 * 24 * 365);
             var age = parseInt(dayDiff);
             $('input[name=age_'+index+']').val(age);

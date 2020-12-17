@@ -26,7 +26,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
         <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
 	<?php
-		echo $this->Html->meta('icon');
+		//echo $this->Html->meta('icon');
                 echo $this->Html->css(array('Icons/Icomoon/styles.css', 'bootstrap.css', 'core.css', 'components.css', 'colors.css','custom.css','custom_table_list.css','imageviewer.css','jquery.Jcrop.css','custom-new.css', 'tokenize2.css'));                
         ?>
         	<script type="text/javascript" src="https://www.google.com/jsapi"></script>
