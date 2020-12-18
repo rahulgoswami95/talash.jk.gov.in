@@ -5,7 +5,7 @@
 
 <div class="row">
     
-    <div class="col-lg-8 col-md-8 col-sm-6">
+    <div class="col-lg-9 col-md-9 col-sm-6">
         <div class="card">
             <h5 class="card-header">About Us</h5>
             <div class="card-body">
@@ -29,7 +29,7 @@
             </div>
         </div>
     </div>
-    <div class="col-lg-4 col-md-4 col-sm-6">
+    <div class="col-lg-3 col-md-3 col-sm-6">
         <div class="card">
             <h5 class="card-header">Login</h5>
             <div class="card-body">
