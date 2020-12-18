@@ -77,7 +77,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
                                 <label class="display-block">Gender</label>
-                                <span class="text-semibold"><?php echo ($children_detail['OoscChildrenTempDetail']['ocd_gender'] == '1') ? 'Male' : 'Female'; ?></span>
+                                <span class="text-semibold"><?php echo ($children_detail['OoscChildrenTempDetail']['ocd_gender'] == '1') ? 'Male' :  ($children_detail['OoscChildrenTempDetail']['ocd_gender'] == '2') ?  'Female': 'Transgender' ; ?></span>
                             </div>
                         </div>
                     </div>

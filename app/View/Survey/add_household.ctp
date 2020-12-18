@@ -437,7 +437,7 @@
                                 </label>
                                 <label class="radio-inline">
                                     <input type="radio" name="gender_1" value="3" <?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_household_gender']) && $survey_details['OoscHouseholdTempDetail']['ohd_household_gender'] == '3') { echo 'checked'; } ?>>
-                                    Other
+                                    Transgender
                                 </label>
                             </div>
                         </div>
