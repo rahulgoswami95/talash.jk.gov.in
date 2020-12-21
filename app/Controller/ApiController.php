@@ -2582,8 +2582,8 @@ class ApiController extends AppController {
     //                                }else{
     //                                    $calculate_age = 2018 - $dob;
     //                                }
-                                    //Made changes to calculate the DOB till 31-March-2020.
-                                    $calculate_age = date_diff(date_create('2020-03-31'), date_create($child['dob']))->y;
+                                    //Made changes to calculate the DOB till 31-March-2021.
+                                    $calculate_age = date_diff(date_create('2021-03-31'), date_create($child['dob']))->y;
 
                                     if ($calculate_age != $age) {
                                         $validated = false;
