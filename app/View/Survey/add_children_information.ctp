@@ -1372,34 +1372,17 @@
         var field_name = $(data).attr('name');
         var pos = field_name.lastIndexOf('_');
         var index = field_name.substring(pos+1);
-
-        /*Changes added by Harsh to enable/disable fields as required in OOSC Jharkhand only - on 24-Nov-2020*/
-//        if(selection != '45'){
-//            $('select[name=dropout_class_'+index+']').removeAttr('disabled');//dropout class
-//            $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
-//            $('select[name=reason1_'+index+']').removeAttr('disabled');
-//            $('select[name=reason2_'+index+']').removeAttr('disabled');
-//        } else {
-//            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
-//            $('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');//dropout class due to covid
-//            $('select[name=reason1_'+index+']').attr('disabled','disabled');
-//            $('select[name=reason1_'+index+']').val('57');
-//            $('select[name=reason2_'+index+']').attr('disabled','disabled');
-//            $('select[name=reason2_'+index+']').val('57');
-//        }
-        /*EoC Changes added by Harsh Agarwal for OOSC Jharkhand*/
         
         /*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
         if(selection == '348'){
             $('select[name=enrolled_class_'+index+']').removeAttr('disabled');
             $('select[name=enrolled_institute_'+index+']').removeAttr('disabled');
             $('select[name=is_commuting_outside_'+index+']').removeAttr('disabled');
-            //$('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
-            //$('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');//dropout class due to covid
-            //$('select[name=reason1_'+index+']').attr('disabled','disabled');
-            //$('select[name=reason1_'+index+']').val('57');
-            //$('select[name=reason2_'+index+']').attr('disabled','disabled');
-            //$('select[name=reason2_'+index+']').val('57');
+            
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
+            $('select[name=reason1_'+index+']').attr('disabled','disabled');
+            $('select[name=reason2_'+index+']').attr('disabled','disabled');
+            $('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');
         }
         else if(selection == '349'){
             $('select[name=enrolled_class_'+index+']').removeAttr('disabled');
@@ -1408,7 +1391,8 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
-//            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class   
+            
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
         }
         else if(selection == '350'){
             $('select[name=enrolled_class_'+index+']').removeAttr('disabled');
@@ -1417,7 +1401,8 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
-//            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class   
+            
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
         }
         else if(selection == '351'){
             $('select[name=enrolled_class_'+index+']').removeAttr('disabled');
@@ -1426,18 +1411,32 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
-//            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class   
+            
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
         }
         else if(selection == '352'){
             $('select[name=dropout_class_'+index+']').removeAttr('disabled');//dropout class
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            
+            $('select[name=enrolled_class_'+index+']').attr('disabled','disabled');
+            $('select[name=enrolled_institute_'+index+']').attr('disabled','disabled');
+            $('select[name=is_commuting_outside_'+index+']').attr('disabled','disabled');
+            $('select[name=transport_mode_'+index+']').attr('disabled','disabled');
+            $('input[name=school_distance_'+index+']').attr('disabled','disabled');
         }
         else if(selection == '353'){
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
+            $('select[name=enrolled_class_'+index+']').attr('disabled','disabled');
+            $('select[name=enrolled_institute_'+index+']').attr('disabled','disabled');
+            $('select[name=is_commuting_outside_'+index+']').attr('disabled','disabled');
+            $('select[name=transport_mode_'+index+']').attr('disabled','disabled');
+            $('input[name=school_distance_'+index+']').attr('disabled','disabled');
         }
         else{
             $('select[name=enrolled_class_'+index+']').attr('disabled','disabled');
@@ -1452,8 +1451,11 @@
             $('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');//dropout/not attending class due to covid
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
             $('select[name=is_commuting_outside_'+index+']').attr('disabled','disabled');
+            $('select[name=transport_mode_'+index+']').attr('disabled','disabled');
+            $('input[name=school_distance_'+index+']').attr('disabled','disabled');
         }
         /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
+        
     }
 	
 	/*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
@@ -1521,12 +1523,12 @@
             $('select[name=enrolled_class_'+index+']').removeAttr('disabled');
             $('select[name=enrolled_institute_'+index+']').removeAttr('disabled');
             $('select[name=is_commuting_outside_'+index+']').removeAttr('disabled');
-            //$('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
-            //$('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');//dropout class due to covid
-            //$('select[name=reason1_'+index+']').attr('disabled','disabled');
-            //$('select[name=reason1_'+index+']').val('57');
-            //$('select[name=reason2_'+index+']').attr('disabled','disabled');
-            //$('select[name=reason2_'+index+']').val('57');
+            
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
+            $('select[name=reason1_'+index+']').attr('disabled','disabled');
+            $('select[name=reason2_'+index+']').attr('disabled','disabled');
+            $('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');
+            
         }
         else if(selection == '349'){
             $('select[name=enrolled_class_'+index+']').removeAttr('disabled');
@@ -1535,7 +1537,8 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
-//            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class   
+            
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
         }
         else if(selection == '350'){
             $('select[name=enrolled_class_'+index+']').removeAttr('disabled');
@@ -1544,7 +1547,8 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
-//            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class   
+            
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
         }
         else if(selection == '351'){
             $('select[name=enrolled_class_'+index+']').removeAttr('disabled');
@@ -1553,18 +1557,33 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
-//            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class   
+            
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
         }
         else if(selection == '352'){
             $('select[name=dropout_class_'+index+']').removeAttr('disabled');//dropout class
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            
+            $('select[name=enrolled_class_'+index+']').attr('disabled','disabled');
+            $('select[name=enrolled_institute_'+index+']').attr('disabled','disabled');
+            $('select[name=is_commuting_outside_'+index+']').attr('disabled','disabled');
+            $('select[name=transport_mode_'+index+']').attr('disabled','disabled');
+            $('input[name=school_distance_'+index+']').attr('disabled','disabled');
+            
         }
         else if(selection == '353'){
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
+            $('select[name=enrolled_class_'+index+']').attr('disabled','disabled');
+            $('select[name=enrolled_institute_'+index+']').attr('disabled','disabled');
+            $('select[name=is_commuting_outside_'+index+']').attr('disabled','disabled');
+            $('select[name=transport_mode_'+index+']').attr('disabled','disabled');
+            $('input[name=school_distance_'+index+']').attr('disabled','disabled');
         }
         else{
             $('select[name=enrolled_class_'+index+']').attr('disabled','disabled');
@@ -1579,6 +1598,8 @@
             $('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');//dropout/not attending class due to covid
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
             $('select[name=is_commuting_outside_'+index+']').attr('disabled','disabled');
+            $('select[name=transport_mode_'+index+']').attr('disabled','disabled');
+            $('input[name=school_distance_'+index+']').attr('disabled','disabled');
         }
         /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
         
