@@ -1931,13 +1931,14 @@ class SurveyController extends AppController {
 						'drop_girls_1617' => $drop_girls_1617,
 						//EOC-Columns added to capture OOSC Count by Population, Enrolment and Other Status - added by Harsh Agarwal on 23-Nov-2020
 						'is_migrated' => $is_migrated,
-						//Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020
-                        /*'migration_category' => $seasonal_migration,
+						/*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
+                        'migration_category' => $seasonal_migration,
                         'when_migrated' => $when_migrated,
                         'when_return' => $when_return,
                         'where_migrated' => $where_migrated,
                         'state_where_migrated' => $state,
-                        'who_migrated' => $who_migrated,*/
+                        'who_migrated' => $who_migrated,
+                        /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
                         'latitude' => '',
                         'longitude' => '',
                         'approval_status' => $approval_status,

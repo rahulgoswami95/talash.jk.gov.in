@@ -199,8 +199,8 @@
                                                 <th rowspan="2" class="text-center">Age in completed years (As on 31/03/2021)<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Gender<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Marital Status<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">Is Child Disabled ?<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">Disability Type<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Does the child have a disability certificate?/ UDID card<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">If yes, which is the disability that is mentioned in the disability certificate<span class="text-danger">*</span></th>
 												
 												<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
 												
@@ -215,8 +215,8 @@
                                                 <th rowspan="2" class="text-center">Currently Enrolled in Class<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Currently Enrolled in Institute<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Is commuting outside ?<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">Mode of Transport<span class="text-danger">*</span></th>
-                                                <th rowspan="2" class="text-center">School Distance (In KM.)<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Mode of transport to commute<span class="text-danger">*</span></th>
+                                                <th rowspan="2" class="text-center">Distance of the school from the village/city (in km)<span class="text-danger">*</span></th>
 												
                                                 <th rowspan="2" class="text-center">Dropout Class<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Whether child is dropout or not attending school due to impact of COVID-19<span class="text-danger">*</span></th>
@@ -581,7 +581,7 @@
                                                                 } else {
                                                                     $disabled = 'disabled';
                                                                 }*/
-                                                                                                                            if (isset($children_detail['OoscChildrenTempDetail']['ocd_education_status']) && $children_detail['OoscChildrenTempDetail']['ocd_education_status'] != '45') {
+                                                                if (isset($children_detail['OoscChildrenTempDetail']['ocd_education_status']) && $children_detail['OoscChildrenTempDetail']['ocd_education_status'] != '45') {
                                                                     $disabled = '';
                                                                 } else {
                                                                     $disabled = 'disabled';
@@ -683,10 +683,10 @@
                                                                     <option value="">Select</option>
                                                                     <?php
 																	
-																	$ocdChildStatusArray = array();
-																	if(isset($children_detail['OoscChildrenTempDetail']['ocd_child_status'])){
-																		$ocdChildStatusArray = explode(',', $children_detail['OoscChildrenTempDetail']['ocd_child_status']);
-																	}
+                                                                    $ocdChildStatusArray = array();
+                                                                    if(isset($children_detail['OoscChildrenTempDetail']['ocd_child_status'])){
+                                                                            $ocdChildStatusArray = explode(',', $children_detail['OoscChildrenTempDetail']['ocd_child_status']);
+                                                                    }
 																	
                                                                     if (isset($cc_child_status) && !empty($cc_child_status)) {
                                                                         foreach ($cc_child_status as $child_status) {
@@ -730,21 +730,22 @@
                                                                     ?>
                                                                 </select>
                                                             </td>
-															<td>
+                                                            
+                                                            <td>
                                                                 <select class="form-control select_tabular" id="plan_enrolment_status_<?php echo $counter;?>" name="plan_enrolment_status_<?php echo $counter;?>" data-rule-mandatory="true">
-																	<option value="">Select Enrolment Status</option>
-																	<?php
-																	if (isset($pi_enrol_plan) && !empty($pi_enrol_plan)) {
-																		foreach ($pi_enrol_plan as $enrol_plan) {
-																			if (isset($children_detail['OoscChildrenTempDetail']['ocd_enrol_plan']) && $children_detail['OoscChildrenTempDetail']['ocd_enrol_plan'] == $enrol_plan['OoscDropdownContent']['odrc_id']) {
-																				echo '<option selected value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
-																			} else {
-																				echo '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
-																			}
-																		}
-																	}
-																	?>
-																</select>
+                                                                        <option value="">Select Enrolment Status</option>
+                                                                        <?php
+                                                                        if (isset($pi_enrol_plan) && !empty($pi_enrol_plan)) {
+                                                                                foreach ($pi_enrol_plan as $enrol_plan) {
+                                                                                        if (isset($children_detail['OoscChildrenTempDetail']['ocd_enrol_plan']) && $children_detail['OoscChildrenTempDetail']['ocd_enrol_plan'] == $enrol_plan['OoscDropdownContent']['odrc_id']) {
+                                                                                                echo '<option selected value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+                                                                                        } else {
+                                                                                                echo '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+                                                                                        }
+                                                                                }
+                                                                        }
+                                                                        ?>
+                                                                </select>
                                                             </td>
                                                         </tr>
                                                     <?php 
@@ -1034,7 +1035,7 @@
                                                             //If commuting outside is selected yes then only transportation and school distance fields will be enabled.
                                                             $commuting_outside_dependent_disable = 'disabled';
                                                             ?>
-                                                            <select class="form-control select_tabular" name="is_commuting_outside_<?php echo $counter;?>" data-rule-mandatory="true">
+                                                            <select class="form-control select_tabular" name="is_commuting_outside_<?php echo $counter;?>" data-rule-mandatory="true" <?php echo $disabled;?>>
                                                                 <option value="">Select</option>
                                                                 <option value="1">No</option>
                                                                 <option value="2">Yes</option>
@@ -1108,18 +1109,19 @@
                                                                 ?>
                                                             </select>
                                                         </td>
-														<td>
-															<select class="form-control select_tabular" id="plan_enrolment_status_<?php echo $counter;?>" name="plan_enrolment_status_<?php echo $counter;?>" data-rule-mandatory="true">
-																<option value="">Select Enrolment Status</option>
-																<?php
-																if (isset($pi_enrol_plan) && !empty($pi_enrol_plan)) {
-																	foreach ($pi_enrol_plan as $enrol_plan) {
-																		echo '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
-																	}
-																}
-																?>
-															</select>
-														</td>
+                                                        
+                                                        <td>
+                                                            <select class="form-control select_tabular" id="plan_enrolment_status_<?php echo $counter;?>" name="plan_enrolment_status_<?php echo $counter;?>" data-rule-mandatory="true">
+                                                                    <option value="">Select Enrolment Status</option>
+                                                                    <?php
+                                                                    if (isset($pi_enrol_plan) && !empty($pi_enrol_plan)) {
+                                                                            foreach ($pi_enrol_plan as $enrol_plan) {
+                                                                                    echo '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+                                                                            }
+                                                                    }
+                                                                    ?>
+                                                            </select>
+                                                        </td>
                                                     </tr>
                                                 <?php 
                                                     $counter++;
@@ -1185,21 +1187,21 @@
             var age = parseInt(dayDiff);
             $('input[name=age_'+index+']').val(age);
 			
-			//BOC: Made changes by Arihant Jain on 10-December-2020 to select the marital status option on basis of age
-			if(age <= 10){
-				$('#marital_status_'+index).attr('disabled', 'disabled');
-				$("#marital_status_"+index+" option").filter(function() {
-					return this.text == '1-Never Married'; 
-				}).attr('selected', true);
-				$('#marital_status_'+index).select2().val('1-Never Married');
-			}else{
-				$('#marital_status_'+index).removeAttr("disabled");
-				$('#marital_status_'+index+' option').filter(function() {
-					return ($(this).text() == '1-Never Married');
-				}).prop('selected', true);
-				$('#marital_status_'+index).select2().val('1-Never Married');
-			}
-			//EOC: Made changes by Arihant Jain on 10-December-2020 to select the marital status option on basis of age
+            //BOC: Made changes by Arihant Jain on 10-December-2020 to select the marital status option on basis of age
+            if(age <= 10){
+                    $('#marital_status_'+index).attr('disabled', 'disabled');
+                    $("#marital_status_"+index+" option").filter(function() {
+                            return this.text == '1-Never Married'; 
+                    }).attr('selected', true);
+                    $('#marital_status_'+index).select2().val('1-Never Married');
+            }else{
+                    $('#marital_status_'+index).removeAttr("disabled");
+                    $('#marital_status_'+index+' option').filter(function() {
+                            return ($(this).text() == '1-Never Married');
+                    }).prop('selected', true);
+                    $('#marital_status_'+index).select2().val('1-Never Married');
+            }
+            //EOC: Made changes by Arihant Jain on 10-December-2020 to select the marital status option on basis of age
         }
     });
     //EOC: Calcualting Age till 31-Mar-2020 and showing in the Age field. By Akash Roshan On 11-November-2020 PM ID: 119819
@@ -1347,7 +1349,7 @@
                     if (data != '') {
                         data = $.parseJSON(data);
                         if (data.response.status == 'failure') {
-                            $("#child_top_div").before('<div class="alert alert-danger no-border"><button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">Close</span></button>'+data.response.message+'</div>');
+                            $("#child_top_div").before('<div class="alert alert-danger no-border"><button type="button" class="close" data-dismiss="alert"><span>ï¿½</span><span class="sr-only">Close</span></button>'+data.response.message+'</div>');
                             setTimeout(function() { $(".alert-danger").fadeOut( "slow" ); }, 10000);
                         } else if (data.response.status == 'success') {
                             <?php if (!$edit) { ?>
@@ -1371,24 +1373,24 @@
         var pos = field_name.lastIndexOf('_');
         var index = field_name.substring(pos+1);
 
-		/*Changes added by Harsh to enable/disable fields as required in OOSC Jharkhand only - on 24-Nov-2020*/
-		if(selection != '45'){ 
-			$('select[name=dropout_class_'+index+']').removeAttr('disabled');//dropout class
-			$('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+        /*Changes added by Harsh to enable/disable fields as required in OOSC Jharkhand only - on 24-Nov-2020*/
+        if(selection != '45'){
+            $('select[name=dropout_class_'+index+']').removeAttr('disabled');//dropout class
+            $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
-		} else {
-			$('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
-			$('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');//dropout class due to covid
+        } else {
+            $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
+            $('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');//dropout class due to covid
             $('select[name=reason1_'+index+']').attr('disabled','disabled');
             $('select[name=reason1_'+index+']').val('57');
             $('select[name=reason2_'+index+']').attr('disabled','disabled');
             $('select[name=reason2_'+index+']').val('57');
-		}
-		/*EoC Changes added by Harsh Agarwal for OOSC Jharkhand*/
-		
-		/*Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020*/
-        /*if(selection == '47'){
+        }
+        /*EoC Changes added by Harsh Agarwal for OOSC Jharkhand*/
+	
+        /*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
+        if(selection == '47'){
             $('select[name=enrolled_class_'+index+']').removeAttr('disabled');
             $('select[name=enrolled_institute_'+index+']').removeAttr('disabled');
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
@@ -1438,12 +1440,13 @@
             $('input[name=enrolled_class1_'+index+']').attr('disabled','disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');//dropout/not attending class due to covid
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
-        }*/
+        }
+        /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
     }
 	
-	/*Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020*/
+	/*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
     <?php //BOC: Made changes to set the dependent fields according to the education status. By Akash Roshan On 11-November-2020 PM ID: 119819?>
-    /*$("select[name^=education_status_]").each(function(){
+    $("select[name^=education_status_]").each(function(){
         var selection = $(this).val();
         var field_name = $(this).attr('name');
         var pos = field_name.lastIndexOf('_');
@@ -1499,9 +1502,8 @@
             $('select[name=is_child_dropout_covid_reason_'+index+']').attr('disabled','disabled');//dropout/not attending class due to covid
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
         }
-    });*/
+    });
     <?php //EOC: Made changes to set the dependent fields according to the education status. By Akash Roshan On 11-November-2020 PM ID: 119819?>
-    
     
     //Function to enable/diable the aadhar no. fields
     function aadhar_dependency(data) {

@@ -114,8 +114,8 @@ class OoscChildrenTempDetail extends AppModel {
                             'ocd_dob_verification_source' => (int) $child['dob_source'],
                             'ocd_is_child_disabled' => (int) $child['is_child_disabled'],
                             'ocd_disability_type' => (int) $child['disability_type'],
-                            //Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020
-                            /*'ocd_seeing_status' => (int) $child['seeing_status'],
+                            /*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
+                            'ocd_seeing_status' => (int) $child['seeing_status'],
                             'ocd_hearing_status' => (int) $child['hearing_status'],
                             'ocd_walking_status' => (int) $child['walking_status'],
                             'ocd_fine_motor_status' => (int) $child['fine_motor_status'],
@@ -126,16 +126,19 @@ class OoscChildrenTempDetail extends AppModel {
                             'ocd_behaviour_status' => (int) $child['behaviour_status'],
                             'ocd_making_friends_status' => (int) $child['making_friends_status'],
                             'ocd_is_child_engaged_work' => (int) $child['is_child_engaged'],
-                            'ocd_work_status_last_30_days' => (int) $child['work_status'],*/
+                            'ocd_work_status_last_30_days' => (int) $child['work_status'],
+                            /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
                             'ocd_education_status' => (int) $child['education_status'],
-                            //Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020
-                            /*'ocd_enrolled_class' => (int) $child['enrolled_class'],
+                            /*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
+                            'ocd_enrolled_class' => (int) $child['enrolled_class'],
                             'ocd_enrolled_institute' => (int) $child['enrolled_institute'],
                             'ocd_is_commuting_outside' => (int) $child['is_commuting_outside'],
-                            'ocd_mode_of_transport' => (int) $child['mode_of_transport'],*/
+                            'ocd_mode_of_transport' => (int) $child['mode_of_transport'],
+                            /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
                             'ocd_dropout_class' => $child['dropout_class'],
-                            //Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020
-                            /*'ocd_school_distance' => $child['school_distance'],*/
+                            /*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
+                            'ocd_school_distance' => $child['school_distance'],
+                            /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
                             'ocd_covid_reason' => $child['covid_reason'],
                             'ocd_enrol_plan' => (int) $child['enroll_plan'],
                             'ocd_child_status' => is_array($child['child_status'])?implode(',', $child['child_status']): $child['child_status'],
@@ -191,8 +194,8 @@ class OoscChildrenTempDetail extends AppModel {
                             'ocd_dob_verification_source' => (int) $child['dob_source'],
                             'ocd_is_child_disabled' => $child['is_child_disabled'],
                             'ocd_disability_type' => (int) $child['disability_type'],
-                            //Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020
-                            /*'ocd_seeing_status' => (int) $child['seeing_status'],
+                            /*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
+                            'ocd_seeing_status' => (int) $child['seeing_status'],
                             'ocd_hearing_status' => (int) $child['hearing_status'],
                             'ocd_walking_status' => (int) $child['walking_status'],
                             'ocd_fine_motor_status' => (int) $child['fine_motor_status'],
@@ -203,14 +206,16 @@ class OoscChildrenTempDetail extends AppModel {
                             'ocd_behaviour_status' => (int) $child['behaviour_status'],
                             'ocd_making_friends_status' => (int) $child['making_friends_status'],
                             'ocd_is_child_engaged_work' => $child['is_child_engaged'],
-                            'ocd_work_status_last_30_days' => (int) $child['work_status'],*/
+                            'ocd_work_status_last_30_days' => (int) $child['work_status'],
+                            /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
                             'ocd_education_status' => $child['education_status'],
-                            //Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020
-                            /*'ocd_enrolled_class' => $child['enrolled_class'],
+                            /*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
+                            'ocd_enrolled_class' => $child['enrolled_class'],
                             'ocd_enrolled_institute' => $child['enrolled_institute'],
                             'ocd_is_commuting_outside' => (int) $child['is_commuting_outside'],
                             'ocd_mode_of_transport' => (int) $child['mode_of_transport'],
-                            'ocd_school_distance' => $child['school_distance'],*/
+                            'ocd_school_distance' => $child['school_distance'],
+                            /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
                             'ocd_dropout_class' => $child['dropout_class'],
                             'ocd_covid_reason' => $child['covid_reason'],
                             'ocd_enrol_plan' => (int) $child['enroll_plan'],
