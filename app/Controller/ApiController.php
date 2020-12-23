@@ -451,6 +451,15 @@ class ApiController extends AppController {
                      */
                     $is_user_exist = $this->OoscUser->getCount(array('ou_id' => (int) $params['user_id']));
                     if($is_user_exist) {
+                        
+                        //BOC: Added by Arihant Jain on 18-Dec-2020 to get and send the household approx count on configuration API
+                        $household_approx_count = '';
+                        $userDetails = $this->OoscUser->getUser($params['user_id']);
+                        if (isset($userDetails['OoscUser']['ou_household_approx_count']) && $userDetails['OoscUser']['ou_household_approx_count'] != '' && $userDetails['OoscUser']['ou_household_approx_count'] != NULL) {
+                            $household_approx_count = $userDetails['OoscUser']['ou_household_approx_count'];
+                        }
+                        //EOC: Added by Arihant Jain on 18-Dec-2020 to get and send the household approx count on configuration API
+                        
                         /*
                             SELECT
                                 COUNT(*) AS `count`
@@ -469,6 +478,7 @@ class ApiController extends AppController {
                                 `ona_user_id` = 1 AND `ona_status` = '0'
                          */
                         $unread_notification_count = $this->OoscNotificationAlert->getNotificationCountForUser($params['user_id'], 0 /* 0 for unread notification */);
+                        
                         $output['response'] = array(
 			    'status' => 'success',
 			    //BOC: Made changes to change the message_code and read the message from the database. By Akash Roshan On 30-Oct-2020  PM ID: 119818
@@ -479,6 +489,7 @@ class ApiController extends AppController {
 				'survey_year' => Configure::read('SURVEY_YEAR'),
 				'notification_count' => $notification_count,
 				'unread_notification_count' => $unread_notification_count,
+                                'household_approx_count' => $household_approx_count,
 			    )
 			);
 		    }
@@ -1161,6 +1172,29 @@ class ApiController extends AppController {
                                                         $listUserArea['district'][$userDistrict['oosc_districts']['od_id']]['blocks'][$userBlock['oosc_blocks']['ob_id']]['clusters'][$userCluster['oosc_clusters']['oc_id']]['panchayats']['1']['villages']['1']['habitations']['1']['id'] = '1';
                                                         $listUserArea['district'][$userDistrict['oosc_districts']['od_id']]['blocks'][$userBlock['oosc_blocks']['ob_id']]['clusters'][$userCluster['oosc_clusters']['oc_id']]['panchayats']['1']['villages']['1']['habitations']['1']['name'] = (object) array();
                                                     }
+                                                    
+                                                    //BOC: Added by Arihant Jain on 18-Dec-2020 to get and add the assembly data in the $listUserArea array to send on app
+                                                    $userAssemblies = $this->OoscUserArea->getAssembliesByDistrict($user_id, $userDistrict['oosc_districts']['od_id']);
+                                                    if (!empty($userAssemblies)) {
+                                                        foreach ($userAssemblies as $userAssembly) {
+                                                            $listUserArea['assemblies'][$userAssembly['oosc_assemblies']['oa_id']]['id'] = $userAssembly['oosc_assemblies']['oa_id'];
+                                                            $listUserArea['assemblies'][$userAssembly['oosc_assemblies']['oa_id']]['name'][$userAssembly['oosc_assembly_details']['language_id']] = array(
+                                                                'language_code' => $listLanguage[$userAssembly['oosc_assembly_details']['language_id']],
+                                                                'value' => $userAssembly['oosc_assembly_details']['assembly_name']
+                                                            );
+                                                        }
+                                                    }else{
+                                                        $listUserArea['assemblies'] = (object) array();
+                                                    }
+                                                    //EOC: Added by Arihant Jain on 18-Dec-2020 to get and add the assembly data in the $listUserArea array to send on app
+                                                    
+                                                    //BOC: Added by Arihant Jain on 18-Dec-2020 to get and add the dise code and school name
+                                                    $userSchoolDetails = $this->OoscUserArea->getSchoolDetailsByUserId($user_id);
+                                                    if(!empty($userSchoolDetails)){
+                                                        $listUserArea['dise_code'] = $userSchoolDetails['OoscDiseCode']['odc_dise_code'];
+                                                        $listUserArea['school_name'] = $userSchoolDetails['OoscDiseCode']['odc_school_name'];
+                                                    }
+                                                    //EOC: Added by Arihant Jain on 18-Dec-2020 to get and add the dise code and school name
                                                 }
                                             }
                                         }
@@ -2301,6 +2335,13 @@ class ApiController extends AppController {
                     $survey_year = $params['year'];
                     //Added the type parameter in the API. It can have value - 1/2/3 (1 - Survey, 2 - Planning, 3 - Monitoring)
                     $type = $params['type'];
+                    
+                    //BOC: Added by Arihant Jain on 18-December-2020 to fetch the household approx count and save in users table
+                    $household_approx_count = isset($params['household_approx_count']) && $params['household_approx_count'] != '' && $params['household_approx_count'] != NULL ? $params['household_approx_count'] : '';
+                    if(isset($household_approx_count) && $household_approx_count != '' && isset($user_id) && isset($type) && $type == 1){
+                        $this->OoscUser->updateHouseholdApproxCount($user_id, $household_approx_count);
+                    }
+                    //EOC: Added by Arihant Jain on 18-December-2020 to fetch the household approx count and save in users table
                     
                     //Validate each input field coming from Mobile App
                     $validated = true;

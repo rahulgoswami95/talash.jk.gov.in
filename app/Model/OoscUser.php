@@ -276,4 +276,42 @@ class OoscUser extends AppModel {
      * PM ID: 119820
      */
     
+    
+    /* Start:
+     * Function Name: updateHouseholdApproxCount
+     * PURPOSE: This function will update household approx count on users table
+     * PARAMETERS:
+     *  1. $user_id - User Id
+     *  2. $household_approx_count - Household approx count which will come from app
+     * RETURN VALUES:
+     *   1. N/A
+     * CALLED FROM:
+     *   1. \app\Controller\ApiController.php
+      ////////////////////////CHANGE LOG/////////////////////////////////////////
+     * -------------------------------------------------------------------------
+     * By: Arihant Jain
+     * Date: 18-Dec-2020
+     * PM ID: 
+     * CHANGES: FIRST WRITE-UP
+     * -------------------------------------------------------------------------
+      ///////////////////////////////////////////////////////////////////////////
+     */
+    public function updateHouseholdApproxCount($user_id = '', $household_approx_count = ''){
+        $return_result = '';
+        if(!empty($user_id) && !empty($household_approx_count)) {
+            $return_result = $this->updateAll(
+                array(
+                    "ou_household_approx_count" => $household_approx_count,
+                ),
+                array(
+                    "ou_id" => (int) $user_id,
+                )
+            );
+        }
+        return $return_result;
+    }
+    /* End:
+     * Function Name: updateHouseholdApproxCount
+     * PM ID:
+     */
 }

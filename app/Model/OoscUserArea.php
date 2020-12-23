@@ -326,6 +326,43 @@ class OoscUserArea extends AppModel {
     }
     
     /**
+     * Function to get User Assembly by District ID
+     * Added by Arihant Jain on 18-December-2020
+     */
+    public function getAssembliesByDistrict($user_id, $district_id) {
+        
+        if (isset($user_id) && !empty($user_id) && isset($district_id) && !empty($district_id)) {
+            $extra_join = array(
+                'type' => 'INNER',
+                'table' => 'oosc_assembly_details',
+                'alias' => 'oosc_assembly_details',
+                'conditions' => array('oosc_assembly_details.oad_assembly_id = oua_assembly_id')
+            );
+            $fields = array('oosc_assemblies.oa_id', 'oosc_assembly_details.oad_assembly_name as assembly_name', 'oosc_assembly_details.oad_language_id as language_id');
+            //Get All User's Assemblies
+            $userAreas = $this->find("all", array(
+                    'conditions' => array(
+                        'oua_user_id' => (int) $user_id,
+                        'oua_district_id' => $district_id
+                    ),
+                    'joins' => array(
+                        array(
+                            'type' => 'INNER',
+                            'table' => 'oosc_assemblies',
+                            'alias' => 'oosc_assemblies',
+                            'conditions' => array('oosc_assemblies.oa_id = oua_assembly_id', 'oosc_assemblies.oa_status' => 1)
+                        ),
+                        $extra_join
+                    ),
+                    'fields' => $fields
+                )
+            );
+            return $userAreas;
+        }
+        return '';
+    }
+    
+    /**
      * Function to get User Clusters by Block ID
      */
     public function getClustersByBlock($user_id, $block_id) {
@@ -928,6 +965,53 @@ class OoscUserArea extends AppModel {
     /* End:
      * Function Name: getMappedVillagesByUserId
      * PM ID: 119820
+     */
+    
+    ///////////////////////////////////////////////////////////////////////////
+    /* Start:
+     * Function Name: getSchoolDetailsByUserId
+     * PURPOSE: This function will return school details
+     * PARAMETERS:
+     *  1. $userId
+     * RETURN VALUES:
+     *   1. school details
+     * CALLED FROM:
+     *   1. \app\Controller\ApiController.php
+      ////////////////////////CHANGE LOG/////////////////////////////////////////
+     * -------------------------------------------------------------------------
+     * By: Arihant Jain
+     * Date: 18-Dec-2020
+     * PM ID: 
+     * CHANGES: FIRST WRITE-UP
+     * -------------------------------------------------------------------------
+      ///////////////////////////////////////////////////////////////////////////
+     */
+    public function getSchoolDetailsByUserId($userId) {
+        $return_result = array();
+        if (!empty($userId)) {
+            $return_result = $this->find('first', array(
+                    'fields' => array(
+                        'OoscDiseCode.odc_dise_code, OoscDiseCode.odc_school_name'
+                    ),
+                    'joins' => array(
+                        array(
+                            'type' => 'INNER',
+                            'table' => 'oosc_dise_codes',
+                            'alias' => 'OoscDiseCode',
+                            'conditions' => array('OoscUserArea.oua_dise_code_id = OoscDiseCode.odc_id')
+                        ),
+                    ),
+                    'conditions' => array(
+                        'oua_user_id' => (int) $userId,
+                    )
+                )
+            );
+        }
+        return $return_result;
+    }
+    /* End:
+     * Function Name: getSchoolDetailsByUserId
+     * PM ID:
      */
     
 }
