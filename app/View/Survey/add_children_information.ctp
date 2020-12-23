@@ -87,9 +87,14 @@
                         <input type="hidden" name="approval_status" id="approval_status" value="<?php echo $new_approval_status;?>" />
                         <input type="hidden" name="habitation" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_habitation_id'];?>">
                         <input type="hidden" name="school_code" value="<?php echo $school_code;?>">
+                        <input type="hidden" name="surveyor_name" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_surveyor_name'];?>">
+                        <input type="hidden" name="surveyor_designation" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_surveyor_designation'];?>">
+                        <input type="hidden" name="surveyor_mobile" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_surveyor_mobile'];?>">
                         <input type="hidden" name="main_household_code_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_household_code'];?>">
                         <input type="hidden" name="household_head_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_household_head'];?>">
                         <input type="hidden" name="gender_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_household_gender'];?>">
+                        <input type="hidden" name="household_mobile1_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_household_mobile1'];?>">
+                        <input type="hidden" name="household_mobile2_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_household_mobile2'];?>">
                         <input type="hidden" name="marital_status_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_marital_status'];?>">
                         <input type="hidden" name="religion_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_religion'];?>">
                         <input type="hidden" name="social_group_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_social_group'];?>">
@@ -102,72 +107,72 @@
                         <input type="hidden" name="3_5_years_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_yr_members'];?>">
                         <input type="hidden" name="6_13_years_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_13_yr_members'];?>">
                         <input type="hidden" name="14_18_years_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_18_yr_members'];?>">
-						<!--BOC - Hidden fields added by Harsh Agarwal required for OOSC Jharkhand - added on 24-Nov-2020-->
-						<input type="hidden" name="is_migrated_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_is_migrated'];?>">
-						<input type="hidden" name="population_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_population_boys'];?>">
-						<input type="hidden" name="population_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_population_girls'];?>">
-						<input type="hidden" name="govt_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_govt_boys'];?>">
-						<input type="hidden" name="govt_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_govt_girls'];?>">
-						<input type="hidden" name="pvt_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_affiliated_boys'];?>">
-						<input type="hidden" name="pvt_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_affiliated_girls'];?>">
-						<input type="hidden" name="non_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_non_affiliated_boys'];?>">
-						<input type="hidden" name="non_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_non_affiliated_girls'];?>">						
-						<input type="hidden" name="oosc_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_never_enrolled_boys'];?>">
-						<input type="hidden" name="oosc_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_never_enrolled_girls'];?>">
-						<input type="hidden" name="drop_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_dropped_out_boys'];?>">
-						<input type="hidden" name="drop_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_dropped_out_girls'];?>">
-						
-						<input type="hidden" name="population_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_population_boys'];?>">
-						<input type="hidden" name="population_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_population_girls'];?>">
-						<input type="hidden" name="govt_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_govt_boys'];?>">
-						<input type="hidden" name="govt_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_govt_girls'];?>">
-						<input type="hidden" name="pvt_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_affiliated_boys'];?>">
-						<input type="hidden" name="pvt_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_affiliated_girls'];?>">
-						<input type="hidden" name="non_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_non_affiliated_boys'];?>">
-						<input type="hidden" name="non_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_non_affiliated_girls'];?>">						
-						<input type="hidden" name="oosc_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_never_enrolled_boys'];?>">
-						<input type="hidden" name="oosc_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_never_enrolled_girls'];?>">
-						<input type="hidden" name="drop_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_dropped_out_boys'];?>">
-						<input type="hidden" name="drop_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_dropped_out_girls'];?>">
-						
-						<input type="hidden" name="population_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_population_boys'];?>">
-						<input type="hidden" name="population_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_population_girls'];?>">
-						<input type="hidden" name="govt_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_govt_boys'];?>">
-						<input type="hidden" name="govt_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_govt_girls'];?>">
-						<input type="hidden" name="pvt_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_affiliated_boys'];?>">
-						<input type="hidden" name="pvt_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_affiliated_girls'];?>">
-						<input type="hidden" name="non_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_non_affiliated_boys'];?>">
-						<input type="hidden" name="non_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_non_affiliated_girls'];?>">						
-						<input type="hidden" name="oosc_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_never_enrolled_boys'];?>">
-						<input type="hidden" name="oosc_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_never_enrolled_girls'];?>">
-						<input type="hidden" name="drop_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_dropped_out_boys'];?>">
-						<input type="hidden" name="drop_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_dropped_out_girls'];?>">
-						
-						<input type="hidden" name="population_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_population_boys'];?>">
-						<input type="hidden" name="population_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_population_girls'];?>">
-						<input type="hidden" name="govt_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_govt_boys'];?>">
-						<input type="hidden" name="govt_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_govt_girls'];?>">
-						<input type="hidden" name="pvt_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_affiliated_boys'];?>">
-						<input type="hidden" name="pvt_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_affiliated_girls'];?>">
-						<input type="hidden" name="non_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_non_affiliated_boys'];?>">
-						<input type="hidden" name="non_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_non_affiliated_girls'];?>">						
-						<input type="hidden" name="oosc_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_never_enrolled_boys'];?>">
-						<input type="hidden" name="oosc_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_never_enrolled_girls'];?>">
-						<input type="hidden" name="drop_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_dropped_out_boys'];?>">
-						<input type="hidden" name="drop_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_dropped_out_girls'];?>">
-						
-						<input type="hidden" name="population_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_population_boys'];?>">
-						<input type="hidden" name="population_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_population_girls'];?>">
-						<input type="hidden" name="govt_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_govt_boys'];?>">
-						<input type="hidden" name="govt_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_govt_girls'];?>">
-						<input type="hidden" name="pvt_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_affiliated_boys'];?>">
-						<input type="hidden" name="pvt_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_affiliated_girls'];?>">
-						<input type="hidden" name="non_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_non_affiliated_boys'];?>">
-						<input type="hidden" name="non_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_non_affiliated_girls'];?>">						
-						<input type="hidden" name="oosc_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_never_enrolled_boys'];?>">
-						<input type="hidden" name="oosc_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_never_enrolled_girls'];?>">
-						<input type="hidden" name="drop_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_dropped_out_boys'];?>">
-						<input type="hidden" name="drop_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_dropped_out_girls'];?>">
+                        <!--BOC - Hidden fields added by Harsh Agarwal required for OOSC Jharkhand - added on 24-Nov-2020-->
+                        <input type="hidden" name="is_migrated_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_is_migrated'];?>">
+                        <input type="hidden" name="population_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_population_boys'];?>">
+                        <input type="hidden" name="population_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_population_girls'];?>">
+                        <input type="hidden" name="govt_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_govt_boys'];?>">
+                        <input type="hidden" name="govt_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_govt_girls'];?>">
+                        <input type="hidden" name="pvt_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_affiliated_boys'];?>">
+                        <input type="hidden" name="pvt_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_affiliated_girls'];?>">
+                        <input type="hidden" name="non_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_non_affiliated_boys'];?>">
+                        <input type="hidden" name="non_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_non_affiliated_girls'];?>">						
+                        <input type="hidden" name="oosc_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_never_enrolled_boys'];?>">
+                        <input type="hidden" name="oosc_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_never_enrolled_girls'];?>">
+                        <input type="hidden" name="drop_boys_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_dropped_out_boys'];?>">
+                        <input type="hidden" name="drop_girls_35_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_dropped_out_girls'];?>">
+
+                        <input type="hidden" name="population_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_population_boys'];?>">
+                        <input type="hidden" name="population_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_population_girls'];?>">
+                        <input type="hidden" name="govt_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_govt_boys'];?>">
+                        <input type="hidden" name="govt_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_govt_girls'];?>">
+                        <input type="hidden" name="pvt_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_affiliated_boys'];?>">
+                        <input type="hidden" name="pvt_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_affiliated_girls'];?>">
+                        <input type="hidden" name="non_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_non_affiliated_boys'];?>">
+                        <input type="hidden" name="non_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_non_affiliated_girls'];?>">						
+                        <input type="hidden" name="oosc_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_never_enrolled_boys'];?>">
+                        <input type="hidden" name="oosc_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_never_enrolled_girls'];?>">
+                        <input type="hidden" name="drop_boys_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_dropped_out_boys'];?>">
+                        <input type="hidden" name="drop_girls_610_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_dropped_out_girls'];?>">
+
+                        <input type="hidden" name="population_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_population_boys'];?>">
+                        <input type="hidden" name="population_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_population_girls'];?>">
+                        <input type="hidden" name="govt_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_govt_boys'];?>">
+                        <input type="hidden" name="govt_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_govt_girls'];?>">
+                        <input type="hidden" name="pvt_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_affiliated_boys'];?>">
+                        <input type="hidden" name="pvt_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_affiliated_girls'];?>">
+                        <input type="hidden" name="non_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_non_affiliated_boys'];?>">
+                        <input type="hidden" name="non_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_non_affiliated_girls'];?>">						
+                        <input type="hidden" name="oosc_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_never_enrolled_boys'];?>">
+                        <input type="hidden" name="oosc_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_never_enrolled_girls'];?>">
+                        <input type="hidden" name="drop_boys_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_dropped_out_boys'];?>">
+                        <input type="hidden" name="drop_girls_1113_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_dropped_out_girls'];?>">
+
+                        <input type="hidden" name="population_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_population_boys'];?>">
+                        <input type="hidden" name="population_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_population_girls'];?>">
+                        <input type="hidden" name="govt_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_govt_boys'];?>">
+                        <input type="hidden" name="govt_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_govt_girls'];?>">
+                        <input type="hidden" name="pvt_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_affiliated_boys'];?>">
+                        <input type="hidden" name="pvt_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_affiliated_girls'];?>">
+                        <input type="hidden" name="non_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_non_affiliated_boys'];?>">
+                        <input type="hidden" name="non_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_non_affiliated_girls'];?>">						
+                        <input type="hidden" name="oosc_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_never_enrolled_boys'];?>">
+                        <input type="hidden" name="oosc_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_never_enrolled_girls'];?>">
+                        <input type="hidden" name="drop_boys_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_dropped_out_boys'];?>">
+                        <input type="hidden" name="drop_girls_1415_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_dropped_out_girls'];?>">
+
+                        <input type="hidden" name="population_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_population_boys'];?>">
+                        <input type="hidden" name="population_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_population_girls'];?>">
+                        <input type="hidden" name="govt_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_govt_boys'];?>">
+                        <input type="hidden" name="govt_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_govt_girls'];?>">
+                        <input type="hidden" name="pvt_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_affiliated_boys'];?>">
+                        <input type="hidden" name="pvt_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_affiliated_girls'];?>">
+                        <input type="hidden" name="non_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_non_affiliated_boys'];?>">
+                        <input type="hidden" name="non_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_non_affiliated_girls'];?>">						
+                        <input type="hidden" name="oosc_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_never_enrolled_boys'];?>">
+                        <input type="hidden" name="oosc_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_never_enrolled_girls'];?>">
+                        <input type="hidden" name="drop_boys_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_dropped_out_boys'];?>">
+                        <input type="hidden" name="drop_girls_1617_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_dropped_out_girls'];?>">
 						
 						<!--EOC - Hidden fields added by Harsh Agarwal required for OOSC Jharkhand - added on 24-Nov-2020-->
                         <input type="hidden" name="seasonal_migration_1" value="<?php echo $survey_details['OoscHouseholdTempDetail']['ohd_migration_category'];?>">
@@ -364,7 +369,7 @@
                                                                     ?>
                                                                 </select>
                                                             </td>
-																			<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
+                                                            <!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
                                                             <td>
                                                                 <select class="form-control select_tabular" id="seeing_<?php echo $counter;?>" name="seeing_<?php echo $counter;?>" data-rule-mandatory="true">
                                                                     <option value="">Select</option>
@@ -571,36 +576,38 @@
                                                                     ?>
                                                                 </select>
                                                             </td>
-															
-															<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
+                                                            
+                                                            <!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020-->
                                                             <td>
                                                                 <?php
-																		//Code commented and changes added by Harsh Agarwal as required in OOSC Jharkhand - on 24-Nov-2020
+                                                                //Code commented and changes added by Harsh Agarwal as required in OOSC Jharkhand - on 24-Nov-2020
                                                                 /*if (isset($children_detail['OoscChildrenTempDetail']['ocd_education_status']) && ($children_detail['OoscChildrenTempDetail']['ocd_education_status'] == '47' || $children_detail['OoscChildrenTempDetail']['ocd_education_status'] == '48')) {
                                                                     $disabled = '';
                                                                 } else {
                                                                     $disabled = 'disabled';
                                                                 }*/
-                                                                if (isset($children_detail['OoscChildrenTempDetail']['ocd_education_status']) && $children_detail['OoscChildrenTempDetail']['ocd_education_status'] != '45') {
+                                                                
+                                                                //need to understand this code
+                                                                /*if (isset($children_detail['OoscChildrenTempDetail']['ocd_education_status']) && $children_detail['OoscChildrenTempDetail']['ocd_education_status'] != '45') {
                                                                     $disabled = '';
                                                                 } else {
                                                                     $disabled = 'disabled';
-                                                                }
+                                                                }*/
                                                                 ?>
                                                                 <select class="form-control select_tabular" name="enrolled_class_<?php echo $counter;?>" <?php echo $disabled;?>  data-rule-mandatory="true">
                                                                     <option value="">Select</option>
                                                                     <?php
                                                                     if (isset($cc_class) && !empty($cc_class)) {
                                                                         foreach ($cc_class as $class) {
-                                                                            if (isset($children_detail['OoscChildrenTempDetail']['ocd_education_status']) && isset($children_detail['OoscChildrenTempDetail']['ocd_enrolled_class']) && !empty($children_detail['OoscChildrenTempDetail']['ocd_enrolled_class']) && in_array($children_detail['OoscChildrenTempDetail']['ocd_education_status'], array('47','48'))) {
+//                                                                            if (isset($children_detail['OoscChildrenTempDetail']['ocd_education_status']) && isset($children_detail['OoscChildrenTempDetail']['ocd_enrolled_class']) && !empty($children_detail['OoscChildrenTempDetail']['ocd_enrolled_class']) && in_array($children_detail['OoscChildrenTempDetail']['ocd_education_status'], array('47','48'))) {
                                                                                 if (isset($children_detail['OoscChildrenTempDetail']['ocd_enrolled_class']) && $children_detail['OoscChildrenTempDetail']['ocd_enrolled_class'] == $class['OoscDropdownContent']['odrc_id']) {
                                                                                     echo '<option selected value="' . $class['OoscDropdownContent']['odrc_id'] . '">' . $class['OoscDropdownValue']['odv_value'] . '</option>';
                                                                                 } else {
                                                                                     echo '<option value="' . $class['OoscDropdownContent']['odrc_id'] . '">' . $class['OoscDropdownValue']['odv_value'] . '</option>';
                                                                                 }
-                                                                            } else {
-                                                                                echo '<option value="' . $class['OoscDropdownContent']['odrc_id'] . '">' . $class['OoscDropdownValue']['odv_value'] . '</option>';
-                                                                            }
+//                                                                            } else {
+//                                                                                echo '<option value="' . $class['OoscDropdownContent']['odrc_id'] . '">' . $class['OoscDropdownValue']['odv_value'] . '</option>';
+//                                                                            }
                                                                         }
                                                                     }
                                                                     ?>
@@ -1211,7 +1218,7 @@
         if ($("#form_household").valid()) {
 			
 			//BOC: Validation to check count of never enrolled and dropout children match on household page and childer info page. Also, validation for age group match
-			var total_oosc_boys = parseInt($('input[name=oosc_boys_35_1]').val()) + parseInt($('input[name=oosc_boys_610_1]').val()) + parseInt($('input[name=oosc_boys_1113_1]').val()) + parseInt($('input[name=oosc_boys_1415_1]').val()) + parseInt($('input[name=oosc_boys_1617_1]').val());
+			/*var total_oosc_boys = parseInt($('input[name=oosc_boys_35_1]').val()) + parseInt($('input[name=oosc_boys_610_1]').val()) + parseInt($('input[name=oosc_boys_1113_1]').val()) + parseInt($('input[name=oosc_boys_1415_1]').val()) + parseInt($('input[name=oosc_boys_1617_1]').val());
 			var total_oosc_girls = parseInt($('input[name=oosc_girls_35_1]').val()) + parseInt($('input[name=oosc_girls_610_1]').val()) + parseInt($('input[name=oosc_girls_1113_1]').val()) + parseInt($('input[name=oosc_girls_1415_1]').val()) + parseInt($('input[name=oosc_girls_1617_1]').val());
 			var total_oosc = parseInt(total_oosc_boys) + parseInt(total_oosc_girls);
 			
@@ -1325,7 +1332,7 @@
 				  button: "Ok",
 				});
 				return false;
-			}
+			}*/
 			//EOC: Validation to check count of never enrolled and dropout children match on household page and childer info page. Also, validation for age group match
 			
 			$('.marital-status-class').removeAttr("disabled");

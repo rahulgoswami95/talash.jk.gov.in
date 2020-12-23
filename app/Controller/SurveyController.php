@@ -151,13 +151,13 @@ class SurveyController extends AppController {
                     //EOC: To fetch the dise code and school name by the surveyor user Id. By Akash On 26-Nov-2020
                     
                     //Fetching total children in a household
-					//Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020
-                    //$total_childrens = $survey_details['OoscHouseholdTempDetail']['ohd_0_2_yr_members'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_yr_members'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_13_yr_members'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_18_yr_members'];
-                    //BOC - Total OOSC Count changes added by Harsh Agarwal on 23-Nov-2020
-                    $total_childrens = $survey_details['OoscHouseholdTempDetail']['ohd_3_5_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_dropped_out_girls'];
+                    //Code uncommented by Arihant Jain as needed in OOSC Gujarat - on 23-Nov-2020
+                    $total_childrens = $survey_details['OoscHouseholdTempDetail']['ohd_0_2_yr_members'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_yr_members'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_13_yr_members'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_18_yr_members'];
+                    //Code commented by Arihant Jain as not needed in OOSC Gujarat - on 22-Dec-2020
+                    //$total_childrens = $survey_details['OoscHouseholdTempDetail']['ohd_3_5_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_dropped_out_girls'];
                     $this->set("total_childrens", $total_childrens);
                     $this->set("children_details", $children_details);
-					//EOC - Total OOSC Count changes added by Harsh Agarwal on 23-Nov-2020
+                    //EOC - Total OOSC Count changes added by Harsh Agarwal on 23-Nov-2020
                     $language_id = 1; //Set for the english language.
                     //Children Marital Status Values
                     $cc_marital_status = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childInformation', 'marital_status');
@@ -1757,8 +1757,6 @@ class SurveyController extends AppController {
                 
                 //BOC: Fetching the details of the Migration. By Akash Roshan On 06-November-2020 PM ID: 119819
                 $is_migrated = isset($this->request->data['is_migrated_'.$current_index]) ? $this->request->data['is_migrated_'.$current_index] : 0;
-                
-                //Code commented by Harsh Agarwal as it is not needed in OOSC Jharkhand - on 23-Nov-2020
                 $seasonal_migration = $this->request->data['seasonal_migration_'.$current_index];
                 $when_migrated = isset($this->request->data['when_migrated_'.$current_index]) ? $this->request->data['when_migrated_'.$current_index] : '';
                 $when_return = isset($this->request->data['when_return_'.$current_index]) ? $this->request->data['when_return_'.$current_index] : '';
@@ -1768,10 +1766,9 @@ class SurveyController extends AppController {
                 //EOC: Fetching the details of the Migration. By Akash Roshan On 06-November-2020 PM ID: 119819
                 
                 $children_request = array();
-                //Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 24-Nov-2020
-                //$total_children = $zt_years + $tf_years + $st_years + $fe_years; //Total Children, added the 0_2_years_1 children in the total.
-                //Changes added to calculate total OOSC based on the household form input - on 24-Nov-2020
-                $total_children = $oosc_boys_35 + $oosc_girls_35 + $oosc_boys_610 + $oosc_girls_610 + $oosc_boys_1113 + $oosc_girls_1113 + $oosc_boys_1415 + $oosc_girls_1415 + $oosc_boys_1617 + $oosc_girls_1617 + $drop_boys_35 + $drop_girls_35 + $drop_boys_610 + $drop_girls_610 + $drop_boys_1113 + $drop_girls_1113 + $drop_boys_1415 + $drop_girls_1415 + $drop_boys_1617 + $drop_girls_1617;
+                $total_children = $zt_years + $tf_years + $st_years + $fe_years; //Total Children, added the 0_2_years_1 children in the total
+                //Code commented by Arihant Jain as not needed in OOSC Gujarat - on 22-Dec-2020
+                //$total_children = $oosc_boys_35 + $oosc_girls_35 + $oosc_boys_610 + $oosc_girls_610 + $oosc_boys_1113 + $oosc_girls_1113 + $oosc_boys_1415 + $oosc_girls_1415 + $oosc_boys_1617 + $oosc_girls_1617 + $drop_boys_35 + $drop_girls_35 + $drop_boys_610 + $drop_girls_610 + $drop_boys_1113 + $drop_girls_1113 + $drop_boys_1415 + $drop_girls_1415 + $drop_boys_1617 + $drop_girls_1617;
                 if (isset($total_children) && $total_children > 0) {
                     //Starting indexing from 2 as index 1 was conflict for the some fields in the household and childrens like marital_status_1.
                     for ($i = (0+2); $i < ($total_children+2); $i++) {

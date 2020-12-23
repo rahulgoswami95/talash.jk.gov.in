@@ -1420,7 +1420,7 @@
                                 echo '<input type="hidden" name="survey_id" id="survey_id" value="" />';
                             }
                             ?>
-                            <?php 
+                            <?php
                             echo $this->Html->link('Cancel', array('controller' => 'survey', 'action' => 'householdList'), array('class' => 'btn btn-default mr-10'));
                             ?>
                             <input type="hidden" name="current_index" id="current_index" value="1" />
@@ -1558,7 +1558,7 @@
 										location.href = "<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'householdList')); ?>";
 									} else {
                                                                                 <?php //BOC: Made changes for OOSC JH, to not open the add child page if the total oosc children are 0. By Akash On 26-Nov?>
-                                                                                if($('#total_oosc_total_total').val() > 0) {
+                                                                                if($('#family_total_by_age').val() > 0) {
                                                                                     <?php 
                                                                                     if($edit == true) {
                                                                                         ?>
@@ -1605,6 +1605,14 @@
         } else {
             $("#family_total_by_age,input[name=total_members_1").css("border-color", "");
         }
+
+        //BOC: Added by Arihant Jain on 22-Dec-2020 to enable/disable the Save and Add Child button
+        if($('#family_total_by_age').val() > 0) {
+            $('input[name=saveAndAddChildren]').show();
+        } else {
+            $('input[name=saveAndAddChildren]').hide();
+        }
+        //EOC: Added by Arihant Jain on 22-Dec-2020 to enable/disable the Save and Add Child button
     });
     <?php //EOC: Made changes to fill the total child automatically. By Akash Roshan On 08-November-2020 PM ID: 119819?>
         
@@ -1661,7 +1669,7 @@
     <?php //BOC: Made changes to enable/disable the state on selecting the migration "Where did you come from". By Akash Roshan On 08-November-2020 PM ID: 119819?>
     <?php //BOC: Code to show and Hide the "Save and Add Children" button on the basis of OOSC child on loading page. By Akash On 26-Nov-2020?>
     $(document).ready(function(){
-        if($('#total_oosc_total_total').val() > 0) {
+        if($('#family_total_by_age').val() > 0) {
             $('input[name=saveAndAddChildren]').show();
         } else {
             $('input[name=saveAndAddChildren]').hide();
