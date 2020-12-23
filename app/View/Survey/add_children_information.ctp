@@ -228,7 +228,7 @@
                                                 <th rowspan="2" class="text-center">Child Status<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">First Reason for not being in School<span class="text-danger">*</span></th>
                                                 <th rowspan="2" class="text-center">Second Reason for not being in School<span class="text-danger">*</span></th>
-												<th rowspan="2" class="text-center">Strategy for Mainstreaming of OoSC<span class="text-danger">*</span></th>												
+                                                <th rowspan="2" class="text-center">Strategy for Mainstreaming of OoSC<span class="text-danger">*</span></th>
                                             </tr>
                                             <tr>
                                                 <th class="text-center">Seeing<span class="text-danger">*</span></th>

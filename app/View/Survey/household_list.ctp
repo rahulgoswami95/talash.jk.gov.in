@@ -300,7 +300,7 @@
                                         <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_3_5_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_3_5_yr_members'] : 0; ?></td>
                                         <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_6_13_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_6_13_yr_members'] : 0; ?></td>
                                         <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_14_18_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_14_18_yr_members'] : 0; ?></td>
-                                        <td><?php 
+                                        <!--<td><?php 
                                             //BOC: Made changes to show the surveryor details if found otherwise showing NA. By Akash Roshan On 11-November-2020 PM ID: 119819
                                             if( (!empty($result['OoscUser']['ou_user_first_name']) || !empty($result['OoscUser']['ou_user_first_name']) ) && !empty($result['OoscUser']['ou_user_name'])) {
                                                 echo $result['OoscUser']['ou_user_first_name'] . ' ' . $result['OoscUser']['ou_user_last_name'] . ' (' . $result['OoscUser']['ou_user_name'] . ')';
@@ -308,7 +308,7 @@
                                                 echo 'NA';
                                             }
                                             //EOC: Made changes to show the surveryor details if found otherwise showing NA. By Akash Roshan On 11-November-2020 PM ID: 119819
-                                            ?></td>
+                                            ?></td>-->
                                         <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_surveyor_name']) ? $result['OoscHouseholdTempDetail']['ohd_surveyor_name'] : 'NA'; ?></td>
                                         <td><?php echo date("d-M-Y", strtotime($result['OoscHouseholdTempDetail']['ohd_survey_date'])); ?></td>
                                         <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_survey_year']) ? $result['OoscHouseholdTempDetail']['ohd_survey_year'] : 'NA'; ?></td>
