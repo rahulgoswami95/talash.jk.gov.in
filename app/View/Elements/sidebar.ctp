@@ -41,11 +41,11 @@ if (isset($allowed['permission_key'])) {
             <div class="category-content">
                 <div class="media">
                     <a href="#" class="media-left">
-                        <?php if (!empty($loggedUser['lu_profile_image'])) {
-                            $userImage = WWW_ROOT . "files/profile_photo/" . $loggedUser['lu_profile_image'];
+                        <?php if (!empty($loggedUser['ou_profile_image'])) {
+                            $userImage = WWW_ROOT . "files/profile_photo/" . $loggedUser['ou_profile_image'];
                             if (file_exists($userImage)) {
                             ?>
-                                <img alt="<?php echo $loggedUser['lu_user_first_name'] . ' ' . $loggedUser['lu_user_last_name']; ?>" src="<?php echo Configure::read('TIMTHUMB_PATH') .'?w=30&h=30&src='. FULL_BASE_URL . Configure::read('ROOT_DIR') . "files/profile_photo/" . $loggedUser['lu_profile_image'] . '?rand=' . rand(); ?>" height="30">
+                                <img alt="<?php echo $loggedUser['ou_user_first_name'] . ' ' . $loggedUser['ou_user_last_name']; ?>" src="<?php echo Configure::read('TIMTHUMB_PATH') .'?w=30&h=30&src='. FULL_BASE_URL . Configure::read('ROOT_DIR') . "files/profile_photo/" . $loggedUser['ou_profile_image'] . '?rand=' . rand(); ?>" height="30">
                             <?php
                             }
                         } else {
@@ -56,8 +56,8 @@ if (isset($allowed['permission_key'])) {
                     <div class="media-body">
                         <span class="media-heading text-semibold">
                         <?php 
-                        if (isset($loggedUser['lu_user_first_name']) && !empty($loggedUser['lu_user_first_name'])) {
-                            echo $loggedUser['lu_user_first_name'] . " " . $loggedUser['lu_user_last_name'];
+                        if (isset($loggedUser['ou_user_first_name']) && !empty($loggedUser['ou_user_first_name'])) {
+                            echo $loggedUser['ou_user_first_name'] . " " . $loggedUser['ou_user_last_name'];
                         } ?> 
                         </span>
                         <div class="text-size-mini text-muted">

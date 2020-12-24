@@ -21,7 +21,7 @@
                     <div class="row">
                             <div class="col-lg-4 col-md-4 col-sm-12">
                                     <div class="form-group">
-                                            <label class="display-block" for="surveyor_name">Surveyor Name<span class="text-danger"> *</span></label>
+                                            <label class="display-block" for="surveyor_name">Name of Surveyor<span class="text-danger"> *</span></label>
                                             <input type="text" class="form-control" id="surveyor_name" name="surveyor_name" data-rule-mandatory="true" value="<?php echo isset($survey_details['OoscHouseholdTempDetail']['ohd_surveyor_name']) && !empty($survey_details['OoscHouseholdTempDetail']['ohd_surveyor_name']) ? $survey_details['OoscHouseholdTempDetail']['ohd_surveyor_name'] : '';?>"/>
                                     </div>
                             </div>

@@ -4,7 +4,7 @@
             <div class="panel-body">
                 <div class="row">
                     <div class="col-md-12">
-                        <form id="change_password" method="post" action="">
+                        <form id="change_password" method="post" action="" class="validateJs" enctype="multipart/form-data" novalidate="novalidate">
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="row form-group">
