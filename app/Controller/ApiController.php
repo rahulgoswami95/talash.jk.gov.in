@@ -3625,94 +3625,107 @@ class ApiController extends AppController {
 
                         //Get User details
                         $userDetails = $this->OoscUser->getUser($user_id);
-                        if (!empty($user_id) && count($userDetails) > 0 && $userDetails['OoscUser']['ou_user_type_id'] && in_array($userDetails['OoscUser']['ou_user_type_id'], array('6','7'))) {
-                            //for monitoring officer (cluster level user)
-                            $dice_code_array = array();
+                        if (!empty($user_id) && count($userDetails) > 0 && $userDetails['OoscUser']['ou_user_type_id'] && in_array($userDetails['OoscUser']['ou_user_type_id'], array('6','7','8'))) {
+                            
+                            if($userDetails['OoscUser']['ou_user_type_id'] == 8){
+                                $output['response'] = array(
+                                    'status' => 'success',
+                                    'message' => $this->OoscMessage->getMessageByLanguageCode('1135', isset($params['language_code']) ? $params['language_code'] : ''),
+                                    'message_code' => '1135',
+                                    'timestamp' => date("Y-m-d H:i:s"),
+                                    'user_id' => $user_id,
+                                    'monitoring' => array()
+                                );
+                            }else{
+                                //for monitoring officer (cluster level user)
+                                $dice_code_array = array();
 
-                            //extra condition to fetch the school details for the passed dise code.
-                            $extra_condition = array();
-                            if($school_code != '') {
-                                $extra_condition = array('OoscDiseCode.odc_dise_code' => $school_code);
-                            }
-                            //For planning officer (school user)
-                            if($userDetails['OoscUser']['ou_user_type_id'] == '7') {
-                                $dice_code_id = $userDetails['OoscUserArea']['oua_dise_code_id'];
+                                //extra condition to fetch the school details for the passed dise code.
+                                $extra_condition = array();
+                                if($school_code != '') {
+                                    $extra_condition = array('OoscDiseCode.odc_dise_code' => $school_code);
+                                }
+                                //For planning officer (school user)
+                                if($userDetails['OoscUser']['ou_user_type_id'] == '7') {
+                                    $dice_code_id = $userDetails['OoscUserArea']['oua_dise_code_id'];
 
-                                //checking if school is special marked or not
-                                $school_details = $this->OoscDiseCode->getDiseCode($dice_code_id, '', $extra_condition);
-                                if(count($school_details) > 0) {
-                                    if($school_details['OoscDiseCode']['odc_school_special_training_center'] != 241) {
-                                        //it is marked as special
-                                        $dice_code_array[] = $school_details['OoscDiseCode']['odc_dise_code'];
+                                    //checking if school is special marked or not
+                                    $school_details = $this->OoscDiseCode->getDiseCode($dice_code_id, '', $extra_condition);
+                                    if(count($school_details) > 0) {
+                                        if($school_details['OoscDiseCode']['odc_school_special_training_center'] != 241) {
+                                            //it is marked as special
+                                            $dice_code_array[] = $school_details['OoscDiseCode']['odc_dise_code'];
+                                        }
                                     }
                                 }
-                            }
-                            //For the Monitoring Officer. Fetching all the school code under the cluster of monitor officer.
-                            else if($userDetails['OoscUser']['ou_user_type_id'] == '6') {
-                                $cluster_school_details = $this->OoscDiseCode->getDiseCodeByCluster($userDetails['OoscUserArea']['oua_cluster_id'], $extra_condition);
-                                foreach ($cluster_school_details as $cluster_school_detail) {
-                                    $dice_code_array[] = $cluster_school_detail['OoscDiseCode']['odc_dise_code'];
-                                }
+                                //For the Monitoring Officer. Fetching all the school code under the cluster of monitor officer.
+                                else if($userDetails['OoscUser']['ou_user_type_id'] == '6') {
+                                    $cluster_school_details = $this->OoscDiseCode->getDiseCodeByCluster($userDetails['OoscUserArea']['oua_cluster_id'], $extra_condition);
+                                    foreach ($cluster_school_details as $cluster_school_detail) {
+                                        $dice_code_array[] = $cluster_school_detail['OoscDiseCode']['odc_dise_code'];
+                                    }
 
-                            }
-                            $final_special_monitoring_detail_array = array();
-                            if(count($dice_code_array) > 0) {
-                                foreach($dice_code_array as $key => $dice_code) {
-                                    //Fetching the latest primary key of oosc_training_center_monitoring_details table for the passed dise-code.
-                                    $latest_training_id_details = $this->OoscTrainingCenterMonitoringDetail->getLatestTrainingDetailByDiseCode($dice_code);
-                                    //Fetching the latest monitoring details of training center.
-                                    if(count($latest_training_id_details) > 0) {
-                                        $extra_condition = array('OoscTrainingCenterMonitoringDetail.otcmd_id' => $latest_training_id_details['OoscTrainingCenterMonitoringDetail']['otcmd_id']);
-                                        //Now fetching the monitoring details
-                                        $training_center_results = $this->OoscTrainingCenterMonitoringDetail->getSpecialTrainingDetails(array($dice_code), $extra_condition);
-                                    }
-                                    //fetching the details if the monitoring was not dnone till yet.
-                                    else {
-                                        $training_center_results = $this->OoscTrainingCenterMonitoringDetail->getSpecialTrainingDetails(array($dice_code));
-                                    }
-                                    
-                                    //Now fetching all the monitoring details of special schools.
-                                    if(count($training_center_results) > 0) {
-                                        //fetching last time monitoring details.
-                                        $last_special_training_monitoring_id = $training_center_results[0]['OoscTrainingCenterMonitoringDetail']['otcmd_id'];
-                                        foreach($training_center_results as $training_center_result) {
-                                            if($last_special_training_monitoring_id == $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) {
-                                                $final_special_monitoring_detail_array[$key]['special_training_center_monitoring_id'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id'] : '';
-                                                $final_special_monitoring_detail_array[$key]['form_id'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id'])) ?  : '';
-                                                $final_special_monitoring_detail_array[$key]['school_name'] = (isset($training_center_result['OoscDiseCode']['odc_school_name']) && !empty($training_center_result['OoscDiseCode']['odc_school_name']) && !is_null($training_center_result['OoscDiseCode']['odc_school_name'])) ? $training_center_result['OoscDiseCode']['odc_school_name'] : '';
-                                                $final_special_monitoring_detail_array[$key]['school_code'] = (isset($training_center_result['OoscDiseCode']['odc_dise_code']) && !empty($training_center_result['OoscDiseCode']['odc_dise_code']) && !is_null($training_center_result['OoscDiseCode']['odc_dise_code'])) ? $training_center_result['OoscDiseCode']['odc_dise_code'] : '';
-                                                $final_special_monitoring_detail_array[$key]['center_start_date'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date'] : '';
-                                                $final_special_monitoring_detail_array[$key]['teacher_support'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support'] : '';
-                                                $final_special_monitoring_detail_array[$key]['training_status'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status'] : '';
-                                                $final_special_monitoring_detail_array[$key]['training_duration'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration'] : '';
-                                                $final_special_monitoring_detail_array[$key]['additional_support_required'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required'] : '';
-                                                $final_special_monitoring_detail_array[$key]['teaching_modules_availability'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability'] : '';
-                                                $final_special_monitoring_detail_array[$key]['monitoring_date'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date'] : '';
-                                                if(isset($training_center_result['OoscChildrenTempDetail']['ocd_id']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_id'])) {
-                                                    $final_special_monitoring_detail_array[$key]['children'][] = array(
-                                                        'child_survey_id' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_id']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_id']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_id'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_id']: '',
-                                                        'survey_id' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_household_id']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_household_id']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_household_id'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_household_id'] : '',
-                                                        'child_name' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_child_name']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_child_name']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_child_name'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_child_name'] : '',
-                                                        'child_sno' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_sno']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_sno']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_sno'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_sno']: '',
-                                                        'last_followup_date' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_date']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_date']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_date'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_last_followup_date'] : '',
-                                                        'last_followup_status' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_status']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_status']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_status'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_last_followup_date'] : '',
-                                                        'learning_progress' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_learning_progress']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_learning_progress']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_learning_progress'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_learning_progress'] : '',
-                                                    );
+                                }
+                                $final_special_monitoring_detail_array = array();
+                                if(count($dice_code_array) > 0) {
+                                    foreach($dice_code_array as $key => $dice_code) {
+                                        //Fetching the latest primary key of oosc_training_center_monitoring_details table for the passed dise-code.
+                                        $latest_training_id_details = $this->OoscTrainingCenterMonitoringDetail->getLatestTrainingDetailByDiseCode($dice_code);
+                                        //Fetching the latest monitoring details of training center.
+                                        if(count($latest_training_id_details) > 0) {
+                                            $extra_condition = array('OoscTrainingCenterMonitoringDetail.otcmd_id' => $latest_training_id_details['OoscTrainingCenterMonitoringDetail']['otcmd_id']);
+                                            //Now fetching the monitoring details
+                                            $training_center_results = $this->OoscTrainingCenterMonitoringDetail->getSpecialTrainingDetails(array($dice_code), $extra_condition);
+                                        }
+                                        //fetching the details if the monitoring was not dnone till yet.
+                                        else {
+                                            $training_center_results = $this->OoscTrainingCenterMonitoringDetail->getSpecialTrainingDetails(array($dice_code));
+                                        }
+
+                                        //Now fetching all the monitoring details of special schools.
+                                        if(count($training_center_results) > 0) {
+                                            //fetching last time monitoring details.
+                                            $last_special_training_monitoring_id = $training_center_results[0]['OoscTrainingCenterMonitoringDetail']['otcmd_id'];
+                                            foreach($training_center_results as $training_center_result) {
+                                                if($last_special_training_monitoring_id == $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) {
+                                                    $final_special_monitoring_detail_array[$key]['special_training_center_monitoring_id'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id'] : '';
+                                                    $final_special_monitoring_detail_array[$key]['form_id'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id'])) ?  : '';
+                                                    $final_special_monitoring_detail_array[$key]['school_name'] = (isset($training_center_result['OoscDiseCode']['odc_school_name']) && !empty($training_center_result['OoscDiseCode']['odc_school_name']) && !is_null($training_center_result['OoscDiseCode']['odc_school_name'])) ? $training_center_result['OoscDiseCode']['odc_school_name'] : '';
+                                                    $final_special_monitoring_detail_array[$key]['school_code'] = (isset($training_center_result['OoscDiseCode']['odc_dise_code']) && !empty($training_center_result['OoscDiseCode']['odc_dise_code']) && !is_null($training_center_result['OoscDiseCode']['odc_dise_code'])) ? $training_center_result['OoscDiseCode']['odc_dise_code'] : '';
+                                                    $final_special_monitoring_detail_array[$key]['center_start_date'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date'] : '';
+                                                    $final_special_monitoring_detail_array[$key]['teacher_support'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support'] : '';
+                                                    $final_special_monitoring_detail_array[$key]['training_status'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status'] : '';
+                                                    $final_special_monitoring_detail_array[$key]['training_duration'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration'] : '';
+                                                    $final_special_monitoring_detail_array[$key]['additional_support_required'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required'] : '';
+                                                    $final_special_monitoring_detail_array[$key]['teaching_modules_availability'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability'] : '';
+                                                    $final_special_monitoring_detail_array[$key]['monitoring_date'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date'] : '';
+                                                    if(isset($training_center_result['OoscChildrenTempDetail']['ocd_id']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_id'])) {
+                                                        $final_special_monitoring_detail_array[$key]['children'][] = array(
+                                                            'child_survey_id' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_id']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_id']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_id'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_id']: '',
+                                                            'survey_id' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_household_id']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_household_id']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_household_id'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_household_id'] : '',
+                                                            'child_name' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_child_name']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_child_name']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_child_name'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_child_name'] : '',
+                                                            'child_sno' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_sno']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_sno']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_sno'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_sno']: '',
+                                                            'last_followup_date' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_date']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_date']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_date'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_last_followup_date'] : '',
+                                                            'last_followup_status' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_status']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_status']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_last_followup_status'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_last_followup_date'] : '',
+                                                            'learning_progress' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_learning_progress']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_learning_progress']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_learning_progress'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_learning_progress'] : '',
+                                                        );
+                                                    }
                                                 }
                                             }
                                         }
                                     }
                                 }
-                            }
 
-                            $output['response'] = array(
-                                'status' => 'success',
-                                'message' => $this->OoscMessage->getMessageByLanguageCode('1135', isset($params['language_code']) ? $params['language_code'] : ''),
-                                'message_code' => '1135',
-                                'timestamp' => date("Y-m-d H:i:s"),
-                                'user_id' => $user_id,
-                                'monitoring' => $final_special_monitoring_detail_array
-                            );
+                                $output['response'] = array(
+                                    'status' => 'success',
+                                    'message' => $this->OoscMessage->getMessageByLanguageCode('1135', isset($params['language_code']) ? $params['language_code'] : ''),
+                                    'message_code' => '1135',
+                                    'timestamp' => date("Y-m-d H:i:s"),
+                                    'user_id' => $user_id,
+                                    'monitoring' => $final_special_monitoring_detail_array
+                                );
+                            
+                            }
                         } else {
                             //user id (invalid user id) - Throw Error
                             $error = true;
