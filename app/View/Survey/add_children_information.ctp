@@ -1217,128 +1217,31 @@
         $(".validation-error-label").remove();
         if ($("#form_household").valid()) {
             
-            //var total_boys = parseInt($('input[name=oosc_boys_35_1]').val());
-            //var total_girls = parseInt($('input[name=oosc_girls_35_1]').val()) + parseInt($('input[name=oosc_girls_610_1]').val()) + parseInt($('input[name=oosc_girls_1113_1]').val()) + parseInt($('input[name=oosc_girls_1415_1]').val()) + parseInt($('input[name=oosc_girls_1617_1]').val());
-            //var total_member = parseInt(total_boys) + parseInt(total_girls);
+            var total_boys = parseInt($('input[name=total_male_1]').val());
+            var total_girls = parseInt($('input[name=total_female_1]').val());
             
-			//BOC: Validation to check count of never enrolled and dropout children match on household page and childer info page. Also, validation for age group match
-			/*var total_oosc_boys = parseInt($('input[name=oosc_boys_35_1]').val()) + parseInt($('input[name=oosc_boys_610_1]').val()) + parseInt($('input[name=oosc_boys_1113_1]').val()) + parseInt($('input[name=oosc_boys_1415_1]').val()) + parseInt($('input[name=oosc_boys_1617_1]').val());
-			var total_oosc_girls = parseInt($('input[name=oosc_girls_35_1]').val()) + parseInt($('input[name=oosc_girls_610_1]').val()) + parseInt($('input[name=oosc_girls_1113_1]').val()) + parseInt($('input[name=oosc_girls_1415_1]').val()) + parseInt($('input[name=oosc_girls_1617_1]').val());
-			var total_oosc = parseInt(total_oosc_boys) + parseInt(total_oosc_girls);
-			
-			var total_drop_boys = parseInt($('input[name=drop_boys_35_1]').val()) + parseInt($('input[name=drop_boys_610_1]').val()) + parseInt($('input[name=drop_boys_1113_1]').val()) + parseInt($('input[name=drop_boys_1415_1]').val()) + parseInt($('input[name=drop_boys_1617_1]').val());
-			var total_drop_girls = parseInt($('input[name=drop_girls_35_1]').val()) + parseInt($('input[name=drop_girls_610_1]').val()) + parseInt($('input[name=drop_girls_1113_1]').val()) + parseInt($('input[name=drop_girls_1415_1]').val()) + parseInt($('input[name=drop_girls_1617_1]').val());
-			var total_drop = parseInt(total_drop_boys) + parseInt(total_drop_girls);
-			
-			var total_never_enrolled_selected = 0;
-			var total_dropout_selected = 0;
-			
-			var never_enrolled_age = [];
-			var dropped_out_age = [];
-			
-			$("select[name^=education_status_]").each(function(){
-				var selection = $(this).val();
-				var field_name = $(this).attr('name');
-				var pos = field_name.lastIndexOf('_');
-				var index = field_name.substring(pos+1);
-				var selected_option = $("select[name^=education_status_"+index+"] option:selected").text();
-				if(selected_option == '1-Never Enrolled'){
-					total_never_enrolled_selected += 1;
-					never_enrolled_age.push($('input[name=age_'+index+']').val());
-				}else{
-					total_dropout_selected += 1;
-					dropped_out_age.push($('input[name=age_'+index+']').val());
-				}
-			});
-			
-			if(total_oosc != total_never_enrolled_selected || total_drop != total_dropout_selected){
-				swal("Error!", "Number of children for 'Never Enrolled' and 'Dropped out' on household page (Total Never Enrolled: "+total_oosc+", Total Dropped Out: "+total_drop+") and here mismatched.", "error", {
-				  button: "Ok",
-				});
-				return false;
-			}
-			
-			var oosc_35 = parseInt($('input[name=oosc_boys_35_1]').val()) + parseInt($('input[name=oosc_girls_35_1]').val());
-			var drop_35 = parseInt($('input[name=drop_boys_35_1]').val()) + parseInt($('input[name=drop_girls_35_1]').val());
-			
-			var oosc_610 = parseInt($('input[name=oosc_boys_610_1]').val()) + parseInt($('input[name=oosc_girls_610_1]').val());
-			var drop_610 = parseInt($('input[name=drop_boys_610_1]').val()) + parseInt($('input[name=drop_girls_610_1]').val());
-			
-			var oosc_1113 = parseInt($('input[name=oosc_boys_1113_1]').val()) + parseInt($('input[name=oosc_girls_1113_1]').val());
-			var drop_1113 = parseInt($('input[name=drop_boys_1113_1]').val()) + parseInt($('input[name=drop_girls_1113_1]').val());
-			
-			var oosc_1415 = parseInt($('input[name=oosc_boys_1415_1]').val()) + parseInt($('input[name=oosc_girls_1415_1]').val());
-			var drop_1415 = parseInt($('input[name=drop_boys_1415_1]').val()) + parseInt($('input[name=drop_girls_1415_1]').val());
-			
-			var oosc_1617 = parseInt($('input[name=oosc_boys_1617_1]').val()) + parseInt($('input[name=oosc_girls_1617_1]').val());
-			var drop_1617 = parseInt($('input[name=drop_boys_1617_1]').val()) + parseInt($('input[name=drop_girls_1617_1]').val());
-			
-			$.each(never_enrolled_age, function( index, value ) {
-				
-				if(value == 3 || value == 4 || value == 5)
-				{
-					oosc_35 = parseInt(oosc_35) - 1;
-					//never_enrolled_age.splice(index, 1);
-				}
-				else if(value == 6 || value == 7 || value == 8 || value == 9 || value == 10)
-				{
-					oosc_610 = parseInt(oosc_610) - 1;
-					//never_enrolled_age.splice(index, 1);
-				}
-				else if(value == 11 || value == 12 || value == 13)
-				{
-					oosc_1113 = parseInt(oosc_1113) - 1;
-					//never_enrolled_age.splice(index, 1);
-				}
-				else if(value == 14 || value == 15)
-				{
-					oosc_1415 = parseInt(oosc_1415) - 1;
-					//never_enrolled_age.splice(index, 1);
-				}
-				else if(value == 16 || value == 17 || value > 17)
-				{
-					oosc_1617 = parseInt(oosc_1617) - 1;
-					//never_enrolled_age.splice(index, 1);
-				}
-			});
-			
-			$.each(dropped_out_age, function( index, value ) {
-				
-				if(value == 3 || value == 4 || value == 5)
-				{
-					drop_35 = parseInt(drop_35) - 1;
-					//dropped_out_age.splice(index, 1);
-				}
-				else if(value == 6 || value == 7 || value == 8 || value == 9 || value == 10)
-				{
-					drop_610 = parseInt(drop_610) - 1;
-					//dropped_out_age.splice(index, 1);
-				}
-				else if(value == 11 || value == 12 || value == 13)
-				{
-					drop_1113 = parseInt(drop_1113) - 1;
-					//dropped_out_age.splice(index, 1);
-				}
-				else if(value == 14 || value == 15)
-				{
-					drop_1415 = parseInt(drop_1415) - 1;
-					//dropped_out_age.splice(index, 1);
-				}
-				else if(value == 16 || value == 17 || value > 17)
-				{
-					drop_1617 = parseInt(drop_1617) - 1;
-					//dropped_out_age.splice(index, 1);
-				}
-			});
-			
-			if(oosc_35 > 0 || oosc_610 > 0 || oosc_1113 > 0 || oosc_1415 > 0 || oosc_1617 > 0 || drop_35 > 0 || drop_610> 0 || drop_1113 > 0 || drop_1415 > 0 || drop_1617 > 0){
-				swal("Error!", "Entered ages mismatch from the age groups selected in household page.", "error", {
-				  button: "Ok",
-				});
-				return false;
-			}*/
-			//EOC: Validation to check count of never enrolled and dropout children match on household page and childer info page. Also, validation for age group match
-			
+            var total_boys_selected = 0;
+            var total_girl_selected = 0;
+            
+            $("select[name^=child_gender_]").each(function(){
+                    var field_name = $(this).attr('name');
+                    var pos = field_name.lastIndexOf('_');
+                    var index = field_name.substring(pos+1);
+                    var selected_gender_option = $("select[name^=child_gender_"+index+"] option:selected").text();
+                    if(selected_gender_option == 'Male' || selected_gender_option == 'male'){
+                        total_boys_selected += 1;
+                    }else{
+                        total_girl_selected += 1;
+                    }
+            });
+            
+            if(total_boys != total_boys_selected || total_girls != total_girl_selected){
+                    swal("Error!", "Number of Male and Female selected here mismatched with Number of Boys and Girls entered in Household page (Total Boys: "+total_boys+", Total Dropped Out: "+total_girls+").", "error", {
+                      button: "Ok",
+                    });
+                    return false;
+            }
+	    
             $('.marital-status-class').removeAttr("disabled");
 			
             var datastring = $("#form_household").serialize();
