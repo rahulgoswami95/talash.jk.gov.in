@@ -1220,8 +1220,18 @@
             var total_boys = parseInt($('input[name=total_male_1]').val());
             var total_girls = parseInt($('input[name=total_female_1]').val());
             
+            var total_children_0_2_years = parseInt($('input[name=0_2_years_1]').val());
+            var total_children_3_5_years = parseInt($('input[name=3_5_years_1]').val());
+            var total_children_6_13_years = parseInt($('input[name=6_13_years_1]').val());
+            var total_children_14_18_years = parseInt($('input[name=14_18_years_1]').val());
+            
             var total_boys_selected = 0;
             var total_girl_selected = 0;
+            
+            var total_children_0_2_years_selected = 0;
+            var total_children_3_5_years_selected = 0;
+            var total_children_6_13_years_selected = 0;
+            var total_children_14_18_years_selected = 0;
             
             $("select[name^=child_gender_]").each(function(){
                     var field_name = $(this).attr('name');
@@ -1233,6 +1243,16 @@
                     }else{
                         total_girl_selected += 1;
                     }
+                    
+                    if($('input[name=age_'+index+']').val() == '0' || $('input[name=age_'+index+']').val() == '1' || $('input[name=age_'+index+']').val() == '2'){
+                            total_children_0_2_years_selected += 1;
+                    }else if($('input[name=age_'+index+']').val() >= '3' || $('input[name=age_'+index+']').val() <= '5'){
+                            total_children_3_5_years_selected += 1;
+                    }else if($('input[name=age_'+index+']').val() >= '6' || $('input[name=age_'+index+']').val() <= '13'){
+                            total_children_6_13_years_selected += 1;
+                    }else if($('input[name=age_'+index+']').val() >= '14' || $('input[name=age_'+index+']').val() <= '18'){
+                            total_children_14_18_years_selected += 1;
+                    }
             });
             
             if(total_boys != total_boys_selected || total_girls != total_girl_selected){
@@ -1241,13 +1261,20 @@
                     });
                     return false;
             }
+            
+            if(total_children_0_2_years != total_children_0_2_years_selected || total_children_3_5_years != total_children_3_5_years_selected || total_children_6_13_years != total_children_6_13_years_selected || total_children_14_18_years != total_children_14_18_years_selected){
+                    swal("Error!", "Age group wise number of children on children page and household page (0-2 years: "+total_children_0_2_years+", 3-5 years: "+total_children_3_5_years+", 6-13 years: "+total_children_6_13_years+", 14-18 years: "+total_children_14_18_years+") mismatched.", "error", {
+                      button: "Ok",
+                    });
+                    return false;
+            }
 	    
             $('.marital-status-class').removeAttr("disabled");
-			
+            
             var datastring = $("#form_household").serialize();
-			
+            
             var current_index = 1;
-
+            
             //Show loader and its overlay
             $(".loader-overlay").show();
             $(".loader").show();
