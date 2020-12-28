@@ -1246,17 +1246,17 @@
                     
                     if($('input[name=age_'+index+']').val() == '0' || $('input[name=age_'+index+']').val() == '1' || $('input[name=age_'+index+']').val() == '2'){
                             total_children_0_2_years_selected += 1;
-                    }else if($('input[name=age_'+index+']').val() >= '3' || $('input[name=age_'+index+']').val() <= '5'){
+                    }else if($('input[name=age_'+index+']').val() >= '3' && $('input[name=age_'+index+']').val() <= '5'){
                             total_children_3_5_years_selected += 1;
-                    }else if($('input[name=age_'+index+']').val() >= '6' || $('input[name=age_'+index+']').val() <= '13'){
+                    }else if($('input[name=age_'+index+']').val() >= '6' && $('input[name=age_'+index+']').val() <= '13'){
                             total_children_6_13_years_selected += 1;
-                    }else if($('input[name=age_'+index+']').val() >= '14' || $('input[name=age_'+index+']').val() <= '18'){
+                    }else if($('input[name=age_'+index+']').val() >= '14' && $('input[name=age_'+index+']').val() <= '18'){
                             total_children_14_18_years_selected += 1;
                     }
             });
             
             if(total_boys != total_boys_selected || total_girls != total_girl_selected){
-                    swal("Error!", "Number of Male and Female selected here mismatched with Number of Boys and Girls entered in Household page (Total Boys: "+total_boys+", Total Dropped Out: "+total_girls+").", "error", {
+                    swal("Error!", "Number of Male and Female selected here mismatched with Number of Boys and Girls entered in Household page (Total Boys: "+total_boys+", Total Girls: "+total_girls+").", "error", {
                       button: "Ok",
                     });
                     return false;
