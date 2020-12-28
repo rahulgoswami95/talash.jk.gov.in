@@ -3200,6 +3200,11 @@ class SurveyController extends AppController {
                 $cc_disapproval_reasons = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'formDisapprovalReason', 'disapproval_reason');
                 $this->set("cc_disapproval_reasons", $cc_disapproval_reasons);
                 
+                //BOC: Added by Arihant Jain on 28-December-2020 to get all options of surveyor designation
+                $hh_surveyor_designation = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'householdInformation', 'surveyor_designation');
+                $this->set("hh_surveyor_designation", $hh_surveyor_designation);
+                //EOC: Added by Arihant Jain on 28-December-2020 to get all options of surveyor designation
+                
                 $district_details = $this->OoscDistrict->getAll();
                 $this->set('district_details', $district_details);
 
