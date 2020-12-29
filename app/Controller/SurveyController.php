@@ -200,7 +200,7 @@ class SurveyController extends AppController {
                     $this->set("cc_covid_status", $cc_covid_status);
                     
                     //Enroll Planning
-                    $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
+                    $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childrenPlanning', 'enrol_plan');
                     $this->set("pi_enrol_plan", $pi_enrol_plan);
                     
                     //BOC: Made changes to show the success message after saving the survey details in the database. By Akash Roshan On 07-November-2020 PM ID: 119819
@@ -257,7 +257,7 @@ class SurveyController extends AppController {
             // Set pagetitle in variable
             $this->set('pagetitle', "Add Planning Information");
             //Enroll Planning
-            $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
+            $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childrenPlanning', 'enrol_plan');
             $this->set("pi_enrol_plan", $pi_enrol_plan);
             //Get Dropdown Content
             $dropdownContentList = array(
@@ -3199,7 +3199,7 @@ class SurveyController extends AppController {
                 $this->set("cc_covid_status", $cc_covid_status);
                 
                 //Enroll Planning
-                $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
+                $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childrenPlanning', 'enrol_plan');
                 $this->set("pi_enrol_plan", $pi_enrol_plan);
                 
                 //Disapproval Reasons
