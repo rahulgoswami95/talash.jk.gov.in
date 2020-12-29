@@ -1322,8 +1322,17 @@
                                                                 <td>
                                                                     <select class="form-control select_tabular" name="is_child_dropout_covid_reason_<?php echo $counter; ?>" data-rule-mandatory="true" <?php echo $disabled; ?>>
                                                                         <option value="">Select</option>
-                                                                        <option value="1" <?php if (isset($children_detail['OoscChildrenTempDetail']['ocd_covid_reason']) && $children_detail['OoscChildrenTempDetail']['ocd_covid_reason'] == '1') echo 'selected'; ?>>No</option>
-                                                                        <option value="2" <?php if (isset($children_detail['OoscChildrenTempDetail']['ocd_covid_reason']) && $children_detail['OoscChildrenTempDetail']['ocd_covid_reason'] == '2') echo 'selected'; ?>>Yes</option>
+                                                                        <?php
+                                                                        if (isset($cc_covid_status) && !empty($cc_covid_status)) {
+                                                                            foreach ($cc_covid_status as $covid_status) {
+                                                                                if (isset($children_detail['OoscChildrenTempDetail']['ocd_covid_reason']) && $children_detail['OoscChildrenTempDetail']['ocd_covid_reason'] == $covid_status['OoscDropdownContent']['odrc_id']) {
+                                                                                    echo '<option selected value="'.$covid_status['OoscDropdownContent']['odrc_id'].'">'.$covid_status['OoscDropdownValue']['odv_value'].'</option>';
+                                                                                } else {
+                                                                                    echo '<option value="'.$covid_status['OoscDropdownContent']['odrc_id'].'">'.$covid_status['OoscDropdownValue']['odv_value'].'</option>';
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        ?>
                                                                     </select>
                                                                 </td>
                                                                 <td>
@@ -1722,11 +1731,15 @@
                                                             <td>
                                                                 <select class="form-control select_tabular" name="is_child_dropout_covid_reason_<?php echo $counter; ?>" data-rule-mandatory="true" <?php echo $disabled; ?>>
                                                                     <option value="">Select</option>
-                                                                    <option value="1">No</option>
-                                                                    <option value="2">Yes</option>
+                                                                    <?php
+                                                                    if (isset($cc_covid_status) && !empty($cc_covid_status)) {
+                                                                        foreach ($cc_covid_status as $covid_status) {
+                                                                            echo '<option value="'.$covid_status['OoscDropdownContent']['odrc_id'].'">'.$covid_status['OoscDropdownValue']['odv_value'].'</option>';
+                                                                        }
+                                                                    }
+                                                                    ?>
                                                                 </select>
                                                             </td>
-                                                            
                                                             <td>
                                                                 <select class="form-control select_tabular multiselectCheckbox" multiple="multiple" name="child_status_<?php echo $counter; ?>[]" data-rule-mandatory="true">
                                                                     <option value="">Select</option>

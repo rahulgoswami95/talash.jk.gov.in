@@ -196,6 +196,9 @@ class SurveyController extends AppController {
                     $cc_child_status = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childInformation', 'child_status');
                     $this->set("cc_child_status", $cc_child_status);
                     
+                    $cc_covid_status = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childInformation', 'covid_status');
+                    $this->set("cc_covid_status", $cc_covid_status);
+                    
                     //Enroll Planning
                     $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
                     $this->set("pi_enrol_plan", $pi_enrol_plan);
@@ -3191,6 +3194,9 @@ class SurveyController extends AppController {
                 //Child Status
                 $cc_child_status = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childInformation', 'child_status');
                 $this->set("cc_child_status", $cc_child_status);
+                
+                $cc_covid_status = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childInformation', 'covid_status');
+                $this->set("cc_covid_status", $cc_covid_status);
                 
                 //Enroll Planning
                 $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
