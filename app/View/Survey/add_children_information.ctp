@@ -1350,6 +1350,10 @@
             $('select[name=reason2_'+index+']').attr('disabled','disabled');
             $('select[name=reason2_'+index+']').val('57');
             $('select[name=reason2_'+index+']').trigger('change');
+            
+            $('select[name=plan_enrolment_status_'+index+']').attr('disabled','disabled');
+            $('select[name=plan_enrolment_status_'+index+']').val("");
+            $('select[name=plan_enrolment_status_'+index+']').trigger('change');
         }
         //4-Currently Enrolled in school but has not attended school continuously during last one month (30 days)
         else if(selection == '349'){
@@ -1359,6 +1363,7 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            $('select[name=plan_enrolment_status_'+index+']').removeAttr('disabled');
             
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
             $('select[name=dropout_class_'+index+']').val("0");
@@ -1372,6 +1377,7 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            $('select[name=plan_enrolment_status_'+index+']').removeAttr('disabled');
             
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
             $('select[name=dropout_class_'+index+']').val("0");
@@ -1385,6 +1391,7 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            $('select[name=plan_enrolment_status_'+index+']').removeAttr('disabled');
             
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
             $('select[name=dropout_class_'+index+']').val("0");
@@ -1396,6 +1403,7 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            $('select[name=plan_enrolment_status_'+index+']').removeAttr('disabled');
             
             $('select[name=enrolled_class_'+index+']').attr('disabled','disabled');
             $('select[name=enrolled_class_'+index+']').val("");
@@ -1421,6 +1429,7 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            $('select[name=plan_enrolment_status_'+index+']').removeAttr('disabled');
             
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
             $('select[name=dropout_class_'+index+']').val("0");
@@ -1482,6 +1491,10 @@
             $('select[name=reason2_'+index+']').attr('disabled','disabled');
             $('select[name=reason2_'+index+']').val('57');
             $('select[name=reason2_'+index+']').trigger('change');
+            
+            $('select[name=plan_enrolment_status_'+index+']').attr('disabled','disabled');
+            $('select[name=plan_enrolment_status_'+index+']').val("");
+            $('select[name=plan_enrolment_status_'+index+']').trigger('change');
             
         }
         /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
@@ -1569,6 +1582,10 @@
             $('select[name=reason2_'+index+']').attr('disabled','disabled');
             $('select[name=reason2_'+index+']').val('57');
             $('select[name=reason2_'+index+']').trigger('change');
+            
+            $('select[name=plan_enrolment_status_'+index+']').attr('disabled','disabled');
+            $('select[name=plan_enrolment_status_'+index+']').val("");
+            $('select[name=plan_enrolment_status_'+index+']').trigger('change');
         }
         //4-Currently Enrolled in school but has not attended school continuously during last one month (30 days)
         else if(selection == '349'){
@@ -1578,6 +1595,7 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            $('select[name=plan_enrolment_status_'+index+']').removeAttr('disabled');
             
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
             $('select[name=dropout_class_'+index+']').val("0");
@@ -1591,6 +1609,7 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            $('select[name=plan_enrolment_status_'+index+']').removeAttr('disabled');
             
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
             $('select[name=dropout_class_'+index+']').val("0");
@@ -1604,6 +1623,7 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            $('select[name=plan_enrolment_status_'+index+']').removeAttr('disabled');
             
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
             $('select[name=dropout_class_'+index+']').val("0");
@@ -1615,6 +1635,7 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            $('select[name=plan_enrolment_status_'+index+']').removeAttr('disabled');
             
             $('select[name=enrolled_class_'+index+']').attr('disabled','disabled');
             $('select[name=enrolled_class_'+index+']').val("");
@@ -1640,6 +1661,7 @@
             $('select[name=reason1_'+index+']').removeAttr('disabled');
             $('select[name=reason2_'+index+']').removeAttr('disabled');
             $('select[name=is_child_dropout_covid_reason_'+index+']').removeAttr('disabled');//dropout/not attending class due to covid
+            $('select[name=plan_enrolment_status_'+index+']').removeAttr('disabled');
             
             $('select[name=dropout_class_'+index+']').attr('disabled','disabled');//dropout class
             $('select[name=dropout_class_'+index+']').val("0");
@@ -1701,6 +1723,10 @@
             $('select[name=reason2_'+index+']').attr('disabled','disabled');
             $('select[name=reason2_'+index+']').val('57');
             $('select[name=reason2_'+index+']').trigger('change');
+            
+            $('select[name=plan_enrolment_status_'+index+']').attr('disabled','disabled');
+            $('select[name=plan_enrolment_status_'+index+']').val("");
+            $('select[name=plan_enrolment_status_'+index+']').trigger('change');
         }
         /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/        
     });
