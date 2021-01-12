@@ -1315,3 +1315,11 @@ function update_dashboard_data(url, type, redirectUrl, tab) {
         });
     }
 }
+
+function reset_filter(url) {
+    var form = $('<form action="' + url + '" method="post">' +
+      '<input type="text" name="reset" value="1" />' +
+      '</form>');
+    $('body').append(form);
+    form.submit();
+}

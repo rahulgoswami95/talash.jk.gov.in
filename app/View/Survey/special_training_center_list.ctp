@@ -1,7 +1,7 @@
 <?php
     echo $this->element('export');
 ?>
-<form name="OoscDiseCode" id="search_disecode" action="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'diseCodeList')); ?>" method="post">
+<form name="OoscDiseCode" id="search_disecode" action="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'specialTrainingCenterList')); ?>" method="post">
 <div class="alert alert-success fade in" id="excel_export_msg">
     <a href="#" class="close" data-dismiss="alert">×</a>
     <strong>Success! </strong> <span></span>
@@ -166,7 +166,7 @@
             </div>
             <div class="col-md-2 mt-20">
                 <?php 
-                echo $this->Form->button('Reset', array('type' => 'submit','class'=>'btn btn-primary','name' =>"reset",'value' =>'1'));
+                echo $this->Form->button('Reset', array('type' => 'button','class'=>'btn btn-primary','name' =>"reset",'value' =>'1', 'onclick' => 'reset_filter(\''.$this->Html->url(array("controller" => "survey", "action" => "specialTrainingCenterList")).'\')'));
                 echo $this->Form->button('Filter', array('type' => 'submit','class'=>'btn btn-success ml-10','name' =>"filter",'value' => '1'));
                 ?>
             </div>

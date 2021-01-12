@@ -184,6 +184,7 @@ class OoscDiseCode extends AppModel {
                             'odc_status' => 1,
                             $extra_condition,
                         ),
+                        'group' => array('odc_id'),
                         'order'=> array('odc_school_name ASC')
                     )
                 );
@@ -193,6 +194,7 @@ class OoscDiseCode extends AppModel {
                             'odctv_village_id' => (int) $village_id,
                             $extra_condition,
                         ),
+                        'group' => array('odc_id'),
                         'order'=> array('odc_school_name ASC')
                     )
                 );

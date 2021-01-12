@@ -3,7 +3,7 @@ class SurveyController extends AppController {
 
     // Models uses
 
-    public $uses = array('OoscDistrict', 'OoscDistrictDetail', 'OoscAuditLog', 'OoscExportJob', 'OoscBlock', 'OoscBlockDetail', 'OoscLanguage', 'OoscCluster', 'OoscClusterDetail', 'OoscPanchayat', 'OoscPanchayatDetail', 'OoscVillage', 'OoscVillageDetail', 'OoscHabitation', 'OoscHabitationDetail', 'OoscDiseCode', 'OoscHouseholdTempDetail', 'OoscDropdownContent', 'OoscChildrenTempDetail', 'OoscUser', 'OoscUserArea', 'OoscNotification', 'OoscNotificationAlert', 'OoscTrainingCenterMonitoringDetail');
+    public $uses = array('OoscDistrict', 'OoscDistrictDetail', 'OoscAuditLog', 'OoscExportJob', 'OoscBlock', 'OoscBlockDetail', 'OoscLanguage', 'OoscCluster', 'OoscClusterDetail', 'OoscPanchayat', 'OoscPanchayatDetail', 'OoscVillage', 'OoscVillageDetail', 'OoscHabitation', 'OoscHabitationDetail', 'OoscDiseCode', 'OoscHouseholdTempDetail', 'OoscDropdownContent', 'OoscChildrenTempDetail', 'OoscUser', 'OoscUserArea', 'OoscNotification', 'OoscNotificationAlert', 'OoscTrainingCenterMonitoringDetail', 'OoscConfigureData', 'OoscAssembly');
     
     public function beforeFilter() {
         parent::beforeFilter();
@@ -89,6 +89,12 @@ class SurveyController extends AppController {
                         $is_show_children_page = true;
                         $this->set('is_show_children_page', $is_show_children_page);
                     }
+                    
+                    //BOC: Added by Arihant Jain on 06-Jan-2021 to show only one child if requested from enrolment page and monitoring page
+                    if(isset($this->params->pass[2]) && $this->params->pass[2] != '' && $this->params->pass[2] > 0){
+                        $this->set('show_only_for_this_child', $this->params->pass[2]);
+                    }
+                    //EOC: Added by Arihant Jain on 06-Jan-2021 to show only one child if requested from enrolment page and monitoring page
                 }
             }
             $this->set('new_approval_status', $new_approval_status);
@@ -96,6 +102,14 @@ class SurveyController extends AppController {
             // Check permission to add/edit child
             if ($access_permission) {
                 $children_details = $this->OoscChildrenTempDetail->getAllChildrenDetails($this->Auth->user('ou_id'), $this->params->pass[1]);
+
+                //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                if(isset($children_details) && !empty($children_details)){
+                    foreach($children_details as $childrenKey => $children_data){                        
+                        $children_details[$childrenKey]['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_data['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+                    }
+                }
+                //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
                 
                 //BOC: Made changes to check whether user have permission to open the add/edit children for the survey id. By Akash Roshan On 18-November-2020 PM ID: 119820
                 
@@ -246,6 +260,14 @@ class SurveyController extends AppController {
         if ($access_permission) {
             $language_id = 1; //Set for the english language.
             $children_detail = $this->OoscChildrenTempDetail->getChildrenDetail($this->params->pass[0]); //passing child survey id.
+            
+            //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+            if(isset($children_detail) && !empty($children_detail)){
+                $children_detail['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_detail['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+
+            }
+            //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+            
             $this->set("children_detail", $children_detail);
             $user_id = $this->Auth->user('ou_id');
             $this->set("user_id", $user_id);
@@ -316,6 +338,14 @@ class SurveyController extends AppController {
             
                 $language_id = 1; //Set for the english language.
                 $children_detail = $this->OoscChildrenTempDetail->getChildrenDetail($this->params->pass[0]); //passing child survey id.
+                
+                //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                if(isset($children_detail) && !empty($children_detail)){
+                    $children_detail['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_detail['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+                        
+                }
+                //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                
                 $this->set("children_detail", $children_detail);
                 $user_id = $this->Auth->user('ou_id');
                 $this->set("user_id", $user_id);
@@ -400,6 +430,14 @@ class SurveyController extends AppController {
         if ($access_permission) {
             $language_id = 1; //Set for the english language.
             $children_detail = $this->OoscChildrenTempDetail->getChildrenDetail($this->params->pass[0]); //passing child survey id.
+            
+            //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+            if(isset($children_detail) && !empty($children_detail)){
+                $children_detail['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_detail['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+
+            }
+            //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+            
             $this->set("children_detail", $children_detail);
             $user_id = $this->Auth->user('ou_id');
             $this->set("user_id", $user_id);
@@ -478,6 +516,14 @@ class SurveyController extends AppController {
 
             $language_id = 1; //Set for the english language.
             $children_detail = $this->OoscChildrenTempDetail->getChildrenDetail($this->params->pass[0]); //passing child survey id.
+            
+            //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+            if(isset($children_detail) && !empty($children_detail)){
+                $children_detail['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_detail['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+
+            }
+            //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                
             $this->set("children_detail", $children_detail);
             $user_id = $this->Auth->user('ou_id');
             $this->set("user_id", $user_id);
@@ -559,7 +605,13 @@ class SurveyController extends AppController {
                     }
                     
                     //Generating the form_id in the format of web/mob-20021202901-SURVEY_YEAR-Y_m_d_h_i_s
-                    $form_id = 'web-' . $this->request->data['school_code'] . '-' . Configure::read('SURVEY_YEAR') . '-' . date("Y_m_d_H_i_s");
+                    $survey_year_detail = $this->OoscConfigureData->getValueByKey('survey_year');
+                    if($survey_year_detail != ''){
+                        $s_year = $survey_year_detail;
+                    }else{
+                        $s_year = Configure::read('SURVEY_YEAR');
+                    }
+                    $form_id = 'web-' . $this->request->data['school_code'] . '-' . $s_year . '-' . date("Y_m_d_H_i_s");
                     
                     //Preparing array to save the data by the postMonitoringDetails API.
                     $postMonitoringDetailsArray = array(
@@ -762,6 +814,7 @@ class SurveyController extends AppController {
                 'village' => '',
                 'habitation' => '',
                 //EOC: Initializing the parameter of all remaining area filter. By Akash Roshan On 11-November-2020 PM ID: 119819
+                'approval_status' => '',
             );
             $area_based_access_condition = array();
             $user_id = $this->Auth->user('ou_id');
@@ -830,6 +883,7 @@ class SurveyController extends AppController {
                         $this->request->data['panchayat'] = $userAreaDetails[0]['OoscUserArea']['oua_panchayat_id'];
                         $this->request->data['village'] = '';
                         $this->request->data['habitation'] = '';            
+                        $this->request->data['approval_status'] = '';
                     }
                     //Monitor and Cluster Officer filters
                     else if(in_array($user_type_id, array('5', '6'))) {
@@ -841,6 +895,7 @@ class SurveyController extends AppController {
                         $this->request->data['panchayat'] = '';
                         $this->request->data['village'] = '';
                         $this->request->data['habitation'] = '';
+                        $this->request->data['approval_status'] = '';
                     }
                     //Block Officer filters
                     else if($user_type_id == '4') {
@@ -852,6 +907,7 @@ class SurveyController extends AppController {
                         $this->request->data['panchayat'] = '';
                         $this->request->data['village'] = '';
                         $this->request->data['habitation'] = '';
+                        $this->request->data['approval_status'] = '';
                     }
                     //District Officer filters
                     else if($user_type_id == '3') {
@@ -863,6 +919,7 @@ class SurveyController extends AppController {
                         $this->request->data['panchayat'] = '';
                         $this->request->data['village'] = '';
                         $this->request->data['habitation'] = '';
+                        $this->request->data['approval_status'] = '';
                     }
                 }
             }
@@ -883,6 +940,7 @@ class SurveyController extends AppController {
                         'village' => isset($post_data['village']) ? $post_data['village'] : '',
                         'habitation' => isset($post_data['habitation']) ? $post_data['habitation'] : '',
                         //EOC: Added the parameter of all remaining area filter. By Akash Roshan On 11-November-2020 PM ID: 119819
+                        'approval_status' => isset($post_data['approval_status']) ? $post_data['approval_status'] : '',
                     );
                     
                     //Conditions for Search Term
@@ -892,6 +950,7 @@ class SurveyController extends AppController {
                             'ohd_household_code LIKE' => '%' . trim($post_data['search_term']) . '%',
                             'ohd_household_head LIKE' => '%' . trim($post_data['search_term']) . '%',
                             'ohd_survey_year LIKE' => '%' . trim($post_data['search_term']) . '%',
+                            'ohd_surveyor_name LIKE' => '%' . trim($post_data['search_term']) . '%',
                         );
                     }
                     
@@ -929,6 +988,13 @@ class SurveyController extends AppController {
                         $conditions['ohd_habitation_id'] = $post_data['habitation'];
                     }
                     //EOC: Made changes to apply the filter of all remaining area filter. By Akash Roshan On 11-November-2020 PM ID: 119819
+                    
+                    //Conditions for Approval Status
+                    if (isset($post_data['approval_status']) && $post_data['approval_status']) {
+                        $search = true;
+                        $conditions['ohd_approval_status'] = $post_data['approval_status'];
+                    }
+                    
                     //Destroy session in case of new search
                     if ($this->Session->check('household_list_search_details')) {
                         $this->Session->delete('household_list_search_details');
@@ -1087,6 +1153,7 @@ class SurveyController extends AppController {
                 'datestart' => '',
                 'dateend' => '',                
                 'disability_option' => '',
+                'approval_status' => '',
             );
             
             $area_based_access_condition = array();
@@ -1110,6 +1177,7 @@ class SurveyController extends AppController {
             }
             //Showing all the survey details of villages mapped to the school of Planning officer. As Planning Officer will be mapped to the school and school can be mapped to many village.
             else if($user_type_id == 7) {
+                
                 $all_mapped_villages = $this->OoscUserArea->getMappedVillagesByUserId($user_id);
                 if(count($all_mapped_villages) > 0) {
                     foreach ($all_mapped_villages as $all_mapped_village) {
@@ -1159,6 +1227,7 @@ class SurveyController extends AppController {
                         $this->request->data['date_rangeend'] = '';
                         $this->request->data['date_rangestart_submit'] = '';
                         $this->request->data['date_rangeend_submit'] = '';
+                        $this->request->data['approval_status'] = '';
                     }
                     //Monitor and Cluster Officer filters
                     else if (in_array($user_type_id, array('5', '6'))) {
@@ -1175,6 +1244,7 @@ class SurveyController extends AppController {
                         $this->request->data['date_rangeend'] = '';
                         $this->request->data['date_rangestart_submit'] = '';
                         $this->request->data['date_rangeend_submit'] = '';
+                        $this->request->data['approval_status'] = '';
                     }
                     //Block Officer filters
                     else if ($user_type_id == '4') {
@@ -1191,6 +1261,7 @@ class SurveyController extends AppController {
                         $this->request->data['date_rangeend'] = '';
                         $this->request->data['date_rangestart_submit'] = '';
                         $this->request->data['date_rangeend_submit'] = '';
+                        $this->request->data['approval_status'] = '';
                     }
                     //District Officer filters
                     else if ($user_type_id == '3') {
@@ -1207,18 +1278,18 @@ class SurveyController extends AppController {
                         $this->request->data['date_rangeend'] = '';
                         $this->request->data['date_rangestart_submit'] = '';
                         $this->request->data['date_rangeend_submit'] = '';
+                        $this->request->data['approval_status'] = '';
                     }
                 }
             }
             //EOC: Setting filter according to the user's area.
-            
             
             $conditions = array();
             if (isset($this->request->data) && !empty($this->request->data)) {
                 $post_data = $this->request->data;                
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $children_search_details['OoscChildrenTempDetail'] = array(
-                        'search_term' => $post_data['search_term'],
+                        'search_term' => isset($post_data['search_term'])? $post_data['search_term'] : '',
                         //BOC neeraj.kumar@velsof.com 11-Sep-2019 Added district and block filter.
                         'district' => isset($post_data['district']) ? $post_data['district'] : '',
                         'block' => isset($post_data['block']) ? $post_data['block'] : '',
@@ -1232,17 +1303,19 @@ class SurveyController extends AppController {
                         'disability_option' => isset($post_data['disability_option']) ? $post_data['disability_option'] : '',
                         'datestart' => isset($post_data['date_rangestart']) ? $post_data['date_rangestart']: '',
                         'dateend' => isset($post_data['date_rangeend']) ? $post_data['date_rangeend']: '',
+                        'approval_status' => isset($post_data['approval_status']) ? $post_data['approval_status']: '',
                     );
                     
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'ocd_household_code LIKE' => '%' . trim($post_data['search_term']) . '%',
                             'ocd_sno LIKE' => '%' . trim($post_data['search_term']) . '%',
                             'ocd_child_name LIKE' => '%' . trim($post_data['search_term']) . '%',
                             'ocd_father_name LIKE' => '%' . trim($post_data['search_term']) . '%',
-                            'ocd_mother_name LIKE' => '%' . trim($post_data['search_term']) . '%'
+                            'ocd_mother_name LIKE' => '%' . trim($post_data['search_term']) . '%',
+                            'ohd_surveyor_name LIKE' => '%' . trim($post_data['search_term']) . '%'
                         );
                     }
                     
@@ -1287,6 +1360,12 @@ class SurveyController extends AppController {
                         $search = true;
                         $conditions['ocd_is_child_disabled'] = $post_data['disability_option'];
                     }
+                    
+                    if (isset($post_data['approval_status']) && !empty($post_data['approval_status'])) {
+                        $search = true;
+                        $conditions['ohd_approval_status'] = $post_data['approval_status'];
+                    }
+                    
                      //Filtered by date range
                     if (isset($post_data['date_rangestart_submit']) && !empty($post_data['date_rangestart_submit']) && isset($post_data['date_rangeend_submit']) && !empty($post_data['date_rangeend_submit'])) {
                         $strtotimeStartdate = strtotime($post_data['date_rangestart_submit']);
@@ -1527,6 +1606,14 @@ class SurveyController extends AppController {
             // Check pemission to edit household
             if ($access_permission) {
                 $children_details = $this->OoscChildrenTempDetail->getAllChildrenDetails($this->Auth->user('ou_id'), $this->params->pass[1]);
+                
+                //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                if(isset($children_details) && !empty($children_details)){
+                        foreach($children_details as $childrenKey => $children_data){
+                                $children_details[$childrenKey]['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_data['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+                        }
+                }
+                //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
                 
                 //BOC: Made changes to check whether user have permission to open the add/edit children for the survey id. By Akash Roshan On 18-November-2020 PM ID: 119820
                 //To check user has edit access or not.
@@ -1796,7 +1883,7 @@ class SurveyController extends AppController {
                                 'dob_source' => isset($this->request->data['dob_verification_source_'.$i]) ? $this->request->data['dob_verification_source_'.$i] : '',
                                 'age' => isset($this->request->data['age_'.$i]) ? $this->request->data['age_'.$i] : '',
                                 'gender' => isset($this->request->data['child_gender_'.$i]) ? $this->request->data['child_gender_'.$i] : '',
-                                'marital_status' => isset($this->request->data['marital_status_'.$i]) ? $this->request->data['marital_status_'.$i] : '36',
+                                'marital_status' => isset($this->request->data['marital_status_'.$i]) && $this->request->data['marital_status_'.$i] != NULL && $this->request->data['marital_status_'.$i] != '' ? $this->request->data['marital_status_'.$i] : '36',
                                 'is_child_disabled' => isset($this->request->data['is_child_disabled_'.$i]) ? $this->request->data['is_child_disabled_'.$i] : '',
                                 'disability_type' => isset($this->request->data['disability_type_'.$i]) ? $this->request->data['disability_type_'.$i] : '',
                                 'seeing_status' => isset($this->request->data['seeing_'.$i]) ? $this->request->data['seeing_'.$i] : '',
@@ -1836,6 +1923,13 @@ class SurveyController extends AppController {
                     $survey_id = $this->request->data['child_survey_id'];
                 } else if (isset($this->request->data['child_survey_id_0']) && !empty($this->request->data['child_survey_id_0'])) {
                     $survey_id = $this->request->data['child_survey_id_0'];
+                }
+                
+                $survey_year_detail = $this->OoscConfigureData->getValueByKey('survey_year');
+                if($survey_year_detail != ''){
+                    $s_year = $survey_year_detail;
+                }else{
+                    $s_year = Configure::read('SURVEY_YEAR');
                 }
                 
                 $request = array(
@@ -1945,7 +2039,7 @@ class SurveyController extends AppController {
                         'children' => $children_request                        
                     )),
                     'user_id' => $surveyor_user_id,
-                    'year' => Configure::read('SURVEY_YEAR'),
+                    'year' => $s_year,
                     'type' => '1',//for survey.
                 );
 				
@@ -3154,6 +3248,15 @@ class SurveyController extends AppController {
                 //$total_childrens = $survey_details['OoscHouseholdTempDetail']['ohd_3_5_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_never_enrolled_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_never_enrolled_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_3_5_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_6_10_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_11_13_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_14_15_dropped_out_girls'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_dropped_out_boys'] + $survey_details['OoscHouseholdTempDetail']['ohd_16_17_dropped_out_girls'];
                 $this->set("total_childrens", $total_childrens);
                 $children_details = $this->OoscChildrenTempDetail->getAllChildrenDetails('', $this->params->pass[0]);
+                
+                //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                if(isset($children_details) && !empty($children_details)){
+                        foreach($children_details as $childrenKey => $children_data){
+                                $children_details[$childrenKey]['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_data['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+                        }
+                }
+                //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                
                 $this->set("children_details", $children_details);
 				//EOC - Total OOSC Count changes added by Harsh Agarwal on 23-Nov-2020
 				
@@ -3573,8 +3676,8 @@ class SurveyController extends AppController {
             $conditions = array();
 
             // set controller and params
-            $this->set('controller', 'systems');
-            $this->set('params', 'disecodes');
+            $this->set('controller', 'survey');
+            $this->set('params', 'specialTrainingCenterList');
 
             $show_district_filter = true;
             $search = false;
@@ -3600,7 +3703,7 @@ class SurveyController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $disecode_search_details['OoscDiseCode'] = array(
-                        'search_term' => $post_data['search_term'],
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
                         'district' => isset($post_data['district']) ? $post_data['district'] : 0,
                         //BOC: Added the parameter of all remaining area filter. By Akash Roshan On 19-November-2020 PM ID: 119823
                         'assembly' => isset($post_data['assembly']) ? $post_data['assembly'] : 0,
@@ -3609,11 +3712,11 @@ class SurveyController extends AppController {
                         'panchayat' => isset($post_data['panchayat']) ? $post_data['panchayat'] : 0,
                         'village' => isset($post_data['village']) ? $post_data['village'] : 0,
                         //EOC: Added the parameter of all remaining area filter. By Akash Roshan On 19-November-2020 PM ID: 119823
-                        'status' => $post_data['status']
+                        'status' => isset($post_data['status']) ? $post_data['status'] : ''
                     );
 
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'odc_dise_code LIKE' => '%' . trim($post_data['search_term']) . '%',
@@ -3801,6 +3904,118 @@ class SurveyController extends AppController {
             parent::showNoAccess();
         }
     }
+    
+    public function getEnrolmentOptions(){
+        
+        $request = $this->request->data;
+        $age = isset($request['age'])? $request['age'] : '';
+        
+        $response = array(
+            'enrolmentOptions' => ''
+        );
+        
+        $enrolmentDropdownHtml = '<option value="">Select Enrolment Status</option>';
+        $language_id = 1; //Set for the english language.
+        $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
+        if (isset($pi_enrol_plan) && !empty($pi_enrol_plan)) {
+            foreach ($pi_enrol_plan as $enrol_plan) {
+                if(isset($age) && $age >= 3 && $age <= 5 ){
+                    if($enrol_plan['OoscDropdownContent']['odrc_id'] == '253'){
+                        $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+                    }
+                }else if(isset($age) && $age >= 6 && $age <= 10 ){
+                    if($enrol_plan['OoscDropdownContent']['odrc_id'] != '255' && $enrol_plan['OoscDropdownContent']['odrc_id'] != '256'){
+                        $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+                    }
+                }else if(isset($age) && $age >= 11){
+                    if($enrol_plan['OoscDropdownContent']['odrc_id'] != '257'){
+                        $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+                    }
+                }else{
+                    $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+                }
+            }
+        }
+        
+        $response['enrolmentOptions'] = $enrolmentDropdownHtml;
+        echo json_encode($response);
+        die;
+    }
+    
+    public function getEnrolmentClasses(){
+        
+        $request = $this->request->data;
+        $enrolment_status = isset($request['enrolment_status'])? $request['enrolment_status'] : '';
+        
+        $response = array(
+            'enrolmentClasses' => ''
+        );
+        
+        $enrolmentClassDropdownHtml = '<option value="">Select Class</option>';
+        $language_id = 1; //Set for the english language.
+        $ei_enrol_class = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'enrolmentInformation', 'enrol_class');
+        if (isset($ei_enrol_class) && !empty($ei_enrol_class)) {
+            foreach ($ei_enrol_class as $enrol_class) {
+                //5-Enrolment in Samarth Residential school
+                if(isset($enrolment_status) && $enrolment_status == '271'){
+                    //allow 1st to 8th
+                    if(in_array($enrol_class['OoscDropdownContent']['odrc_id'], array('283','284','285','286','287','288','289','290'))){
+                        $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
+                    }
+                }
+                //3-Enrolment in KGBV and 4-Enrolment in JBAB
+                else if(isset($enrolment_status) && ($enrolment_status == '269' || $enrolment_status == '270')){
+                    //allow 6th to 12th
+                    if(in_array($enrol_class['OoscDropdownContent']['odrc_id'], array('288','289','290','291','292','293', '339'))){
+                        $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
+                    }
+                }
+                //1-Enrolment in Anganwari/ Shishu Sadan
+                else if(isset($enrolment_status) && $enrolment_status == '267'){
+                    //allow only Pre Nursery
+                    if($enrol_class['OoscDropdownContent']['odrc_id'] == '282'){
+                        $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
+                    }
+                }
+                else{
+                    $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
+                }
+            }
+        }
+        
+        $response['enrolmentClasses'] = $enrolmentClassDropdownHtml;
+        echo json_encode($response);
+        die;
+    }
+    
+    public function getSourceDobOptions(){
+        
+        $request = $this->request->data;
+        $selected_adhar_option = isset($request['selected_adhar_option'])? $request['selected_adhar_option'] : '';
+        
+        $response = array(
+            'sourceDobOptions' => ''
+        );
+        
+        $sourceDobDropdownHtml = '<option value="">Select</option>';
+        $language_id = 1; //Set for the english language.
+        $cc_dob_verification_source = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childInformation', 'dob_verification_source');
+        if (isset($cc_dob_verification_source) && !empty($cc_dob_verification_source)) {
+            foreach ($cc_dob_verification_source as $dob_verification_source) {
+                if ($selected_adhar_option == '160' || $selected_adhar_option == '161' || $selected_adhar_option == '162') {
+                    if($dob_verification_source['OoscDropdownContent']['odrc_id'] != '163'){
+                        $sourceDobDropdownHtml .= '<option value="'.$dob_verification_source['OoscDropdownContent']['odrc_id'].'">'.$dob_verification_source['OoscDropdownValue']['odv_value'].'</option>';
+                    }
+                }else{
+                    $sourceDobDropdownHtml .= '<option value="'.$dob_verification_source['OoscDropdownContent']['odrc_id'].'">'.$dob_verification_source['OoscDropdownValue']['odv_value'].'</option>';
+                }
+            }
+        }
+        
+        $response['sourceDobOptions'] = $sourceDobDropdownHtml;
+        echo json_encode($response);
+        die;
+    }    
     
 }
 ?>

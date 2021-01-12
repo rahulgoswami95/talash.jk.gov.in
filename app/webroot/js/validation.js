@@ -10,6 +10,7 @@ $(function() {
         'passwd': 'This field is required. Minimum 5 characters with at least one Capital letter, one Special character and one Number.',
         'notRequiredPasswd': 'Minimum 5 characters with at least one Capital letter, one Special character and one Number.',
         'mobile': 'This field is required & must be having 10 digits only.',
+        'udise': 'This field is required & must be having 11 digits only.',
         'addressLine1': 'This field is required. Maximum length allowed - 255 characters.',
         'addressLine2': 'Maximum length allowed - 255 characters.',
         'digit': 'This field is required. Only Numeric values allowed.',
@@ -220,6 +221,15 @@ $(function() {
             return true;
         }
     }, messages.mobile);
+    
+    //Add New Method for - Udice code - Mandatory + Number + Total Length 11
+    jQuery.validator.addMethod("udise", function (value, element) {
+        if ($.trim(value) == "" || $.trim(value).length != 11 || !/^\d{11}?$/.test(value)) {
+            return false;
+        } else {
+            return true;
+        }
+    }, messages.udise);
 
 
     //Add New Method for - Address Line 1 - Mandatory + Minimum Length 2 + Maximum Length 255

@@ -20,7 +20,7 @@
                             'data-rule-mandatory' => 'true',
                             'div' => array('class' => 'form-group col-md-6'), 
                             'value'=> isset($disecode_details['OoscDiseCode']['odc_district_id']) && !empty($disecode_details['OoscDiseCode']['odc_district_id']) ? $disecode_details['OoscDiseCode']['odc_district_id'] : '',
-                            'onchange' => 'get_assembly(\''.$this->Html->url(array("controller" => "systems", "action" => "getAssembly")).'\', this.value, \'assembly\', false, false, \'\', 0)',
+                            'onchange' => 'get_assembly(\''.$this->Html->url(array("controller" => "systems", "action" => "getAssembly")).'\', this.value, \'assembly\', false, false, \'\', 0); get_blocks(\''.$this->Html->url(array("controller" => "systems", "action" => "getBlocks")).'\', this.value, \'block\',false,false,\'\')',
                             'empty' => 'Select District'
                         )
                     );
@@ -43,7 +43,6 @@
                         'div' => array('class' => 'form-group'),
                         'data-rule-mandatory' => 'true', 
                         'value' => isset($disecode_details['OoscDiseCode']['odc_assembly_id']) ? $disecode_details['OoscDiseCode']['odc_assembly_id'] : 0,
-                        'onchange' => 'get_blocks_by_assembly(\''.$this->Html->url(array("controller" => "systems", "action" => "getBlocksByAssembly")).'\', this.value, \'block\', false, false, \'\', 0)',
                         'empty' => 'Select Assembly'
                     )
                 );
@@ -182,9 +181,9 @@
                     // DISE Code
                     if (isset($edit) && $edit) {
                         echo $this->Form->input("dise_code", array('class' => 'form-control', 'type'=>'hidden', 'value'=> isset($disecode_details['OoscDiseCode']['odc_dise_code']) && !empty($disecode_details['OoscDiseCode']['odc_dise_code']) ? $disecode_details['OoscDiseCode']['odc_dise_code'] : '' ));
-                        echo $this->Form->input("dise_code", array('class' => 'form-control', 'id' => 'dise_code', 'label' => 'DISE Code<span class="text-danger"> *</span>', 'data-rule-requiredMin1Max20' => 'true', 'data-rule-digit' => 'true','value'=> isset($disecode_details['OoscDiseCode']['odc_dise_code']) && !empty($disecode_details['OoscDiseCode']['odc_dise_code']) ? $disecode_details['OoscDiseCode']['odc_dise_code'] : '', 'disabled' => true ));
+                        echo $this->Form->input("dise_code", array('class' => 'form-control', 'id' => 'dise_code', 'label' => 'DISE Code<span class="text-danger"> *</span>', 'data-rule-udise' => 'true', 'value'=> isset($disecode_details['OoscDiseCode']['odc_dise_code']) && !empty($disecode_details['OoscDiseCode']['odc_dise_code']) ? $disecode_details['OoscDiseCode']['odc_dise_code'] : '', 'disabled' => true ));
                     } else {
-                        echo $this->Form->input("dise_code", array('class' => 'form-control', 'id' => 'dise_code', 'label' => 'DISE Code<span class="text-danger"> *</span>', 'data-rule-requiredMin1Max20' => 'true', 'data-rule-digit' => 'true','value'=> isset($disecode_details['OoscDiseCode']['odc_dise_code']) && !empty($disecode_details['OoscDiseCode']['odc_dise_code']) ? $disecode_details['OoscDiseCode']['odc_dise_code'] : '' ));
+                        echo $this->Form->input("dise_code", array('class' => 'form-control', 'id' => 'dise_code', 'label' => 'DISE Code<span class="text-danger"> *</span>', 'data-rule-udise' => 'true', 'value'=> isset($disecode_details['OoscDiseCode']['odc_dise_code']) && !empty($disecode_details['OoscDiseCode']['odc_dise_code']) ? $disecode_details['OoscDiseCode']['odc_dise_code'] : '' ));
                     }
                     ?>
                     <?php
@@ -204,7 +203,7 @@
                     }
                     ?>
                 </div> 
-                <div class="form-group col-md-6">
+                <div class="form-group col-md-12">
                     <?php
                     // Is School a Special Training Center?
                     $special_training_options = array();

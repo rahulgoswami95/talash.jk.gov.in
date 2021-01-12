@@ -108,12 +108,12 @@ class OoscHouseholdTempDetail extends AppModel {
     /**
      * Function to get survey details by village
      */
-    public function getSurveyDetailsByVillage($village_id, $survey_id) {
-        if (isset($village_id) && !empty($village_id) && isset($survey_id) && !empty($survey_id)) {
+    public function getSurveyDetailsByVillage($village_id_array, $survey_id) {
+        if (isset($village_id_array) && !empty($village_id_array) && isset($survey_id) && !empty($survey_id)) {
             $surveyDetails = $this->find('first', array(
                     'conditions' => array(
                         'ohd_id' => (int) $survey_id,
-                        'ohd_village_id' => (int) $village_id
+                        'ohd_village_id' => $village_id_array
                     ),
                 )
             );
@@ -225,13 +225,13 @@ class OoscHouseholdTempDetail extends AppModel {
     /**
      * Function to get All survey details by village
      */
-    public function getAllSurveyDetailsByVillage($village_id, $fetch_type = '', $last_fetch_time = '') {
-        if (isset($village_id) && !empty($village_id)) {
+    public function getAllSurveyDetailsByVillage($village_id_array, $fetch_type = '', $last_fetch_time = '') {
+        if (isset($village_id_array) && !empty($village_id_array)) {
             switch ($fetch_type) {
                 case 'full':
                     $surveyDetails = $this->find('all', array(
                             'conditions' => array(
-                                'ohd_village_id' => $village_id
+                                'ohd_village_id' => $village_id_array
                             ),
                             'order' => array('ohd_id DESC')
                         )
@@ -240,7 +240,7 @@ class OoscHouseholdTempDetail extends AppModel {
                 case 'partial':
                     $surveyDetails = $this->find('all', array(
                             'conditions' => array(
-                                'ohd_village_id' => $village_id,
+                                'ohd_village_id' => $village_id_array,
                                 'ohd_date_updated >=' => $last_fetch_time
                             ),
                             'order' => array('ohd_id DESC')
@@ -250,7 +250,7 @@ class OoscHouseholdTempDetail extends AppModel {
                 default:
                     $surveyDetails = $this->find('all', array(
                             'conditions' => array(
-                                'ohd_village_id' => $village_id
+                                'ohd_village_id' => $village_id_array
                             ),
                             'order' => array('ohd_id DESC')
                         )
@@ -667,20 +667,38 @@ class OoscHouseholdTempDetail extends AppModel {
     /**
      * Function to get total Tolas surveyed
      */
-    public function totalHabitationSurveyed($district = '', $block = '') {
+    public function totalHabitationSurveyed($district = '', $block = '', $village = '', $surveyor = '', $approvedStatus = '') { //Additional parameter "$village" added by Harsh Agarwal on 31-Dec-2020 to get data by Village ID and Surveyor    
         if (isset($district) && !empty($district) && isset($block) && !empty($block)) {
-            return $this->find("count", array("conditions" => array("ohd_district_id" => $district, "ohd_block_id" => $block), "group" => array("ohd_habitation_id")));
+            if(isset($approvedStatus) && !empty($approvedStatus)){
+                return $this->find("count", array("conditions" => array("ohd_approval_status" => $approvedStatus, "ohd_district_id" => $district, "ohd_block_id" => $block), "group" => array("ohd_habitation_id")));
+            }else{
+                return $this->find("count", array("conditions" => array("ohd_district_id" => $district, "ohd_block_id" => $block), "group" => array("ohd_habitation_id")));
+            }
         } else if (isset($district) && !empty($district)) {
-            return $this->find("count", array("conditions" => array("ohd_district_id" => $district), "group" => array("ohd_habitation_id")));
+            if(isset($approvedStatus) && !empty($approvedStatus)){
+                return $this->find("count", array("conditions" => array("ohd_approval_status" => $approvedStatus, "ohd_district_id" => $district), "group" => array("ohd_habitation_id")));
+            }else{
+                return $this->find("count", array("conditions" => array("ohd_district_id" => $district), "group" => array("ohd_habitation_id")));
+            }
+        }  else if (isset($village) && !empty($village)) { //Condition for Village added by Harsh Agarwal on 31-Dec-2020 to get data by Village and Surveyor
+            if (isset($surveyor) && !empty($surveyor)) {
+                    return $this->find("count", array("conditions" => array("ohd_village_id" => $village, 'ohd_user_id' => $surveyor), "group" => array("ohd_habitation_id")));
+            } else {
+                    return $this->find("count", array("conditions" => array("ohd_village_id" => $village), "group" => array("ohd_habitation_id")));
+            }
         } else {
-            return $this->find("count", array("group" => array("ohd_habitation_id")));
+            if(isset($approvedStatus) && !empty($approvedStatus)){
+                return $this->find("count", array("conditions" => array("ohd_approval_status" => $approvedStatus), "group" => array("ohd_habitation_id")));
+            }else{
+                return $this->find("count", array("group" => array("ohd_habitation_id")));
+            }
         }
     }
     
     /**
      * Function to get total Families surveyed
      */
-    public function totalFamilySurveyed($type = '', $district = '', $block = '') {
+    public function totalFamilySurveyed($type = '', $district = '', $block = '', $approvalStatus = '') {
         $conditions = array();
         //Type Condition
         if (isset($type) && !empty($type)) {
@@ -689,13 +707,19 @@ class OoscHouseholdTempDetail extends AppModel {
                     //Nothing to do
                     break;
                 case 'bpl':
-                    $conditions['ohd_is_in_bpl'] = '1';
+                    $conditions['ohd_is_in_bpl'] = '2';
                     break;
                 case 'migrated':
-                    $conditions['ohd_is_migrated'] = '1';
+                    $conditions['ohd_is_migrated'] = '2';
                     break;
             }
-        }    
+        }
+        
+        //Approval Status
+        if (isset($approvalStatus) && !empty($approvalStatus)) {
+            $conditions['ohd_approval_status'] = $approvalStatus;
+        }
+        
         //District Condition
         if (isset($district) && !empty($district)) {
             $conditions['ohd_district_id'] = $district;
@@ -1082,4 +1106,409 @@ class OoscHouseholdTempDetail extends AppModel {
      * Function Name: dataApproval
      * PM ID: 119820
      */
+    
+    /**
+    * Function getHouseholdsByGender added by Arihant Jain on 30-Dec-2020 - To "Distribution of Households by Gender" on household dashboard
+    */
+    public function getHouseholdsByGender($district = '', $block = '') {
+        $this->recursive = -1;
+        $householdData = array();
+        $householdCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        $householdResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'fields' => array('count(ohd_id) as gender_count, ohd_household_gender'),
+                'group' => array('ohd_household_gender')
+            )
+        );
+        
+        if ($householdResult) {
+            foreach ($householdResult as $householdRes) {
+                $householdCount += $householdRes[0]['gender_count'];
+                $householdData[$householdRes['OoscHouseholdTempDetail']['ohd_household_gender']] = $householdRes[0]['gender_count'];
+            }
+            $householdData[0] = $householdCount;
+        }
+        
+        return $householdData;
+    }
+    
+    /**
+    * Function getHouseholdsBySocialGroups added by Arihant Jain on 30-Dec-2020 - To "Distribution of Households by Social Groups" on household dashboard
+    */
+    public function getHouseholdsBySocialGroups($district = '', $block = '') {
+        $this->recursive = -1;
+        $householdData = array();
+        $householdCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        $householdResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'fields' => array('count(ohd_id) as social_group_count, ohd_social_group'),
+                'group' => array('ohd_social_group')
+            )
+        );
+        
+        if ($householdResult) {
+            foreach ($householdResult as $householdRes) {
+                $householdCount += $householdRes[0]['social_group_count'];
+                $householdData[$householdRes['OoscHouseholdTempDetail']['ohd_social_group']] = $householdRes[0]['social_group_count'];
+            }
+            $householdData[0] = $householdCount;
+        }
+        
+        return $householdData;
+    }
+    
+    /**
+    * Function getHouseholdsByReligion added by Arihant Jain on 30-Dec-2020 - To "Distribution of Households by Religion" on household dashboard
+    */
+    public function getHouseholdsByReligion($district = '', $block = '') {
+        $this->recursive = -1;
+        $householdData = array();
+        $householdCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        $householdResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'fields' => array('count(ohd_id) as religion_count, ohd_religion'),
+                'group' => array('ohd_religion')
+            )
+        );
+        
+        if ($householdResult) {
+            foreach ($householdResult as $householdRes) {
+                $householdCount += $householdRes[0]['religion_count'];
+                $householdData[$householdRes['OoscHouseholdTempDetail']['ohd_religion']] = $householdRes[0]['religion_count'];
+            }
+            $householdData[0] = $householdCount;
+        }
+        
+        return $householdData;
+    }
+    
+    /**
+    * Function getHouseholdsByMaritalStatus added by Arihant Jain on 30-Dec-2020 - To "Distribution of Households by Marital Status" on household dashboard
+    */
+    public function getHouseholdsByMaritalStatus($district = '', $block = '') {
+        $this->recursive = -1;
+        $householdData = array();
+        $householdCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        $householdResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'fields' => array('count(ohd_id) as marital_status_count, ohd_marital_status'),
+                'group' => array('ohd_marital_status')
+            )
+        );
+        
+        if ($householdResult) {
+            foreach ($householdResult as $householdRes) {
+                $householdCount += $householdRes[0]['marital_status_count'];
+                $householdData[$householdRes['OoscHouseholdTempDetail']['ohd_marital_status']] = $householdRes[0]['marital_status_count'];
+            }
+            $householdData[0] = $householdCount;
+        }
+        
+        return $householdData;
+    }
+    
+    /**
+    * Function getHouseholdsByBplStatus added by Arihant Jain on 30-Dec-2020 - To "BPL/Non-BPL Families Comparison" on household dashboard
+    */
+    public function getHouseholdsByBplStatus($district = '', $block = '') {
+        $this->recursive = -1;
+        $householdData = array();
+        $householdCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        $householdResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'fields' => array('count(ohd_id) as is_bpl_count, ohd_is_in_bpl'),
+                'group' => array('ohd_is_in_bpl')
+            )
+        );
+        
+        if ($householdResult) {
+            foreach ($householdResult as $householdRes) {
+                $householdCount += $householdRes[0]['is_bpl_count'];
+                $householdData[$householdRes['OoscHouseholdTempDetail']['ohd_is_in_bpl']] = $householdRes[0]['is_bpl_count'];
+            }
+            $householdData[0] = $householdCount;
+        }
+        
+        return $householdData;
+    }
+    
+    /**
+    * Function getHouseholdsByMigrationStatus added by Arihant Jain on 30-Dec-2020 - To "Migrated/Non-Migrated Families Comparison" on household dashboard
+    */
+    public function getHouseholdsByMigrationStatus($district = '', $block = '') {
+        $this->recursive = -1;
+        $householdData = array();
+        $householdCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        $householdResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'fields' => array('count(ohd_id) as is_migrated_count, ohd_is_migrated'),
+                'group' => array('ohd_is_migrated')
+            )
+        );
+        
+        if ($householdResult) {
+            foreach ($householdResult as $householdRes) {
+                $householdCount += $householdRes[0]['is_migrated_count'];
+                $householdData[$householdRes['OoscHouseholdTempDetail']['ohd_is_migrated']] = $householdRes[0]['is_migrated_count'];
+            }
+            $householdData[0] = $householdCount;
+        }
+        
+        return $householdData;
+    }
+    
+    /**
+    * Function getHouseholdsByMainOccupation added by Arihant Jain on 30-Dec-2020 - To "Distribution of Households by Main Occupation" on household dashboard
+    */
+    public function getHouseholdsByMainOccupation($district = '', $block = '') {
+        $this->recursive = -1;
+        $householdData = array();
+        $householdCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        $householdResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'fields' => array('count(ohd_id) as main_occupation_count, ohd_main_occupation'),
+                'group' => array('ohd_main_occupation')
+            )
+        );
+        
+        if ($householdResult) {
+            foreach ($householdResult as $householdRes) {
+                $householdCount += $householdRes[0]['main_occupation_count'];
+                $householdData[$householdRes['OoscHouseholdTempDetail']['ohd_main_occupation']] = $householdRes[0]['main_occupation_count'];
+            }
+            $householdData[0] = $householdCount;
+        }
+        
+        return $householdData;
+    }
+    
+    /**
+    * Function getOoscDetailsByCount added by Arihant Jain on 01-Jan-2021 - To OOSC Children Details on Oosc dashboard
+    */
+    public function getOoscDetailsByCount($district = '', $block = '') {
+        $this->recursive = -1;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        $householdResult = $this->find("first", array(
+                'conditions' => $conditions,
+                'fields' => array('sum(ohd_3_5_population_boys) as count_ohd_3_5_population_boys,
+                                    sum(ohd_3_5_population_girls) as count_ohd_3_5_population_girls,
+                                    sum(ohd_6_10_population_boys) as count_ohd_6_10_population_boys,
+                                    sum(ohd_6_10_population_girls) as count_ohd_6_10_population_girls,
+                                    sum(ohd_11_13_population_boys) as count_ohd_11_13_population_boys,
+                                    sum(ohd_11_13_population_girls) as count_ohd_11_13_population_girls,
+                                    sum(ohd_14_15_population_boys) as count_ohd_14_15_population_boys,
+                                    sum(ohd_14_15_population_girls) as count_ohd_14_15_population_girls,
+                                    sum(ohd_16_17_population_boys) as count_ohd_16_17_population_boys,
+                                    sum(ohd_16_17_population_girls) as count_ohd_16_17_population_girls,
+                                    sum(ohd_3_5_govt_boys) as count_ohd_3_5_govt_boys,
+                                    sum(ohd_3_5_govt_girls) as count_ohd_3_5_govt_girls,
+                                    sum(ohd_6_10_govt_boys) as count_ohd_6_10_govt_boys,
+                                    sum(ohd_6_10_govt_girls) as count_ohd_6_10_govt_girls,
+                                    sum(ohd_11_13_govt_boys) as count_ohd_11_13_govt_boys,
+                                    sum(ohd_11_13_govt_girls) as count_ohd_11_13_govt_girls,
+                                    sum(ohd_14_15_govt_boys) as count_ohd_14_15_govt_boys,
+                                    sum(ohd_14_15_govt_girls) as count_ohd_14_15_govt_girls,
+                                    sum(ohd_16_17_govt_boys) as count_ohd_16_17_govt_boys,
+                                    sum(ohd_16_17_govt_girls) as count_ohd_16_17_govt_girls,
+                                    sum(ohd_3_5_affiliated_boys) as count_ohd_3_5_affiliated_boys,
+                                    sum(ohd_3_5_affiliated_girls) as count_ohd_3_5_affiliated_girls,
+                                    sum(ohd_6_10_affiliated_boys) as count_ohd_6_10_affiliated_boys,
+                                    sum(ohd_6_10_affiliated_girls) as count_ohd_6_10_affiliated_girls,
+                                    sum(ohd_11_13_affiliated_boys) as count_ohd_11_13_affiliated_boys,
+                                    sum(ohd_11_13_affiliated_girls) as count_ohd_11_13_affiliated_girls,
+                                    sum(ohd_14_15_affiliated_boys) as count_ohd_14_15_affiliated_boys,
+                                    sum(ohd_14_15_affiliated_girls) as count_ohd_14_15_affiliated_girls,
+                                    sum(ohd_16_17_affiliated_boys) as count_ohd_16_17_affiliated_boys,
+                                    sum(ohd_16_17_affiliated_girls) as count_ohd_16_17_affiliated_girls,
+                                    sum(ohd_3_5_non_affiliated_boys) as count_ohd_3_5_non_affiliated_boys,
+                                    sum(ohd_3_5_non_affiliated_girls) as count_ohd_3_5_non_affiliated_girls,
+                                    sum(ohd_6_10_non_affiliated_boys) as count_ohd_6_10_non_affiliated_boys,
+                                    sum(ohd_6_10_non_affiliated_girls) as count_ohd_6_10_non_affiliated_girls,
+                                    sum(ohd_11_13_non_affiliated_boys) as count_ohd_11_13_non_affiliated_boys,
+                                    sum(ohd_11_13_non_affiliated_girls) as count_ohd_11_13_non_affiliated_girls,
+                                    sum(ohd_14_15_non_affiliated_boys) as count_ohd_14_15_non_affiliated_boys,
+                                    sum(ohd_14_15_non_affiliated_girls) as count_ohd_14_15_non_affiliated_girls,
+                                    sum(ohd_16_17_non_affiliated_boys) as count_ohd_16_17_non_affiliated_boys,
+                                    sum(ohd_16_17_non_affiliated_girls) as count_ohd_16_17_non_affiliated_girls,
+                                    sum(ohd_3_5_never_enrolled_boys) as count_ohd_3_5_never_enrolled_boys,
+                                    sum(ohd_3_5_never_enrolled_girls) as count_ohd_3_5_never_enrolled_girls,
+                                    sum(ohd_6_10_never_enrolled_boys) as count_ohd_6_10_never_enrolled_boys,
+                                    sum(ohd_6_10_never_enrolled_girls) as count_ohd_6_10_never_enrolled_girls,
+                                    sum(ohd_11_13_never_enrolled_boys) as count_ohd_11_13_never_enrolled_boys,
+                                    sum(ohd_11_13_never_enrolled_girls) as count_ohd_11_13_never_enrolled_girls,
+                                    sum(ohd_14_15_never_enrolled_boys) as count_ohd_14_15_never_enrolled_boys,
+                                    sum(ohd_14_15_never_enrolled_girls) as count_ohd_14_15_never_enrolled_girls,
+                                    sum(ohd_16_17_never_enrolled_boys) as count_ohd_16_17_never_enrolled_boys,
+                                    sum(ohd_16_17_never_enrolled_girls) as count_ohd_16_17_never_enrolled_girls,
+                                    sum(ohd_3_5_dropped_out_boys) as count_ohd_3_5_dropped_out_boys,
+                                    sum(ohd_3_5_dropped_out_girls) as count_ohd_3_5_dropped_out_girls,
+                                    sum(ohd_6_10_dropped_out_boys) as count_ohd_6_10_dropped_out_boys,
+                                    sum(ohd_6_10_dropped_out_girls) as count_ohd_6_10_dropped_out_girls,
+                                    sum(ohd_11_13_dropped_out_boys) as count_ohd_11_13_dropped_out_boys,
+                                    sum(ohd_11_13_dropped_out_girls) as count_ohd_11_13_dropped_out_girls,
+                                    sum(ohd_14_15_dropped_out_boys) as count_ohd_14_15_dropped_out_boys,
+                                    sum(ohd_14_15_dropped_out_girls) as count_ohd_14_15_dropped_out_girls,
+                                    sum(ohd_16_17_dropped_out_boys) as count_ohd_16_17_dropped_out_boys,
+                                    sum(ohd_16_17_dropped_out_girls) as count_ohd_16_17_dropped_out_girls'
+                )
+            )
+        );
+        
+        return $householdResult;
+    }
+    
+    /**
+     * Function to get All survey details by cluster
+     */
+    public function getHouseholdsByIdsForSurvey($household_ids = array(), $fetch_type = '', $last_fetch_time = '') {
+        if (isset($household_ids) && !empty($household_ids)) {
+            
+            switch ($fetch_type) {
+                case 'full':
+                    $surveyDetails = $this->find('all', array(
+                            'conditions' => array(
+                                'ohd_id' => $household_ids
+                            ),
+                            'order' => array('ohd_id DESC')
+                        )
+                    );
+                    break;
+                case 'partial':
+                    $surveyDetails = $this->find('all', array(
+                            'conditions' => array(
+                                'ohd_id' => $household_ids,
+                                'ohd_date_updated >=' => $last_fetch_time
+                            ),
+                            'order' => array('ohd_id DESC')
+                        )
+                    );
+                    break;
+                default:
+                    $surveyDetails = $this->find('all', array(
+                            'conditions' => array(
+                                'ohd_id' => $household_ids
+                            ),
+                            'order' => array('ohd_id DESC')
+                        )
+                    );
+                    break;
+            }
+            
+            return $surveyDetails;
+        }
+        
+        return '';
+    }
+    
 }

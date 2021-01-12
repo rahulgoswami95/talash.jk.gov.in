@@ -142,6 +142,7 @@ if (isset($allowed['permission_key'])) {
                             <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('habitationList', 'addHabitation'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'habitationList')); ?>">Tolas</a></li>
                             <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('diseCodeList', 'addDiseCode'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'diseCodeList')); ?>">Schools</a></li>
                             <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('languageList', 'addLanguage'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'languageList')); ?>">Languages</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('SurveyYear'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'SurveyYear')); ?>">Survey Year</a></li>
                         </ul>
                     </li>  
 					<?php } ?>

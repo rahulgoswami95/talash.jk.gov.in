@@ -208,9 +208,25 @@
                 );
                 ?>
             </div>
+            <div class="col-md-2">
+                <?php
+                // Approval Status
+                $approval_status_options = array('0' => 'All', '1' => 'Pending for Approval', '2' => 'Approved', '3' => 'Disapproved');
+                echo $this->Form->input('approval_status', array(
+                        'options' => $approval_status_options,
+                        'class'=>'form-control select',
+                        'id' => 'approval_status',
+                        'label' => 'Approval Status',
+                        'div' => array('class' => 'form-group'),
+                        'value' => isset($household_search_details['OoscHouseholdTempDetail']['approval_status']) ? $household_search_details['OoscHouseholdTempDetail']['approval_status'] : 0
+                    )
+                );
+                ?>
+            </div>
+            
             <div class="col-md-2 mt-20">
                 <?php 
-                echo $this->Form->button('Reset', array('type' => 'submit','class'=>'btn btn-primary','name' =>"reset",'value' =>'1'));
+                echo $this->Form->button('Reset', array('type' => 'button','class'=>'btn btn-primary','name' =>"reset",'value' =>'1', 'onclick' => 'reset_filter(\''.$this->Html->url(array("controller" => "survey", "action" => "householdList")).'\')'));
                 echo $this->Form->button('Filter', array('type' => 'submit','class'=>'btn btn-success ml-10','name' =>"filter",'value' => '1'));
                 ?>
             </div>

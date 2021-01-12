@@ -18,7 +18,7 @@
             <div class="col-md-2">
                 <?php
                 //Search Term
-                echo $this->Form->input("search_term", array('class'=>'form-control','label' => 'Search','div' => array('class' => 'form-group'),'value' => isset($state_search_details['OoscBlock']['search_term']) ? $state_search_details['OoscBlock']['search_term'] : ''));
+                echo $this->Form->input("search_term", array('class'=>'form-control','label' => 'Search','div' => array('class' => 'form-group'),'value' => isset($block_search_details['OoscBlock']['search_term']) ? $block_search_details['OoscBlock']['search_term'] : ''));
                 ?>
             </div>
             <div class="col-md-2">
@@ -58,7 +58,7 @@
             </div>
             <div class="col-md-2 mt-20">
                 <?php 
-                echo $this->Form->button('Reset', array('type' => 'submit','class'=>'btn btn-primary','name' =>"reset",'value' =>'1'));
+                echo $this->Form->button('Reset', array('type' => 'button','class'=>'btn btn-primary','name' =>"reset",'value' =>'1', 'onclick' => 'reset_filter(\''.$this->Html->url(array("controller" => "systems", "action" => "blockList")).'\')'));
                 echo $this->Form->button('Filter', array('type' => 'submit','class'=>'btn btn-success ml-10','name' =>"filter",'value' => '1'));
                 ?>
             </div>

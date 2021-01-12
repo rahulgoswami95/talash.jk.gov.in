@@ -36,7 +36,7 @@ class ApiController extends AppController {
      *
      * @var array
      */
-    public $uses = array('OoscUser', 'OoscHouseholdTempDetail', 'OoscChildrenTempDetail', 'OoscChildrenMonitoringTempDetail', 'OoscBlock', 'OoscDistrict', 'OoscCluster', 'OoscVillage', 'OoscHabitation', 'OoscUserType', 'OoscUserArea', 'OoscLanguage', 'OoscLanguageContent', 'OoscDropdownValue', 'OoscMessage', 'OoscDropdownContent', 'OoscDiseCode', 'OoscPanchayat', 'OoscPanchayatDetail', 'OoscNotificationAlert', 'OoscTrainingCenterMonitoringDetail');
+    public $uses = array('OoscUser', 'OoscHouseholdTempDetail', 'OoscChildrenTempDetail', 'OoscChildrenMonitoringTempDetail', 'OoscBlock', 'OoscDistrict', 'OoscCluster', 'OoscVillage', 'OoscHabitation', 'OoscUserType', 'OoscUserArea', 'OoscLanguage', 'OoscLanguageContent', 'OoscDropdownValue', 'OoscMessage', 'OoscDropdownContent', 'OoscDiseCode', 'OoscPanchayat', 'OoscPanchayatDetail', 'OoscNotificationAlert', 'OoscTrainingCenterMonitoringDetail', 'OoscConfigureData');
 
     /**
      * Function to work just after controller calls
@@ -479,6 +479,13 @@ class ApiController extends AppController {
                          */
                         $unread_notification_count = $this->OoscNotificationAlert->getNotificationCountForUser($params['user_id'], 0 /* 0 for unread notification */);
                         
+                        $survey_year_detail = $this->OoscConfigureData->getValueByKey('survey_year');
+                        if($survey_year_detail != ''){
+                            $s_year = $survey_year_detail;
+                        }else{
+                            $s_year = Configure::read('SURVEY_YEAR');
+                        }
+                        
                         $output['response'] = array(
 			    'status' => 'success',
 			    //BOC: Made changes to change the message_code and read the message from the database. By Akash Roshan On 30-Oct-2020  PM ID: 119818
@@ -486,7 +493,7 @@ class ApiController extends AppController {
 			    'message' => $this->OoscMessage->getMessageByLanguageCode('1112', isset($params['language_code']) ? $params['language_code'] : ''),
 			    //EOC: Made changes to change the message_code and read the message from the database. By Akash Roshan On 30-Oct-2020  PM ID: 119818
 			    'data' => array(
-				'survey_year' => Configure::read('SURVEY_YEAR'),
+				'survey_year' => $s_year,
 				'notification_count' => $notification_count,
 				'unread_notification_count' => $unread_notification_count,
                                 'household_approx_count' => $household_approx_count,
@@ -1026,7 +1033,7 @@ class ApiController extends AppController {
 
                         $listUserArea = array();
                         //Get Areas list on the basis of user id
-
+                        
                         //Get All User's Districts
                         $userDistricts = $this->OoscUserArea->getUserAreas($user_id, 1);
                         if (!empty($userDistricts)) {
@@ -1061,7 +1068,7 @@ class ApiController extends AppController {
                                                 if (isset($userDetails['OoscUser']['ou_user_type_id']) && $userDetails['OoscUser']['ou_user_type_id'] == '6') {
                                                     $userPanchayats = $this->OoscPanchayat->getPanchayatsByCluster($userCluster['oosc_clusters']['oc_id']);
                                                     if (!empty($userPanchayats)) {
-                                                        foreach ($userPanchayats as $userPanchayat) {                                                    
+                                                        foreach ($userPanchayats as $userPanchayat) {
                                                             $listUserArea['district'][$userDistrict['oosc_districts']['od_id']]['blocks'][$userBlock['oosc_blocks']['ob_id']]['clusters'][$userCluster['oosc_clusters']['oc_id']]['panchayats'][$userPanchayat['OoscPanchayat']['op_id']]['id'] = $userPanchayat['OoscPanchayat']['op_id'];
                                                             $listUserArea['district'][$userDistrict['oosc_districts']['od_id']]['blocks'][$userBlock['oosc_blocks']['ob_id']]['clusters'][$userCluster['oosc_clusters']['oc_id']]['panchayats'][$userPanchayat['OoscPanchayat']['op_id']]['name'][$userPanchayat['oosc_panchayat_details']['language_id']] = array(
                                                                 'language_code' => $listLanguage[$userPanchayat['oosc_panchayat_details']['language_id']],
@@ -1109,6 +1116,7 @@ class ApiController extends AppController {
                                                         $listUserArea['district'][$userDistrict['oosc_districts']['od_id']]['blocks'][$userBlock['oosc_blocks']['ob_id']]['clusters'][$userCluster['oosc_clusters']['oc_id']]['panchayats']['1']['villages']['1']['habitations']['1']['name'] = (object) array();
                                                     }
                                                 } else {
+                                                    
                                                     //Get Panchayat, Villages and Habitation for Planning Officer and Surveyor.
                                                     $userPanchayats = $this->OoscUserArea->getPanchayatsByCluster($user_id, $userCluster['oosc_clusters']['oc_id']);
                                                     if(!empty($userPanchayats)) {
@@ -1357,12 +1365,29 @@ class ApiController extends AppController {
                                 }
                                 //(7) 'Planning Officer' (Village)
                                 else if($getUserDetails['OoscUser']['ou_user_type_id'] == '7') {
-                                    $survey_details = $this->OoscHouseholdTempDetail->getSurveyDetailsByVillage($regionalDetails[0]['oosc_villages']['ov_id'], $survey_id);
+                                    
+                                    $user_mapped_village_array = array();
+                                    $all_mapped_villages = $this->OoscUserArea->getMappedVillagesByUserId($user_id);
+                                    if(count($all_mapped_villages) > 0) {
+                                        foreach ($all_mapped_villages as $all_mapped_village) {
+                                            $user_mapped_village_array[] = $all_mapped_village['OoscDiseCodeToVillage']['odctv_village_id'];
+                                        }
+                                    }
+                                    $survey_details = $this->OoscHouseholdTempDetail->getSurveyDetailsByVillage($user_mapped_village_array, $survey_id);
                                 }
                                 if (isset($survey_details) && !empty($survey_details)) {
                                     $childrenSurvey = array();
                                     //Get All Children details for household
                                     $children_details = $this->OoscChildrenTempDetail->getAllChildrenDetails($user_id, $survey_details['OoscHouseholdTempDetail']['ohd_id'], $added_to_coaching, $added_to_school);
+                                    
+                                    //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                                    if(isset($children_details) && !empty($children_details)){
+                                            foreach($children_details as $childrenKey => $children_data){                        
+                                                    $children_details[$childrenKey]['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_data['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+                                            }
+                                    }
+                                    //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                                    
                                     if (isset($children_details) && !empty($children_details)) {
                                         foreach ($children_details as $children_detail) {
                                             $childrenSurvey[] = array(
@@ -1409,6 +1434,7 @@ class ApiController extends AppController {
                                                 'child_status' => !empty($children_detail['OoscChildrenTempDetail']['ocd_child_status']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_child_status']) ? explode(',',$children_detail['OoscChildrenTempDetail']['ocd_child_status']) : array(),
                                                 'reason1' => !empty($children_detail['OoscChildrenTempDetail']['ocd_first_reason']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_first_reason']) ? $children_detail['OoscChildrenTempDetail']['ocd_first_reason'] : "",
                                                 'reason2' => !empty($children_detail['OoscChildrenTempDetail']['ocd_second_reason']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_second_reason']) ? $children_detail['OoscChildrenTempDetail']['ocd_second_reason'] : "",
+                                                'child_date_updated' => !empty($children_detail['OoscChildrenTempDetail']['ocd_date_updated']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_date_updated']) ? $children_detail['OoscChildrenTempDetail']['ocd_date_updated'] : "",
                                                 //BOC: Made changes to send the approval status and reason in the children and household both details so that in the mobile app filter fucntionality can by provided. By Akash Roshan On 13-November-2020 PM ID: 119818
                                                 'approval_status' => (!empty($survey_details['OoscHouseholdTempDetail']['ohd_approval_status']) && !is_null($survey_details['OoscHouseholdTempDetail']['ohd_approval_status'])) ? $survey_details['OoscHouseholdTempDetail']['ohd_approval_status'] : '',
                                                 'disapproval_reason' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason'] : '',
@@ -1557,6 +1583,7 @@ class ApiController extends AppController {
                                         'approval_status' => (!empty($survey_details['OoscHouseholdTempDetail']['ohd_approval_status']) && !is_null($survey_details['OoscHouseholdTempDetail']['ohd_approval_status'])) ? $survey_details['OoscHouseholdTempDetail']['ohd_approval_status'] : '',
                                         'disapproval_reason' => (!empty($survey_details['OoscHouseholdTempDetail']['ohd_disapproval_reason']) && !is_null($survey_details['OoscHouseholdTempDetail']['ohd_disapproval_reason'])) ? $survey_details['OoscHouseholdTempDetail']['ohd_disapproval_reason'] : '',
                                         //EOC: Made changes to send the approval status and reason in the children and household both details so that in the mobile app filter fucntionality can by provided. By Akash Roshan On 13-November-2020 PM ID: 119818
+                                        'household_date_updated' => (!empty($survey_details['OoscHouseholdTempDetail']['ohd_date_updated']) && !is_null($survey_details['OoscHouseholdTempDetail']['ohd_date_updated'])) ? $survey_details['OoscHouseholdTempDetail']['ohd_date_updated'] : '',
                                         'children' => $childrenSurvey,
                                     );
                                 }
@@ -1573,21 +1600,85 @@ class ApiController extends AppController {
                                     'habitation_id' => $habitation_id,
                                     'survey' => $listSurvey
                                 );
-                            } else {                   
+                            } else {
                                 //Send All Survey details related to user and provided area id
+                                $userAccessDiseCodes = array();
                                 //(6) 'Monitoring Officer' (Cluster)
-                                if($getUserDetails['OoscUser']['ou_user_type_id'] == '6') {
-                                    $survey_details = $this->OoscHouseholdTempDetail->getAllSurveyDetailsByCluster($regionalDetails[0]['oosc_clusters']['oc_id'], $params['fetch_type'], $params['last_fetch_time']);
+                                if($getUserDetails['OoscUser']['ou_user_type_id'] == '6') {   
+                                    $survey_details_direct = $this->OoscHouseholdTempDetail->getAllSurveyDetailsByCluster($regionalDetails[0]['oosc_clusters']['oc_id'], $params['fetch_type'], $params['last_fetch_time']);
+                                    
+                                    //To get all dise code for this user
+                                    $allDiseCodes = $this->OoscDiseCode->getDiseCodeByCluster($regionalDetails[0]['oosc_clusters']['oc_id']);
+                                    if(!empty($allDiseCodes)){
+                                        foreach($allDiseCodes as $diseCodes){
+                                            $userAccessDiseCodes[] = $diseCodes['OoscDiseCode']['odc_dise_code'];
+                                        }
+                                    }
                                 }
                                 //(7) 'Planning Officer' (Village)
                                 else if($getUserDetails['OoscUser']['ou_user_type_id'] == '7') {
-                                    $survey_details = $this->OoscHouseholdTempDetail->getAllSurveyDetailsByVillage($regionalDetails[0]['oosc_villages']['ov_id'], $params['fetch_type'], $params['last_fetch_time']);
+                                    
+                                    $user_mapped_village_array = array();
+                                    $all_mapped_villages = $this->OoscUserArea->getMappedVillagesByUserId($user_id);
+                                    if(count($all_mapped_villages) > 0) {
+                                        foreach ($all_mapped_villages as $all_mapped_village) {
+                                            $user_mapped_village_array[] = $all_mapped_village['OoscDiseCodeToVillage']['odctv_village_id'];
+                                        }
+                                    }
+                                    
+                                    $survey_details_direct = $this->OoscHouseholdTempDetail->getAllSurveyDetailsByVillage($user_mapped_village_array, $params['fetch_type'], $params['last_fetch_time']);
+                                    
+                                    //To get dise code for this user
+                                    $userAreaDetails = $this->OoscUserArea->getUserAreasList($user_id);
+                                    if(isset($userAreaDetails[0]['OoscUserArea']['oua_dise_code_id']) && $userAreaDetails[0]['OoscUserArea']['oua_dise_code_id'] != ''){
+                                        $userUdiseCode = $this->OoscDiseCode->getDiseCode($userAreaDetails[0]['OoscUserArea']['oua_dise_code_id']);
+                                        if(!empty($userUdiseCode) && $userUdiseCode['OoscDiseCode']['odc_dise_code'] != ''){
+                                            $userAccessDiseCodes[] = $userUdiseCode['OoscDiseCode']['odc_dise_code'];
+                                        }
+                                    }
                                 }
+                                
+                                $survey_all_child_add = array();
+                                if (isset($survey_details_direct) && !empty($survey_details_direct)) {
+                                    foreach ($survey_details_direct as $survey_detail_direct) {
+                                        $survey_all_child_add[] = $survey_detail_direct['OoscHouseholdTempDetail']['ohd_id'];
+                                    }
+                                }
+
+                                $householdIds = array();
+                                $householdIdsByDiseCodeData = $this->OoscChildrenTempDetail->getHouseholdIdsByDiseCode($userAccessDiseCodes);
+                                if(!empty($householdIdsByDiseCodeData)){
+                                    foreach($householdIdsByDiseCodeData as $householdIdsByDiseCode){
+                                        $householdIds[] = $householdIdsByDiseCode['OoscChildrenTempDetail']['ocd_household_id'];
+                                    }
+                                }
+                                $survey_details_by_udise = $this->OoscHouseholdTempDetail->getHouseholdsByIdsForSurvey($householdIds, $params['fetch_type'], $params['last_fetch_time']);
+
+                                $survey_details = array_merge($survey_details_direct, $survey_details_by_udise);
+                                
+                                $surveyRemoveDuplicateEntry = array();
                                 if (isset($survey_details) && !empty($survey_details)) {
                                     foreach ($survey_details as $survey_detail) {
+                                        
+                                    if(!in_array($survey_detail['OoscHouseholdTempDetail']['ohd_id'], $surveyRemoveDuplicateEntry)){
+                                        $surveyRemoveDuplicateEntry[] =  $survey_detail['OoscHouseholdTempDetail']['ohd_id'];
+                                        
                                         $childrenSurvey = array();
                                         //Get All Children details for household
-                                        $children_details = $this->OoscChildrenTempDetail->getAllChildrenDetails($user_id, $survey_detail['OoscHouseholdTempDetail']['ohd_id'], $added_to_coaching, $added_to_school);
+                                        if(in_array($survey_detail['OoscHouseholdTempDetail']['ohd_id'], $survey_all_child_add)){
+                                            $children_details = $this->OoscChildrenTempDetail->getAllChildrenDetails($user_id, $survey_detail['OoscHouseholdTempDetail']['ohd_id'], $added_to_coaching, $added_to_school);
+                                        }else{
+                                            $children_details = $this->OoscChildrenTempDetail->getAllChildrenDetails($user_id, $survey_detail['OoscHouseholdTempDetail']['ohd_id'], $added_to_coaching, $added_to_school, 1, $userAccessDiseCodes);
+                                        }
+                                        
+                                        //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                                        if(isset($children_details) && !empty($children_details)){
+                                                foreach($children_details as $childrenKey => $children_data){
+                                                        $children_details[$childrenKey]['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_data['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+                                                }
+                                        }
+                                        //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                                        
                                         if (isset($children_details) && !empty($children_details)) {
                                             foreach ($children_details as $children_detail) {
                                                 $childrenSurvey[] = array(
@@ -1634,6 +1725,7 @@ class ApiController extends AppController {
                                                     'child_status' => !empty($children_detail['OoscChildrenTempDetail']['ocd_child_status']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_child_status']) ? explode(',',$children_detail['OoscChildrenTempDetail']['ocd_child_status']) : array(),
                                                     'reason1' => !empty($children_detail['OoscChildrenTempDetail']['ocd_first_reason']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_first_reason']) ? $children_detail['OoscChildrenTempDetail']['ocd_first_reason'] : "",
                                                     'reason2' => !empty($children_detail['OoscChildrenTempDetail']['ocd_second_reason']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_second_reason']) ? $children_detail['OoscChildrenTempDetail']['ocd_second_reason'] : "",
+                                                    'child_date_updated' => !empty($children_detail['OoscChildrenTempDetail']['ocd_date_updated']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_date_updated']) ? $children_detail['OoscChildrenTempDetail']['ocd_date_updated'] : "",
                                                     //BOC: Made changes to send the approval status and reason in the children and household both details so that in the mobile app filter fucntionality can by provided. By Akash Roshan On 13-November-2020 PM ID: 119818
                                                     'approval_status' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_approval_status']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_approval_status'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_approval_status'] : '',
                                                     'disapproval_reason' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason'] : '',
@@ -1774,8 +1866,11 @@ class ApiController extends AppController {
                                             'approval_status' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_approval_status']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_approval_status'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_approval_status'] : '',
                                             'disapproval_reason' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason'] : '',
                                             //EOC: Made changes to send the approval status and reason in the children and household both details so that in the mobile app filter fucntionality can by provided. By Akash Roshan On 13-November-2020 PM ID: 119818
+                                            'household_date_updated' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_date_updated']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_date_updated'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_date_updated'] : '',
                                             'children' => $childrenSurvey,
                                         );
+                                        
+                                    }
                                     }
                                 }
 
@@ -1790,6 +1885,7 @@ class ApiController extends AppController {
                                     'habitation_id' => $habitation_id,
                                     'survey' => $listSurvey
                                 );
+                                
                             }
                         }
                     }
@@ -1803,6 +1899,15 @@ class ApiController extends AppController {
                                 $childrenSurvey = array();
                                 //Get All Children details for household
                                 $children_details = $this->OoscChildrenTempDetail->getAllChildrenDetails($user_id, $survey_details['OoscHouseholdTempDetail']['ohd_id'], $added_to_coaching, $added_to_school);
+                                
+                                //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                                if(isset($children_details) && !empty($children_details)){
+                                        foreach($children_details as $childrenKey => $children_data){                        
+                                                $children_details[$childrenKey]['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_data['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+                                        }
+                                }
+                                //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                                
                                 if (isset($children_details) && !empty($children_details)) {
                                     foreach ($children_details as $children_detail) {
                                         $childrenSurvey[] = array(
@@ -1849,6 +1954,7 @@ class ApiController extends AppController {
                                             'child_status' => !empty($children_detail['OoscChildrenTempDetail']['ocd_child_status']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_child_status']) ? explode(',',$children_detail['OoscChildrenTempDetail']['ocd_child_status']) : array(),
                                             'reason1' => !empty($children_detail['OoscChildrenTempDetail']['ocd_first_reason']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_first_reason']) ? $children_detail['OoscChildrenTempDetail']['ocd_first_reason'] : "",
                                             'reason2' => !empty($children_detail['OoscChildrenTempDetail']['ocd_second_reason']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_second_reason']) ? $children_detail['OoscChildrenTempDetail']['ocd_second_reason'] : "",
+                                            'child_date_updated' => !empty($children_detail['OoscChildrenTempDetail']['ocd_date_updated']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_date_updated']) ? $children_detail['OoscChildrenTempDetail']['ocd_date_updated'] : "",
                                             //BOC: Made changes to send the approval status and reason in the children and household both details so that in the mobile app filter fucntionality can by provided. By Akash Roshan On 13-November-2020 PM ID: 119818
                                             'approval_status' => (!empty($survey_details['OoscHouseholdTempDetail']['ohd_approval_status']) && !is_null($survey_details['OoscHouseholdTempDetail']['ohd_approval_status'])) ? $survey_details['OoscHouseholdTempDetail']['ohd_approval_status'] : '',
                                             'disapproval_reason' => (!empty($survey_details['OoscHouseholdTempDetail']['ohd_disapproval_reason']) && !is_null($survey_details['OoscHouseholdTempDetail']['ohd_disapproval_reason'])) ? $survey_details['OoscHouseholdTempDetail']['ohd_disapproval_reason'] : '',
@@ -1989,6 +2095,7 @@ class ApiController extends AppController {
                                     'approval_status' => (!empty($survey_details['OoscHouseholdTempDetail']['ohd_approval_status']) && !is_null($survey_details['OoscHouseholdTempDetail']['ohd_approval_status'])) ? $survey_details['OoscHouseholdTempDetail']['ohd_approval_status'] : '',
                                     'disapproval_reason' => (!empty($survey_details['OoscHouseholdTempDetail']['ohd_disapproval_reason']) && !is_null($survey_details['OoscHouseholdTempDetail']['ohd_disapproval_reason'])) ? $survey_details['OoscHouseholdTempDetail']['ohd_disapproval_reason'] : '',
                                     //EOC: Made changes to send the approval status and reason in the children and household both details so that in the mobile app filter fucntionality can by provided. By Akash Roshan On 13-November-2020 PM ID: 119818
+                                    'household_date_updated' => (!empty($survey_details['OoscHouseholdTempDetail']['ohd_date_updated']) && !is_null($survey_details['OoscHouseholdTempDetail']['ohd_date_updated'])) ? $survey_details['OoscHouseholdTempDetail']['ohd_date_updated'] : '',
                                     'children' => $childrenSurvey,
                                 );
                             }
@@ -2013,6 +2120,15 @@ class ApiController extends AppController {
                                     $childrenSurvey = array();
                                     //Get All Children details for household
                                     $children_details = $this->OoscChildrenTempDetail->getAllChildrenDetails($user_id, $survey_detail['OoscHouseholdTempDetail']['ohd_id'], $added_to_coaching, $added_to_school);
+                                    
+                                    //BOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                                    if(isset($children_details) && !empty($children_details)){
+                                            foreach($children_details as $childrenKey => $children_data){                        
+                                                    $children_details[$childrenKey]['OoscChildrenTempDetail']['ocd_aadhaar_number'] = $this->decryptAdharNumber($children_data['OoscChildrenTempDetail']['ocd_aadhaar_number']);
+                                            }
+                                    }
+                                    //EOC: To decrypt the Adhar Number before saving on front end (Arihant Jain on 29-Dec-2020)
+                                    
                                     if (isset($children_details) && !empty($children_details)) {
                                         foreach ($children_details as $children_detail) {
                                             $childrenSurvey[] = array(
@@ -2060,6 +2176,7 @@ class ApiController extends AppController {
                                                 'child_status' => !empty($children_detail['OoscChildrenTempDetail']['ocd_child_status']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_child_status']) ? explode(',', $children_detail['OoscChildrenTempDetail']['ocd_child_status']) : array(),
                                                 'reason1' => !empty($children_detail['OoscChildrenTempDetail']['ocd_first_reason']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_first_reason']) ? $children_detail['OoscChildrenTempDetail']['ocd_first_reason'] : "",
                                                 'reason2' => !empty($children_detail['OoscChildrenTempDetail']['ocd_second_reason']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_second_reason']) ? $children_detail['OoscChildrenTempDetail']['ocd_second_reason'] : "",
+                                                'child_date_updated' => !empty($children_detail['OoscChildrenTempDetail']['ocd_date_updated']) && !is_null($children_detail['OoscChildrenTempDetail']['ocd_date_updated']) ? $children_detail['OoscChildrenTempDetail']['ocd_date_updated'] : "",
                                                 //BOC: Made changes to send the approval status and reason in the children and household both details so that in the mobile app filter fucntionality can by provided. By Akash Roshan On 13-November-2020 PM ID: 119818
                                                 'approval_status' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_approval_status']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_approval_status'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_approval_status'] : '',
                                                 'disapproval_reason' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason'] : '',
@@ -2200,6 +2317,7 @@ class ApiController extends AppController {
                                         'approval_status' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_approval_status']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_approval_status'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_approval_status'] : '',
                                         'disapproval_reason' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_disapproval_reason'] : '',
                                         //EOC: Made changes to send the approval status and reason in the children and household both details so that in the mobile app filter fucntionality can by provided. By Akash Roshan On 13-November-2020 PM ID: 119818
+                                        'household_date_updated' => (!empty($survey_detail['OoscHouseholdTempDetail']['ohd_date_updated']) && !is_null($survey_detail['OoscHouseholdTempDetail']['ohd_date_updated'])) ? $survey_detail['OoscHouseholdTempDetail']['ohd_date_updated'] : '',
                                         'children' => $childrenSurvey,
                                     );
                                 }
@@ -2661,6 +2779,15 @@ class ApiController extends AppController {
                                     if ($this->OoscHouseholdTempDetail->updateDetails($survey_id, $user_id, $habitation_id, $data)) {
                                         //Update Children details in database
                                         if (isset($data['children']) && !empty($data['children'])) {
+                                            
+                                            //BOC: To encrypt the Adhar Number before saving in the database (Arihant Jain on 29-Dec-2020)
+                                            foreach($data['children'] as $childKey => $childData){
+                                                if(isset($childData['aadhar_number']) && $childData['aadhar_number'] != '' && $childData['aadhar_number'] != NULL){
+                                                    $data['children'][$childKey]['aadhar_number'] = $this->encryptAdharNumber($childData['aadhar_number']);
+                                                }
+                                            }
+                                            //EOC: To encrypt the Adhar Number before saving in the database (Arihant Jain on 29-Dec-2020)
+                                            
                                             if ($response = $this->OoscChildrenTempDetail->updateDetails($survey_id, $user_id, $data, $type)) {
                                                 $output['response'] = array(
                                                     'status' => 'success',
@@ -2706,6 +2833,15 @@ class ApiController extends AppController {
                                     if (!empty($survey_id)) {
                                         //Update Children details in database
                                         if (isset($data['children']) && !empty($data['children'])) {
+                                            
+                                            //BOC: To encrypt the Adhar Number before saving in the database (Arihant Jain on 29-Dec-2020)
+                                            foreach($data['children'] as $childKey => $childData){
+                                                if(isset($childData['aadhar_number']) && $childData['aadhar_number'] != '' && $childData['aadhar_number'] != NULL){
+                                                    $data['children'][$childKey]['aadhar_number'] = $this->encryptAdharNumber($childData['aadhar_number']);
+                                                }
+                                            }
+                                            //EOC: To encrypt the Adhar Number before saving in the database (Arihant Jain on 29-Dec-2020)
+                                            
                                             if ($response = $this->OoscChildrenTempDetail->updateDetails($survey_id, $user_id, $data, $type)) {
                                                 $output['response'] = array(
                                                     'status' => 'success',
@@ -3428,7 +3564,11 @@ class ApiController extends AppController {
                             if($userDetails['OoscUser']['ou_user_type_id'] == '6') {
                                 $extra_condition = array('OoscDiseCode.odc_cluster_id' => $userDetails['OoscUserArea']['oua_cluster_id']);
                             }
-                            //(7) 'Planning Officer' (School User) and (8) 'Surveyor User' (School User)
+                            //(7) 'Planning Officer' (School User) 
+                            elseif($userDetails['OoscUser']['ou_user_type_id'] == '7'){
+                                $extra_condition = array('OoscDiseCodeToVillage.odctv_village_id' => $userDetails['OoscUserArea']['oua_village_id']);
+                            }
+                            //(8) 'Surveyor User' (School User)
                             else {
                                 $extra_condition = array('OoscDiseCode.odc_id' => $userDetails['OoscUserArea']['oua_dise_code_id']);
                             }
@@ -3622,7 +3762,7 @@ class ApiController extends AppController {
                     if (isset($params['user_id']) && !empty($params['user_id'])) {
                         $user_id = $params['user_id'];
                         $school_code = isset($params['school_code']) && !empty($params['school_code']) ? $params['school_code'] : '';
-
+                        
                         //Get User details
                         $userDetails = $this->OoscUser->getUser($user_id);
                         if (!empty($user_id) && count($userDetails) > 0 && $userDetails['OoscUser']['ou_user_type_id'] && in_array($userDetails['OoscUser']['ou_user_type_id'], array('6','7','8'))) {
@@ -3634,7 +3774,7 @@ class ApiController extends AppController {
                                     'message_code' => '1135',
                                     'timestamp' => date("Y-m-d H:i:s"),
                                     'user_id' => $user_id,
-                                    'monitoring' => array()
+                                    'monitoring' => (object)[]
                                 );
                             }else{
                                 //for monitoring officer (cluster level user)
@@ -3668,7 +3808,9 @@ class ApiController extends AppController {
                                 }
                                 $final_special_monitoring_detail_array = array();
                                 if(count($dice_code_array) > 0) {
+                                    $diseCounter = 0;
                                     foreach($dice_code_array as $key => $dice_code) {
+                                        $diseCounter = $diseCounter + 1;
                                         //Fetching the latest primary key of oosc_training_center_monitoring_details table for the passed dise-code.
                                         $latest_training_id_details = $this->OoscTrainingCenterMonitoringDetail->getLatestTrainingDetailByDiseCode($dice_code);
                                         //Fetching the latest monitoring details of training center.
@@ -3688,19 +3830,19 @@ class ApiController extends AppController {
                                             $last_special_training_monitoring_id = $training_center_results[0]['OoscTrainingCenterMonitoringDetail']['otcmd_id'];
                                             foreach($training_center_results as $training_center_result) {
                                                 if($last_special_training_monitoring_id == $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) {
-                                                    $final_special_monitoring_detail_array[$key]['special_training_center_monitoring_id'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id'] : '';
-                                                    $final_special_monitoring_detail_array[$key]['form_id'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id'])) ?  : '';
-                                                    $final_special_monitoring_detail_array[$key]['school_name'] = (isset($training_center_result['OoscDiseCode']['odc_school_name']) && !empty($training_center_result['OoscDiseCode']['odc_school_name']) && !is_null($training_center_result['OoscDiseCode']['odc_school_name'])) ? $training_center_result['OoscDiseCode']['odc_school_name'] : '';
-                                                    $final_special_monitoring_detail_array[$key]['school_code'] = (isset($training_center_result['OoscDiseCode']['odc_dise_code']) && !empty($training_center_result['OoscDiseCode']['odc_dise_code']) && !is_null($training_center_result['OoscDiseCode']['odc_dise_code'])) ? $training_center_result['OoscDiseCode']['odc_dise_code'] : '';
-                                                    $final_special_monitoring_detail_array[$key]['center_start_date'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date'] : '';
-                                                    $final_special_monitoring_detail_array[$key]['teacher_support'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support'] : '';
-                                                    $final_special_monitoring_detail_array[$key]['training_status'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status'] : '';
-                                                    $final_special_monitoring_detail_array[$key]['training_duration'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration'] : '';
-                                                    $final_special_monitoring_detail_array[$key]['additional_support_required'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required'] : '';
-                                                    $final_special_monitoring_detail_array[$key]['teaching_modules_availability'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability'] : '';
-                                                    $final_special_monitoring_detail_array[$key]['monitoring_date'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date'] : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['special_training_center_monitoring_id'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_id'] : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['form_id'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_form_id'])) ?  : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['school_name'] = (isset($training_center_result['OoscDiseCode']['odc_school_name']) && !empty($training_center_result['OoscDiseCode']['odc_school_name']) && !is_null($training_center_result['OoscDiseCode']['odc_school_name'])) ? $training_center_result['OoscDiseCode']['odc_school_name'] : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['school_code'] = (isset($training_center_result['OoscDiseCode']['odc_dise_code']) && !empty($training_center_result['OoscDiseCode']['odc_dise_code']) && !is_null($training_center_result['OoscDiseCode']['odc_dise_code'])) ? $training_center_result['OoscDiseCode']['odc_dise_code'] : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['center_start_date'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_center_start_date'] : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['teacher_support'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teacher_support'] : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['training_status'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_status'] : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['training_duration'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_training_duration'] : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['additional_support_required'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_support_required'] : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['teaching_modules_availability'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_teaching_modules_availability'] : '';
+                                                    $final_special_monitoring_detail_array[$diseCounter]['monitoring_date'] = (isset($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date']) && !empty($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date']) && !is_null($training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date'])) ? $training_center_result['OoscTrainingCenterMonitoringDetail']['otcmd_monitoring_date'] : '';
                                                     if(isset($training_center_result['OoscChildrenTempDetail']['ocd_id']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_id'])) {
-                                                        $final_special_monitoring_detail_array[$key]['children'][] = array(
+                                                        $final_special_monitoring_detail_array[$diseCounter]['children'][] = array(
                                                             'child_survey_id' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_id']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_id']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_id'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_id']: '',
                                                             'survey_id' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_household_id']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_household_id']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_household_id'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_household_id'] : '',
                                                             'child_name' => (isset($training_center_result['OoscChildrenTempDetail']['ocd_child_name']) && !empty($training_center_result['OoscChildrenTempDetail']['ocd_child_name']) && !is_null($training_center_result['OoscChildrenTempDetail']['ocd_child_name'])) ? $training_center_result['OoscChildrenTempDetail']['ocd_child_name'] : '',
@@ -3724,7 +3866,6 @@ class ApiController extends AppController {
                                     'user_id' => $user_id,
                                     'monitoring' => $final_special_monitoring_detail_array
                                 );
-                            
                             }
                         } else {
                             //user id (invalid user id) - Throw Error
@@ -4012,6 +4153,5 @@ class ApiController extends AppController {
     /* End:
      * Function Name: postMonitoringDetails
      * PM ID: 119820
-     */
-    
+     */    
 }

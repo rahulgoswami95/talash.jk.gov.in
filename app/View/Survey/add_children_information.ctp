@@ -33,38 +33,60 @@
     .pickadate-accessibility {
         cursor: pointer !important;
     }
+        
+    #household_table td .picker.picker--opened {
+        position: fixed;
+        top: 25%;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: 300px;
+    }
 </style>
 
 <!--OOSC Progress Display-->
+<?php if(isset($show_only_for_this_child)){ ?>
+<?php 
+if(isset($children_details)){
+    foreach($children_details as $children_detail) {
+        if(isset($show_only_for_this_child) && $show_only_for_this_child != $children_detail['OoscChildrenTempDetail']['ocd_id']){
+            //skip this child
+	}else{
+?>
 <div class="panel panel-white">
 	<ul class="stepy-header">
-		<li style="cursor: default;" class="validated">
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_id'])){?> class="validated" <?php } ?>>
 			<div><i class="icon-user"></i></div>
 			<span>Identification</span>
 		</li>
-		<li style="cursor: default;" class="validated">
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscHouseholdTempDetails']['ohd_approval_status']) && ($children_detail['OoscHouseholdTempDetails']['ohd_approval_status'] == '2' || $children_detail['OoscHouseholdTempDetails']['ohd_approval_status'] == '3')  ){?> class="validated" <?php } ?> >
 			<div><i class="icon-user-check"></i></div>
 			<span>Data Approval/Disapproval</span>
 		</li>
-		<li style="cursor: default;" class="validated">
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_planning_status']) && $children_detail['OoscChildrenTempDetail']['ocd_planning_status'] == '1'){?> class="validated" <?php } ?>>
 			<div><i class="icon-stack2"></i></div>
 			<span>Planning for Enrolment</span>
 		</li>
-		<li style="cursor: default;" class="">
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_enrolment_status']) && $children_detail['OoscChildrenTempDetail']['ocd_enrolment_status'] == '1'){?> class="validated" <?php } ?>>
 			<div><i class="icon-paste2"></i></div>
 			<span>Enrolment</span>
 		</li>
-		<li style="cursor: default;" class="">
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_last_followup_status']) && ($children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '316' || $children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '317' || $children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '318' || $children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '319' || $children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '320' || $children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '321')){?> class="validated" <?php } ?>>
 			<div><i class="icon-stack3"></i></div>
 			<span>Monitoring</span>
 		</li>
-		<li style="cursor: default;" class="  ">
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_mainstream_status']) && $children_detail['OoscChildrenTempDetail']['ocd_mainstream_status'] == '1'){?> class="validated" <?php } ?>>
 			<div><i class="icon-star-full2"></i></div>
 			<span>Mainstreaming</span>
 		</li>
 	</ul>
-</div> 
-
+</div>
+<?php 
+        }  
+    }
+}
+?>
+<?php } ?>
 
 <div class="panel panel-default add-campaign-panel">
     <div class="panel-body">
@@ -252,6 +274,9 @@
                                                     $check_in_edit_mode = false;
                                                     $edit = true;
                                                     foreach($children_details as $children_detail) {
+                                                        if(isset($show_only_for_this_child) && $show_only_for_this_child != $children_detail['OoscChildrenTempDetail']['ocd_id']){
+                                                            //Nothing to do - added not to show the child which is not requested on enrolment page and monitoring page
+                                                        }else{
                                                     ?>
                                                         <tr id="clone">
                                                             <td>
@@ -300,15 +325,25 @@
                                                                 <input type="text" class="form-control pickadate-accessibility" name="dob_<?php echo $counter;?>" data-rule-mandatory="true" value="<?php echo date("d-M-Y", strtotime($children_detail['OoscChildrenTempDetail']['ocd_dob']));?>" style="width:200px; cursor: pointer;" />
                                                             </td>
                                                             <td>
-                                                                <select class="form-control select_tabular" name="dob_verification_source_<?php echo $counter;?>" data-rule-mandatory="true">
+                                                                <select class="form-control select_tabular" id="dob_verification_source_<?php echo $counter;?>" name="dob_verification_source_<?php echo $counter;?>" data-rule-mandatory="true">
                                                                     <option value="">Select</option>
                                                                     <?php
                                                                     if (isset($cc_dob_verification_source) && !empty($cc_dob_verification_source)) {
                                                                         foreach ($cc_dob_verification_source as $dob_verification_source) {
-                                                                            if (isset($children_detail['OoscChildrenTempDetail']['ocd_dob_verification_source']) && $children_detail['OoscChildrenTempDetail']['ocd_dob_verification_source'] == $dob_verification_source['OoscDropdownContent']['odrc_id']) {
-                                                                                echo '<option selected value="'.$dob_verification_source['OoscDropdownContent']['odrc_id'].'">'.$dob_verification_source['OoscDropdownValue']['odv_value'].'</option>';
-                                                                            } else {
-                                                                                echo '<option value="'.$dob_verification_source['OoscDropdownContent']['odrc_id'].'">'.$dob_verification_source['OoscDropdownValue']['odv_value'].'</option>';
+                                                                            if (isset($children_detail['OoscChildrenTempDetail']['ocd_aadhaar_status']) && ($children_detail['OoscChildrenTempDetail']['ocd_aadhaar_status'] == '160' || $children_detail['OoscChildrenTempDetail']['ocd_aadhaar_status'] == '161' || $children_detail['OoscChildrenTempDetail']['ocd_aadhaar_status'] == '162')) {
+                                                                                if($dob_verification_source['OoscDropdownContent']['odrc_id'] != '163'){
+                                                                                    if (isset($children_detail['OoscChildrenTempDetail']['ocd_dob_verification_source']) && $children_detail['OoscChildrenTempDetail']['ocd_dob_verification_source'] == $dob_verification_source['OoscDropdownContent']['odrc_id']) {
+                                                                                        echo '<option selected value="'.$dob_verification_source['OoscDropdownContent']['odrc_id'].'">'.$dob_verification_source['OoscDropdownValue']['odv_value'].'</option>';
+                                                                                    } else {
+                                                                                        echo '<option value="'.$dob_verification_source['OoscDropdownContent']['odrc_id'].'">'.$dob_verification_source['OoscDropdownValue']['odv_value'].'</option>';
+                                                                                    }
+                                                                                }
+                                                                            }else{
+                                                                                if (isset($children_detail['OoscChildrenTempDetail']['ocd_dob_verification_source']) && $children_detail['OoscChildrenTempDetail']['ocd_dob_verification_source'] == $dob_verification_source['OoscDropdownContent']['odrc_id']) {
+                                                                                    echo '<option selected value="'.$dob_verification_source['OoscDropdownContent']['odrc_id'].'">'.$dob_verification_source['OoscDropdownValue']['odv_value'].'</option>';
+                                                                                } else {
+                                                                                    echo '<option value="'.$dob_verification_source['OoscDropdownContent']['odrc_id'].'">'.$dob_verification_source['OoscDropdownValue']['odv_value'].'</option>';
+                                                                                }
                                                                             }
                                                                         }
                                                                     }
@@ -765,6 +800,7 @@
                                                             </td>
                                                         </tr>
                                                     <?php 
+                                                        }
                                                         $counter++;
                                                     }
                                                 } else {
@@ -808,7 +844,7 @@
                                                             <input type="text" class="form-control pickadate-accessibility" name="dob_<?php echo $counter;?>" data-rule-mandatory="true" value="" style="width:200px;" />
                                                         </td>
                                                         <td>
-                                                            <select class="form-control select_tabular" name="dob_verification_source_<?php echo $counter;?>" data-rule-mandatory="true">
+                                                            <select class="form-control select_tabular" id="dob_verification_source_<?php echo $counter;?>" name="dob_verification_source_<?php echo $counter;?>" data-rule-mandatory="true">
                                                                 <option value="">Select</option>
                                                                 <?php
                                                                 if (isset($cc_dob_verification_source) && !empty($cc_dob_verification_source)) {
@@ -1743,6 +1779,29 @@
         } else {
             $('input[name=aadhar_number_'+index+']').prop("disabled", true);
         }
+        
+        //BOC: to update the source of verification of date of birth dropdown (Arihant Jain on 06-Jan-2021)
+        $(".loader-overlay").show();
+        $(".loader").show();
+        $.ajax({
+            type: "POST",
+            url: "<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'getSourceDobOptions')); ?>",
+            data: 'selected_adhar_option='+selection,
+            complete: function () {
+                $(".loader-overlay").hide();
+                $(".loader").hide();
+            },
+            success: function (data) {
+                if (data != '') {
+                    data = $.parseJSON(data);
+                    $("#dob_verification_source_"+index).html(data.sourceDobOptions);
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            }
+        });
+        //BOC: to update the source of verification of date of birth dropdown (Arihant Jain on 06-Jan-2021)
+        
     }
     //Function to enable/diable dependent input fields of child-disable.
     function child_disablity_dependency(data) {

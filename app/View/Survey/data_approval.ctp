@@ -285,7 +285,7 @@
                         </div>
                         <div class="col-lg-8 col-md-8 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block" for="school_name">Name of School/center/institution where child took admission<span class="text-danger"> *</span></label>
+                                <label class="display-block" for="school_name">Name of School<span class="text-danger"> *</span></label>
                                 <input type="text" class="form-control" readonly="true" id="school_name" name="school_name" data-rule-mandatory="true" value="<?php echo isset($school_name) && !empty($school_name) ? $school_name : '';?>"/>
                             </div>
                         </div>

@@ -293,11 +293,11 @@ class UsersController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $user_type_search_details['OoscUserType'] = array(
-                        'search_term' => $post_data['search_term']
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : ''
                     );
                     
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'out_user_type LIKE' => '%' . trim($post_data['search_term']) . '%'
@@ -398,13 +398,13 @@ class UsersController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $user_search_details['OoscUser'] = array(
-                        'search_term' => $post_data['search_term'],
-                        'status' => $post_data['status'],
-                        'user_type' => $post_data['user_type']
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
+                        'status' => isset($post_data['status']) ? $post_data['status'] : '',
+                        'user_type' => isset($post_data['user_type']) ? $post_data['user_type'] : ''
                     );
                     
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'ou_user_first_name LIKE' => '%' . trim($post_data['search_term']) . '%',
@@ -537,17 +537,17 @@ class UsersController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $user_area_search_details['OoscUserArea'] = array(
-                        'search_term' => $post_data['search_term'],
-                        'district' => $post_data['district'],
-                        'block' => $post_data['block'],
-                        'cluster' => $post_data['cluster'],
-                        'panchayat' => $post_data['panchayat'],
-                        'village' => $post_data['village'],
-                        'habitation' => $post_data['habitation']
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
+                        'district' => isset($post_data['district']) ? $post_data['district'] : '',
+                        'block' => isset($post_data['block']) ? $post_data['block'] : '',
+                        'cluster' => isset($post_data['cluster']) ? $post_data['cluster'] : '',
+                        'panchayat' => isset($post_data['panchayat']) ? $post_data['panchayat'] : '',
+                        'village' => isset($post_data['village']) ? $post_data['village'] : '',
+                        'habitation' => isset($post_data['habitation']) ? $post_data['habitation'] : ''
                     );
                     
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'OoscUser.ou_user_first_name LIKE' => '%' . trim($post_data['search_term']) . '%',

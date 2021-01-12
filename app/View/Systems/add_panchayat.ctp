@@ -86,14 +86,7 @@
                 }
                 ?>
                 
-                <?php
-                if (isset($panchayat_name_error) && !empty($panchayat_name_error)) { 
-                ?>
-                    <label id="panchayat_name-error" class="validation-error-label" for="panchayat_name"><?php echo $panchayat_name_error; ?></label>
-                <?php
-                }
-                ?>    
-                </div> 
+                </div>
                 
                 <?php  
                 // Panchayat Name

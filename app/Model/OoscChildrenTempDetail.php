@@ -43,7 +43,7 @@ class OoscChildrenTempDetail extends AppModel {
     /**
      * Function to get All children details
      */
-    public function getAllChildrenDetails($user_id, $household_id, $added_to_coaching = '', $added_to_school = '') {
+    public function getAllChildrenDetails($user_id, $household_id, $added_to_coaching = '', $added_to_school = '', $check_for_enrolment_only_status = 0, $dise_codes = array()) {
         if (isset($user_id) && !empty($user_id) && isset($household_id) && !empty($household_id)) {
             
             $conditions = array();
@@ -55,6 +55,12 @@ class OoscChildrenTempDetail extends AppModel {
             if (isset($added_to_school) && $added_to_school != '') {
                 $conditions['ocd_added_to_school'] = (int) $added_to_school;
             }
+            
+            //BOC: Added by Arihant Jain on 08-Jan-2021 to monitor that child also which is enrolled in this area from outside and to send only that particular child
+            if(isset($check_for_enrolment_only_status) && $check_for_enrolment_only_status == '1'){
+                $conditions['ocd_dise_code'] = $dise_codes;
+            }
+            //EOC: Added by Arihant Jain on 08-Jan-2021 to monitor that child also which is enrolled in this area from outside and to send only that particular child
             
             $surveyDetails = $this->find('all', array(
                     'conditions' => $conditions,
@@ -69,6 +75,13 @@ class OoscChildrenTempDetail extends AppModel {
             $conditions = array();
             //$conditions['ocd_user_id'] = (int) $user_id;
             $conditions['ocd_household_id'] = (int) $household_id;
+            
+            //BOC: Added by Arihant Jain on 08-Jan-2021 to monitor that child also which is enrolled in this area from outside and to send only that particular child
+            if(isset($check_for_enrolment_only_status) && $check_for_enrolment_only_status == '1'){
+                $conditions['ocd_dise_code'] = $dise_codes;
+            }
+            //EOC: Added by Arihant Jain on 08-Jan-2021 to monitor that child also which is enrolled in this area from outside and to send only that particular child
+            
             $surveyDetails = $this->find('all', array(
                     'conditions' => $conditions,
                     'order' => array('ocd_id DESC')
@@ -77,6 +90,25 @@ class OoscChildrenTempDetail extends AppModel {
             return $surveyDetails;
         }
         //EOC: Made changes to fetch the details of the survery without serveyor id. So that we can get the details for the Approve/Disapprove functionality. By Akash Roshan On 10-November-2020 PM ID: 119820
+        return '';
+    }
+    
+    /**
+     * Function to get All children details
+     */
+    public function getHouseholdIdsByDiseCode($dise_codes = array()) {
+        if (isset($dise_codes) && !empty($dise_codes)) {
+            $surveyDetails = $this->find('all', array(
+                    'fields' => array('ocd_household_id'),
+                    'conditions' => array(
+                        'ocd_dise_code' => $dise_codes
+                    ),
+                    'group' => array('ocd_household_id'),
+                    'order' => array('ocd_id DESC')
+                )
+            );
+            return $surveyDetails;
+        }
         return '';
     }
     
@@ -267,6 +299,7 @@ class OoscChildrenTempDetail extends AppModel {
                             'ocmd_survey_id' => (int) $survey_id,
                             'ocmd_followup_date' => date_format(date_create($child['monitoring_details']['followup_date']),"Y-m-d H:i:s"),
                             'ocmd_followup_status' => (int) $child['monitoring_details']['followup_status'],
+                            'ocmd_learning_progress' => (int) $child['monitoring_details']['learning_progress'],
                         );
                         //BOC: Checking if the entry already exist or not.
                         $ischild_monitoring_exist = $this->OoscChildrenMonitoringTempDetail->isChildMonitoringExist($user_id, $survey_id);
@@ -523,6 +556,61 @@ class OoscChildrenTempDetail extends AppModel {
                         "order" => array("OoscChildrenTempDetail.ocd_id desc"), 
                         "limit" => $limit, "offset" => $offset));
         }
+    }
+    
+    /**
+     * Function to get total Families surveyed
+     */
+    public function totalChildrenSurveyed($type = '', $district = '', $block = '', $agegroup = '', $approvalStatus = '') {
+        $conditions = array();
+        //Type Condition
+        if (isset($type) && !empty($type)) {
+            switch ($type) {
+                case 'all':
+                    //Nothing to do
+                    break;
+                case 'never_enrolled':
+                    $conditions['ocd_education_status'] = '45';
+                    break;
+                case 'dropped_out':
+                    $conditions['ocd_education_status !='] = '45';
+                    break;
+            }
+        }
+        
+        //Approval Sattus Condition
+        if (isset($approvalStatus) && !empty($approvalStatus)) {
+            $conditions['OoscHouseholdTempDetail.ohd_approval_status'] = $approvalStatus;
+        }
+        
+        //District Condition
+        if (isset($district) && !empty($district)) {
+            $conditions['OoscHouseholdTempDetail.ohd_district_id'] = $district;
+        }
+        
+        //Block Condition
+        if (isset($block) && !empty($block)) {
+            $conditions['OoscHouseholdTempDetail.ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        return $this->find("count", array(
+            "conditions" => $conditions,
+            'joins' => array(
+                    array(
+                            'type' => 'INNER',
+                            'table' => 'oosc_household_temp_details',
+                            'alias' => 'OoscHouseholdTempDetail',
+                            'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+            ),
+        ));
     }
     
     /**
@@ -4514,6 +4602,7 @@ class OoscChildrenTempDetail extends AppModel {
                 'ocmd_child_received_materials' => (int)$monitoring_details['monitoring_details']['child_received_materials'],
                 'ocmd_followup_date' => $monitoring_details['monitoring_details']['followup_date'],
                 'ocmd_followup_status' => (int)$monitoring_details['monitoring_details']['followup_status'],
+                'ocmd_learning_progress' => (int)$monitoring_details['monitoring_details']['learning_progress'],
                 'ocmd_date_added' => date("Y-m-d H:i:s"),
                 'ocmd_monitoring_form_id' => isset($monitoring_details['monitoring_details']['special_training_primary_key']) && !empty($monitoring_details['monitoring_details']['special_training_primary_key']) ? $monitoring_details['monitoring_details']['special_training_primary_key'] : NULL,
             );
@@ -4598,5 +4687,909 @@ class OoscChildrenTempDetail extends AppModel {
      * Function Name: getSpecialTrainingChildrenDetails
      * PM ID: 119823
      */
+	 
+	/**
+	 * Function getChildrenStatsByArea() added to get Children Stats by Area/Conditions
+	 * Added By: Harsh Agarwal
+	 * Date: 31-Dec-2020
+	 */
+	public function getChildrenStatsByArea($conditions = '') {
+		if (isset($conditions) && !empty($conditions)) {
+			return $this->find("count", array(
+					'conditions' => $conditions,
+					'joins' => array(
+						array(
+							'type' => 'INNER',
+							'table' => 'oosc_household_temp_details',
+							'alias' => 'OoscHouseholdTempDetail',
+							'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+						)
+					)
+				)
+			);
+		}
+	}
+	
+	/**
+	 * Function getChildrenByFollowupStatus() added to get Children Stats by Area/Conditions
+	 * Added By: Harsh Agarwal
+	 * Date: 01-Jan-2021
+	 */
+	public function getChildrenByFollowupStatus($district = '', $block = '', $ageGroup = '') {
+		
+            $this->recursive = -1;
+            $childrenData = array();
+            $childrenCount = 0;
+            $conditions = array();
+            
+            //Condition to get only approved
+            $conditions['OoscHouseholdTempDetail.ohd_approval_status'] = '2';
+        
+            //Condition for District
+            if (isset($district) && !empty($district)) {
+                $conditions['OoscHouseholdTempDetail.ohd_district_id'] = $district;
+            }
+            //Condition for Block
+            if (isset($block) && !empty($block)) {
+                $conditions['OoscHouseholdTempDetail.ohd_block_id'] = $block;
+            }
+                    //Condition for Age Group
+            if (isset($ageGroup) && !empty($ageGroup)) {
+                            $age = explode("-", $ageGroup);
+                            if (!empty($age[0]) && !empty($age[1])) {
+                                    $conditions['ocd_age >='] = $age[0];
+                                    $conditions['ocd_age <='] = $age[1];
+                            }
+            }		
+            //Only consider followup status where values is not empty
+            $conditions['ocd_last_followup_status >'] = 0;
+
+            $childrenResult = $this->find("all", array(
+                            'conditions' => $conditions,
+                            'joins' => array(
+                                    array(
+                                            'type' => 'INNER',
+                                            'table' => 'oosc_household_temp_details',
+                                            'alias' => 'OoscHouseholdTempDetail',
+                                            'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                                    )
+                            ),
+                            'group' => array('ocd_last_followup_status'),
+                            'fields' => array('count(ocd_id) as children_count, ocd_last_followup_status'),
+                    )
+            );
+		
+            if ($childrenResult) {
+                foreach ($childrenResult as $childrenRes) {
+                    $childrenCount += $childrenRes[0]['children_count'];
+                    $childrenData[$childrenRes['OoscChildrenTempDetail']['ocd_last_followup_status']] = $childrenRes[0]['children_count'];
+                }
+                $childrenData[0] = $childrenCount;
+            }
+        
+            return $childrenData;
+	}
+    
+    /**
+    * Function getOoscByGender added by Arihant Jain on 31-Dec-2020 - To "OOSC By Gender" on oosc dashboard
+    */
+    public function getOoscByGender($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as gender_count, ocd_gender'),
+                'group' => array('OoscChildrenTempDetail.ocd_gender')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['gender_count'];
+                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_gender']] = $ooscRes[0]['gender_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getOoscByMaritalStatus added by Arihant Jain on 31-Dec-2020 - To "OOSC By Marital Status" on oosc dashboard
+    */
+    public function getOoscByMaritalStatus($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as marital_status_count, ocd_marital_status'),
+                'group' => array('OoscChildrenTempDetail.ocd_marital_status')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['marital_status_count'];
+                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_marital_status']] = $ooscRes[0]['marital_status_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getOoscBySocialGroup added by Arihant Jain on 31-Dec-2020 - To "OOSC By Social Group" on oosc dashboard
+    */
+    public function getOoscBySocialGroup($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as social_group_count, OoscHouseholdTempDetail.ohd_social_group'),
+                'group' => array('OoscHouseholdTempDetail.ohd_social_group')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['social_group_count'];
+                $childrenData[$ooscRes['OoscHouseholdTempDetail']['ohd_social_group']] = $ooscRes[0]['social_group_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getOoscByDisability added by Arihant Jain on 31-Dec-2020 - To "OOSC By Disability" on oosc dashboard
+    */
+    public function getOoscByDisability($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as is_child_disabled_count, ocd_is_child_disabled'),
+                'group' => array('OoscChildrenTempDetail.ocd_is_child_disabled')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['is_child_disabled_count'];
+                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_is_child_disabled']] = $ooscRes[0]['is_child_disabled_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getOoscByDisabilityType added by Arihant Jain on 31-Dec-2020 - To "OOSC By Disability Type" on oosc dashboard
+    */
+    public function getOoscByDisabilityType($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as disability_type_count, ocd_disability_type'),
+                'group' => array('OoscChildrenTempDetail.ocd_disability_type')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['disability_type_count'];
+                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_disability_type']] = $ooscRes[0]['disability_type_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getOoscByReligion added by Arihant Jain on 31-Dec-2020 - To "OOSC By Religion" on oosc dashboard
+    */
+    public function getOoscByReligion($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as religion_count, OoscHouseholdTempDetail.ohd_religion'),
+                'group' => array('OoscHouseholdTempDetail.ohd_religion')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['religion_count'];
+                $childrenData[$ooscRes['OoscHouseholdTempDetail']['ohd_religion']] = $ooscRes[0]['religion_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getOoscByEducationStatus added by Arihant Jain on 31-Dec-2020 - To "OOSC By Education Status" on oosc dashboard
+    */
+    public function getOoscByEducationStatus($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as education_status_count, ocd_education_status'),
+                'group' => array('OoscChildrenTempDetail.ocd_education_status')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['education_status_count'];
+                if($ooscRes['OoscChildrenTempDetail']['ocd_education_status'] == '45'){
+                    $childrenData['ne'] = $ooscRes[0]['education_status_count'];
+                }else{
+                    $childrenData['do'] = $ooscRes[0]['education_status_count'];
+                }
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getOoscByCovid19 added by Arihant Jain on 31-Dec-2020 - To "OOSC By COVID-19" on oosc dashboard
+    */
+    public function getOoscByCovid19($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as covid_reason_count, ocd_covid_reason'),
+                'group' => array('OoscChildrenTempDetail.ocd_covid_reason')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['covid_reason_count'];
+                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_covid_reason']] = $ooscRes[0]['covid_reason_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getOoscByReasons added by Arihant Jain on 31-Dec-2020 - To "OOSC By Reasons" on oosc dashboard
+    */
+    public function getOoscByReasons($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as first_reason_count, ocd_first_reason'),
+                'group' => array('OoscChildrenTempDetail.ocd_first_reason')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['first_reason_count'];
+                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_first_reason']] = $ooscRes[0]['first_reason_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getPlannedOosc added by Arihant Jain on 01-Jan-2021 - To "Distribution of Planned OOSC" on oosc dashboard
+    */
+    public function getPlannedOosc($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as enrol_plan_count, ocd_enrol_plan'),
+                'group' => array('OoscChildrenTempDetail.ocd_enrol_plan')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['enrol_plan_count'];
+                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_enrol_plan']] = $ooscRes[0]['enrol_plan_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getPlannedUnplannedOoscComparison added by Arihant Jain on 01-Jan-2021 - To "Planned/Unplanned OOSC Comparison" on oosc dashboard
+    */
+    public function getPlannedUnplannedOoscComparison($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenData[0] = 0;
+        $childrenData[1] = 0;
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as planning_status_count, ocd_planning_status'),
+                'group' => array('OoscChildrenTempDetail.ocd_planning_status')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                if($ooscRes['OoscChildrenTempDetail']['ocd_planning_status'] == '1'){
+                    $childrenData[1] = $childrenData[1] + $ooscRes[0]['planning_status_count'];
+                }else{
+                    $childrenData[0] = $childrenData[0] + $ooscRes[0]['planning_status_count'];
+                }
+            }
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getEnrolledNotenrolledOoscComparison added by Arihant Jain on 01-Jan-2021 - To "Enrolled/Not Enrolled OOSC Comparison" on oosc dashboard
+    */
+    public function getEnrolledNotenrolledOoscComparison($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenData[0] = 0;
+        $childrenData[1] = 0;
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as enrolment_status_count, ocd_enrolment_status'),
+                'group' => array('OoscChildrenTempDetail.ocd_enrolment_status')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                if($ooscRes['OoscChildrenTempDetail']['ocd_enrolment_status'] == '1'){
+                    $childrenData[1] = $childrenData[1] + $ooscRes[0]['enrolment_status_count'];
+                }else{
+                    $childrenData[0] = $childrenData[0] + $ooscRes[0]['enrolment_status_count'];
+                }
+            }
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getEnrolledOosc added by Arihant Jain on 01-Jan-2021 - To "Distribution of Enrolled OOSC" on oosc dashboard
+    */
+    public function getEnrolledOosc($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as where_enrol_count, ocd_where_enrol'),
+                'group' => array('OoscChildrenTempDetail.ocd_where_enrol')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['where_enrol_count'];
+                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_where_enrol']] = $ooscRes[0]['where_enrol_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getEnrolledOoscByClass added by Arihant Jain on 01-Jan-2021 - To "Distribution of Enrolled OOSC by Class" on oosc dashboard
+    */
+    public function getEnrolledOoscByClass($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as enrolling_class_count, ocd_enrolling_class'),
+                'group' => array('OoscChildrenTempDetail.ocd_enrolling_class')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['enrolling_class_count'];
+                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_enrolling_class']] = $ooscRes[0]['enrolling_class_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
+    
+    /**
+    * Function getNotEnrolledOoscByReasons added by Arihant Jain on 01-Jan-2021 - To "Distribution of Not Enrolled OOSC by Reasons" on oosc dashboard
+    */
+    public function getNotEnrolledOoscByReasons($district = '', $block = '', $agegroup = '') {
+        $this->recursive = -1;
+        $childrenData = array();
+        $childrenCount = 0;
+        $conditions = array();
+        
+        //Condition to get only approved
+        $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for District
+        if (isset($district) && !empty($district)) {
+            $conditions['ohd_district_id'] = $district;
+        }
+        //Condition for Block
+        if (isset($block) && !empty($block)) {
+            $conditions['ohd_block_id'] = $block;
+        }
+        
+        //Condition for age
+        if(isset($agegroup) && !empty($agegroup)){
+            $age_group_array = explode('-', $agegroup);
+            $conditions['ocd_age >='] = $age_group_array[0];
+            $conditions['ocd_age <='] = $age_group_array[1];
+        }
+        
+        $ooscResult = $this->find("all", array(
+                'conditions' => $conditions,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                    )
+                ),
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as no_admission_reason_count, ocd_no_admission_reason'),
+                'group' => array('OoscChildrenTempDetail.ocd_no_admission_reason')
+            )
+        );
+        
+        if ($ooscResult) {
+            foreach ($ooscResult as $ooscRes) {
+                $childrenCount += $ooscRes[0]['no_admission_reason_count'];
+                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_no_admission_reason']] = $ooscRes[0]['no_admission_reason_count'];
+            }
+            $childrenData[0] = $childrenCount;
+        }
+        
+        return $childrenData;
+    }
     
 }

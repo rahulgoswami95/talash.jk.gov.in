@@ -101,12 +101,6 @@
                     echo $this->Form->input("village_number", array('class' => 'form-control', 'id' => 'village_number', 'label' => 'Village ID<span class="text-danger"> *</span>', 'data-rule-requiredMin1Max10' => 'true', 'data-rule-digit' => 'true','value'=> isset($village_details['OoscVillage']['ov_id']) && !empty($village_details['OoscVillage']['ov_id']) ? $village_details['OoscVillage']['ov_id'] : '' ));
                 }
                 ?>
-                <?php
-                if (isset($village_name_error) && !empty($village_name_error)) { ?>
-                            <label id="village_name-error" class="validation-error-label" for="village_name"><?php echo $village_name_error; ?></label>
-                    <?php  
-                    }
-                    ?>   
                 </div>
                 
                 <?php  

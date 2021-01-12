@@ -4,7 +4,7 @@ class SystemsController extends AppController {
 
     // Models uses
 
-    public $uses = array('OoscDistrict', 'OoscDistrictDetail', 'OoscAuditLog', 'OoscExportJob', 'OoscBlock', 'OoscBlockDetail', 'OoscLanguage', 'OoscCluster', 'OoscClusterDetail', 'OoscPanchayat', 'OoscPanchayatDetail', 'OoscVillage', 'OoscVillageDetail', 'OoscHabitation', 'OoscHabitationDetail', 'OoscDiseCode', 'OoscExportJob', 'OoscDropdownContent', 'OoscHouseholdTempDetail', 'OoscChildrenTempDetail', 'OoscUser', 'OoscUserType', 'OoscUserArea', 'OoscNotification', 'OoscNotificationAlert', 'OoscChildrenMonitoringFormTempDetail', 'OoscChildrenMonitoringTempDetail', 'OoscAssembly', 'OoscAssemblyDetail', 'OoscDiseCodeToVillage');
+    public $uses = array('OoscDistrict', 'OoscDistrictDetail', 'OoscAuditLog', 'OoscExportJob', 'OoscBlock', 'OoscBlockDetail', 'OoscLanguage', 'OoscCluster', 'OoscClusterDetail', 'OoscPanchayat', 'OoscPanchayatDetail', 'OoscVillage', 'OoscVillageDetail', 'OoscHabitation', 'OoscHabitationDetail', 'OoscDiseCode', 'OoscExportJob', 'OoscDropdownContent', 'OoscHouseholdTempDetail', 'OoscChildrenTempDetail', 'OoscUser', 'OoscUserType', 'OoscUserArea', 'OoscNotification', 'OoscNotificationAlert', 'OoscChildrenMonitoringFormTempDetail', 'OoscChildrenMonitoringTempDetail', 'OoscAssembly', 'OoscAssemblyDetail', 'OoscDiseCodeToVillage', 'OoscConfigureData');
 
     public function beforeFilter() {
         parent::beforeFilter();
@@ -53,12 +53,12 @@ class SystemsController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $district_search_details['OoscDistrict'] = array(
-                        'search_term' => $post_data['search_term'],
-                        'status' => $post_data['status']
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
+                        'status' => isset($post_data['status']) ? $post_data['status'] : ''
                     );
 
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'od_district_name LIKE' => '%' . trim($post_data['search_term']) . '%',
@@ -99,7 +99,7 @@ class SystemsController extends AppController {
             }
 
             // Paginate in descending order
-            $this->paginate['order'] = array('od_id' => 'desc');
+            $this->paginate['order'] = array('od_date_updated' => 'desc');
             $this->Paginator->settings = $this->paginate;
             $query = $this->paginate('OoscDistrict');
 
@@ -351,13 +351,13 @@ class SystemsController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $block_search_details['OoscBlock'] = array(
-                        'search_term' => $post_data['search_term'],
-                        'district' => $post_data['district'],
-                        'status' => $post_data['status']
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
+                        'district' => isset($post_data['district']) ? $post_data['district'] : '',
+                        'status' => isset($post_data['status']) ? $post_data['status'] : ''
                     );
 
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['ob_block_name LIKE'] = '%' . trim($post_data['search_term']) . '%';
                     }
@@ -402,7 +402,7 @@ class SystemsController extends AppController {
             }
 
             // Paginate in descending order
-            $this->paginate['order'] = array('ob_id' => 'desc');
+            $this->paginate['order'] = array('ob_date_updated' => 'desc');
             $this->Paginator->settings = $this->paginate;
             $query = $this->paginate('OoscBlock');
 
@@ -519,11 +519,15 @@ class SystemsController extends AppController {
                     'ob_date_added' => date("Y-m-d H:i:s")
                 );
                 $validated = true;
+                
                 // Check unique validation
-                if ($block_number) {
+                if ($edit) {
                     // Record count to check updating of Block name for other Block id
                     $record_count = $this->OoscBlock->find('count', array('conditions' => array('ob_block_name' => $block_name, 'ob_district_id' => $district_id, 'ob_id !=' => $block_number)));
+                }else{
+                    $record_count = $this->OoscBlock->find('count', array('conditions' => array('ob_id' => $block_number)));
                 }
+                
                 if ($record_count > 0) {
                     // Get block name exist error from DB table
                     $block_name_error = $this->Message->getMessage("1038", false);
@@ -619,8 +623,8 @@ class SystemsController extends AppController {
             array("type" => "add", 'title' => 'Add New', 'url' => Router::url(array("controller" => 'systems', 'action' => 'addAssembly')))
         );
         // Set buttons in variable
-        $this->set('buttons', $buttons);
         // Breadcumbs
+        $this->set('buttons', $buttons);
         $breadcrumbs = array(
             array("title" => "System", "url" => Router::url(array("controller" => "systems", "action" => "assemblyList"))),
             array("title" => "Assemblies", "url" => Router::url(array("controller" => "systems", "action" => "assemblyList")))
@@ -658,13 +662,13 @@ class SystemsController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $assembly_search_details['OoscAssembly'] = array(
-                        'search_term' => $post_data['search_term'],
-                        'district' => $post_data['district'],
-                        'status' => $post_data['status']
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
+                        'district' => isset($post_data['district']) ? $post_data['district'] : '',
+                        'status' => isset($post_data['status']) ? $post_data['status'] : ''
                     );
 
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['oa_assembly_name LIKE'] = '%' . trim($post_data['search_term']) . '%';
                     }
@@ -709,7 +713,7 @@ class SystemsController extends AppController {
             }
 
             // Paginate in descending order
-            $this->paginate['order'] = array('oa_id' => 'desc');
+            $this->paginate['order'] = array('oa_date_updated' => 'desc');
             $this->Paginator->settings = $this->paginate;
             $query = $this->paginate('OoscAssembly');
 
@@ -828,13 +832,16 @@ class SystemsController extends AppController {
                 );
                 $validated = true;
                 // Check unique validation
-                if ($assembly_number) {
+                if ($edit) {
                     // Record count to check updating of Block name for other Block id
                     $record_count = $this->OoscAssembly->find('count', array('conditions' => array('oa_assembly_name' => $assembly_name, 'oa_district_id' => $district_id, 'oa_id !=' => $assembly_number)));
+                }else{
+                    $record_count = $this->OoscAssembly->find('count', array('conditions' => array('oa_id' => $assembly_number)));
                 }
+                
                 if ($record_count > 0) {
                     // Get block name exist error from DB table
-                    $assembly_name_error = $this->Message->getMessage("1038", false);
+                    $assembly_name_error = $this->Message->getMessage("1139", false);
                     $validated = false;
                 }
 
@@ -972,14 +979,14 @@ class SystemsController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $cluster_search_details['OoscCluster'] = array(
-                        'search_term' => $post_data['search_term'],
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
                         'district' => isset($post_data['district']) ? $post_data['district'] : 0,
-                        'block' => $post_data['block'],
-                        'status' => $post_data['status']
+                        'block' => isset($post_data['block']) ? $post_data['block'] : '',
+                        'status' => isset($post_data['status']) ? $post_data['status'] : ''
                     );
 
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'oc_cluster_name LIKE' => '%' . trim($post_data['search_term']) . '%'
@@ -1039,7 +1046,7 @@ class SystemsController extends AppController {
             }
 
             // Paginate in descending order
-            $this->paginate['order'] = array('oc_id' => 'desc');
+            $this->paginate['order'] = array('oc_date_updated' => 'desc');
             $this->Paginator->settings = $this->paginate;
             $query = $this->paginate('OoscCluster');
 
@@ -1169,9 +1176,13 @@ class SystemsController extends AppController {
                 );
                 $validated = true;
                 // Check unique validation
-                // Record count to Check Updating of Cluster name for other Cluster ID
-                $record_count = $this->OoscCluster->checkRecordExist($OoscCluster['cluster_number'], $OoscCluster['cluster_name_' . $languages[0]['OoscLanguage']['ol_id']], $OoscCluster['block']);
-
+                if ($edit) {
+                    // Record count to check updating of Block name for other Block id
+                    $record_count = $this->OoscCluster->find('count', array('conditions' => array('oc_cluster_name' => $OoscCluster['cluster_name_' . $languages[0]['OoscLanguage']['ol_id']], 'oc_block_id' => $OoscCluster['block'], 'oc_id !=' => $OoscCluster['cluster_number'])));
+                }else{
+                    $record_count = $this->OoscCluster->find('count', array('conditions' => array('oc_id' => $OoscCluster['cluster_number'])));
+                }
+                
                 if ($record_count > 0) {
                     // Get Cluster Name exist error from DB table
                     $cluster_name_error = $this->Message->getMessage("1048", false);
@@ -1313,15 +1324,15 @@ class SystemsController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $panchayat_search_details['OoscPanchayat'] = array(
-                        'search_term' => $post_data['search_term'],
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
                         'district' => isset($post_data['district']) ? $post_data['district'] : 0,
-                        'block' => $post_data['block'],
-                        'cluster' => $post_data['cluster'],
-                        'status' => $post_data['status']
+                        'block' => isset($post_data['block']) ? $post_data['block'] : '',
+                        'cluster' => isset($post_data['cluster']) ? $post_data['cluster'] : '',
+                        'status' => isset($post_data['status']) ? $post_data['status'] : ''
                     );
 
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'op_panchayat_name LIKE' => '%' . trim($post_data['search_term']) . '%'
@@ -1382,7 +1393,7 @@ class SystemsController extends AppController {
             }
 
             // Paginate in descending order
-            $this->paginate['order'] = array('op_id' => 'desc');
+            $this->paginate['order'] = array('op_date_updated' => 'desc');
             $this->Paginator->settings = $this->paginate;
             $query = $this->paginate('OoscPanchayat');
             
@@ -1528,13 +1539,17 @@ class SystemsController extends AppController {
                 $block_details = $this->OoscBlock->getAll($district_id, 1, 'panchayat');
                 $this->set('block_details', $block_details);
                 
-                $cluster_details = $this->OoscCluster->getAll($block, 1, 'panchayat');
+                $cluster_details = $this->OoscCluster->getAll($OoscPanchayat['block'], 1, 'panchayat');
                 $this->set('cluster_details', $cluster_details);
 
                 $validated = true;
                 // Check unique validation
-                // Record count to Check Updating of Panchayat name for other Panchayat ID
-                $record_count = $this->OoscPanchayat->checkRecordExist($OoscPanchayat['panchayat_number'], $OoscPanchayat['panchayat_name_' . $languages[0]['OoscLanguage']['ol_id']], $OoscPanchayat['block']);
+                if ($edit) {
+                    // Record count to check updating of district name
+                    $record_count = $this->OoscPanchayat->find('count', array('conditions' => array('op_panchayat_name' => $OoscPanchayat['panchayat_name_' . $languages[0]['OoscLanguage']['ol_id']], 'op_block_id' => $OoscPanchayat['block'], 'op_id !=' => $OoscPanchayat['panchayat_number'])));
+                } else {
+                    $record_count = $this->OoscPanchayat->find('count', array('conditions' => array('op_id' => $OoscPanchayat['panchayat_number'])));
+                }
 
                 if ($record_count > 0) {
                     // Get Panchayat Name exist error from DB table
@@ -1679,16 +1694,16 @@ class SystemsController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $village_search_details['OoscVillage'] = array(
-                        'search_term' => $post_data['search_term'],
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
                         'district' => isset($post_data['district']) ? $post_data['district'] : 0,
-                        'block' => $post_data['block'],
-                        'cluster' => $post_data['cluster'],
-                        'panchayat' => $post_data['panchayat'],
-                        'status' => $post_data['status']
+                        'block' => isset($post_data['block']) ? $post_data['block'] : '',
+                        'cluster' => isset($post_data['cluster']) ? $post_data['cluster'] : '',
+                        'panchayat' => isset($post_data['panchayat']) ? $post_data['panchayat'] : '',
+                        'status' => isset($post_data['status']) ? $post_data['status'] : ''
                     );
 
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'ov_village_name LIKE' => '%' . trim($post_data['search_term']) . '%'
@@ -1755,7 +1770,7 @@ class SystemsController extends AppController {
             }
 
             // Paginate in descending order
-            $this->paginate['order'] = array('ov_id' => 'desc');
+            $this->paginate['order'] = array('ov_date_updated' => 'desc');
             $this->Paginator->settings = $this->paginate;
             $query = $this->paginate('OoscVillage');
 
@@ -1920,9 +1935,13 @@ class SystemsController extends AppController {
 
                 $validated = true;
                 // Check unique validation
-                // Record count to Check Updating of Village name for other Village ID
-                $record_count = $this->OoscVillage->checkRecordExist($OoscVillage['village_number'], $OoscVillage['village_name_' . $languages[0]['OoscLanguage']['ol_id']], $OoscVillage['block']);
-
+                if ($edit) {
+                    // Record count to check updating of district name
+                    $record_count = $this->OoscVillage->find('count', array('conditions' => array('ov_village_name' => $OoscVillage['village_name_' . $languages[0]['OoscLanguage']['ol_id']], 'ov_block_id' => $OoscVillage['block'], 'ov_id !=' => $OoscVillage['village_number'])));
+                } else {
+                    $record_count = $this->OoscVillage->find('count', array('conditions' => array('ov_id' => $OoscVillage['village_number'])));
+                }
+                
                 if ($record_count > 0) {
                     // Get Village Name exist error from DB table
                     $village_name_error = $this->Message->getMessage("1058", false);
@@ -2067,17 +2086,17 @@ class SystemsController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $habitation_search_details['OoscHabitation'] = array(
-                        'search_term' => $post_data['search_term'],
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
                         'district' => isset($post_data['district']) ? $post_data['district'] : 0,
-                        'block' => $post_data['block'],
-                        'cluster' => $post_data['cluster'],
-                        'panchayat' => $post_data['panchayat'],
-                        'village' => $post_data['village'],
-                        'status' => $post_data['status']
+                        'block' => isset($post_data['block']) ? $post_data['block'] : '',
+                        'cluster' => isset($post_data['cluster']) ? $post_data['cluster'] : '',
+                        'panchayat' => isset($post_data['panchayat']) ? $post_data['panchayat'] : '',
+                        'village' => isset($post_data['village']) ? $post_data['village'] : '',
+                        'status' => isset($post_data['status']) ? $post_data['status'] : ''
                     );
 
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'oh_habitation_name LIKE' => '%' . trim($post_data['search_term']) . '%'
@@ -2155,7 +2174,7 @@ class SystemsController extends AppController {
             }
 
             // Paginate in descending order
-            $this->paginate['order'] = array('oh_id' => 'desc');
+            $this->paginate['order'] = array('oh_date_updated' => 'desc');
             $this->Paginator->settings = $this->paginate;
             $query = $this->paginate('OoscHabitation');
 
@@ -2331,12 +2350,16 @@ class SystemsController extends AppController {
                 // Get All Villages From DB Table
                 $village_details = $this->OoscVillage->getVillageByPanchayat($OoscHabitation['village']);
                 $this->set('village_details', $village_details);
-
+                
                 $validated = true;
                 // Check unique validation
-                // Record count to Check Updating of Habitation name for other Habitation ID
-                $record_count = $this->OoscHabitation->checkRecordExist($OoscHabitation['habitation_number'], $OoscHabitation['habitation_name_' . $languages[0]['OoscLanguage']['ol_id']], $OoscHabitation['village']);
-
+                if ($edit) {
+                    // Record count to check updating of district name
+                    $record_count = $this->OoscHabitation->find('count', array('conditions' => array('oh_habitation_name' => $OoscHabitation['habitation_name_' . $languages[0]['OoscLanguage']['ol_id']], 'oh_village_id' => $OoscHabitation['village'], 'oh_id !=' => $OoscHabitation['habitation_number'])));
+                } else {
+                    $record_count = $this->OoscHabitation->find('count', array('conditions' => array('oh_id' => $OoscHabitation['habitation_number'])));
+                }
+                
                 if ($record_count > 0) {
                     // Get Habitation Name exist error from DB table
                     $habitation_name_error = $this->Message->getMessage("1063", false);
@@ -2496,7 +2519,7 @@ class SystemsController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $disecode_search_details['OoscDiseCode'] = array(
-                        'search_term' => $post_data['search_term'],
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
                         'district' => isset($post_data['district']) ? $post_data['district'] : 0,
                         //BOC: Added the parameter of all remaining area filter. By Akash Roshan On 19-November-2020 PM ID: 119823
                         'assembly' => isset($post_data['assembly']) ? $post_data['assembly'] : 0,
@@ -2505,11 +2528,11 @@ class SystemsController extends AppController {
                         'panchayat' => isset($post_data['panchayat']) ? $post_data['panchayat'] : 0,
                         'village' => isset($post_data['village']) ? $post_data['village'] : 0,
                         //EOC: Added the parameter of all remaining area filter. By Akash Roshan On 19-November-2020 PM ID: 119823
-                        'status' => $post_data['status']
+                        'status' => isset($post_data['status']) ? $post_data['status'] : ''
                     );
 
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'odc_dise_code LIKE' => '%' . trim($post_data['search_term']) . '%',
@@ -2595,7 +2618,7 @@ class SystemsController extends AppController {
             }
             
             // Paginate in descending order
-            $this->paginate['order'] = array('odc_id' => 'desc');
+            $this->paginate['order'] = array('odc_date_updated' => 'desc');
             //Added condition and group by to fetch the group of unique villages mapped to school. By Akash
             $this->paginate['conditions'][] = array('ovd_language_id = 1',  'opd_language_id = 1',  'ocd_language_id = 1',  'obd_language_id = 1',  'oad_language_id  = 1',  'odd_language_id  = 1');
             $this->paginate['group'] = array('odc_id, ovd_language_id, opd_language_id, ocd_language_id, obd_language_id, oad_language_id, odd_language_id');
@@ -3294,12 +3317,12 @@ class SystemsController extends AppController {
                 $post_data = $this->request->data;
                 if (isset($post_data['filter']) && $post_data['filter'] == '1') {
                     $language_search_details['OoscLanguage'] = array(
-                        'search_term' => $post_data['search_term'],
-                        'status' => $post_data['status']
+                        'search_term' => isset($post_data['search_term']) ? $post_data['search_term'] : '',
+                        'status' => isset($post_data['status']) ? $post_data['status'] : ''
                     );
 
                     //Conditions for Search Term
-                    if ($post_data['search_term'] != '') {
+                    if (isset($post_data['search_term']) && $post_data['search_term'] != '') {
                         $search = true;
                         $conditions['OR'] = array(
                             'ol_language_name LIKE' => '%' . trim($post_data['search_term']) . '%',
@@ -3340,7 +3363,7 @@ class SystemsController extends AppController {
             }
 
             // Paginate in descending order
-            $this->paginate['order'] = array('ol_id' => 'desc');
+            $this->paginate['order'] = array('ol_date_updated' => 'desc');
             $this->Paginator->settings = $this->paginate;
             $query = $this->paginate('OoscLanguage');
 
@@ -4914,6 +4937,65 @@ class SystemsController extends AppController {
         }
         die;
     }
+    
+    //Function to set survey year
+    public function surveyYear() {
+        
+        // Access permission
+        $access_permission = false;
+        
+        //Survey Year detail set
+        $survey_year_details = '';
+
+        // Breadcumbs
+        $breadcrumbs = array(
+            array("title" => "System", "url" => Router::url(array("controller" => "systems", "action" => "SurveyYear"))),
+            array("title" => "Survey Year", "url" => Router::url(array("controller" => "systems", "action" => "surveyYear"))),
+        );
+        
+        // Set pagetitle in variable
+        $this->set('pagetitle', "Survey Year");
+        
+        // Check permission to change survey year
+        if (parent::checkPermission('change_survey_year')) {
+            $access_permission = true;
+        }
+
+        // Set breadcumbs in variable
+        $this->set('breadcrumbs', $breadcrumbs);
+        if ($access_permission) {
+            
+            // To check request data
+            if (isset($this->request->data) && !empty($this->request->data)) {
+                
+                // Save data in variable from request
+                $selected_survey_year = isset($this->request->data['SurveyYear']['survey_year_id']) ? trim($this->request->data['SurveyYear']['survey_year_id']) : Configure::read('SURVEY_YEAR');
+                
+                if ($this->OoscConfigureData->updateAll(
+                    array('ocd_configure_value' => $selected_survey_year), array('ocd_configure_key' => 'survey_year')
+                )) {
+                    //Audit Log Entry
+                    parent::AuditLog($this->Auth->user('ou_id'), $this->Auth->user('ou_user_name'), $this->Auth->user('OoscUserType')['out_user_type'], 'Survey Year Updated.', json_encode($selected_survey_year), NULL, NULL);
+                    $this->_flash($this->Message->getMessage("1137", false), "success");
+                    // Redirect to Survey year page
+                    $this->redirect("SurveyYear");
+                } else {
+                    //Audit Log Entry
+                    parent::AuditLog($this->Auth->user('ou_id'), $this->Auth->user('ou_user_name'), $this->Auth->user('OoscUserType')['out_user_type'], 'Survey Year Couldn\'t be Updated.', json_encode($selected_survey_year), NULL, NULL);
+                    $this->_flash($this->Message->getMessage("1138", false), "danger");
+                }
+            }
+
+            // Set the already saved survey year for view
+            $survey_year_detail = $this->OoscConfigureData->getValueByKey('survey_year');
+            $this->set('survey_year_detail', $survey_year_detail);
+            
+        } else {
+            // No access permission
+            parent::showNoAccess();
+        }
+    }
+    
 
 }
 

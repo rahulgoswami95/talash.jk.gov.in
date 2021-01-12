@@ -48,12 +48,6 @@
                         )
                 );
                 ?>
-                <?php
-                if (isset($cluster_name_error) && !empty($cluster_name_error)) { ?>
-                    <label id="cluster_name-error" class="validation-error-label" for="cluster_name"><?php echo $cluster_name_error; ?></label>
-                <?php  
-                }
-                ?>
                 </div>
                 <div class="form-group col-md-12">
                 <?php  
@@ -77,7 +71,9 @@
                     }
                 }
                 if (isset($cluster_name_error) && !empty($cluster_name_error)) { ?>
+                    <div class="form-group col-md-12">
                         <label id="cluster_name-error" class="validation-error-label" for="cluster_name"><?php echo $cluster_name_error; ?></label>
+                    </div>
                 <?php  
                 }
                 ?>

@@ -1,3 +1,32 @@
+<div class="panel panel-white">
+	<ul class="stepy-header">
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_id'])){?> class="validated" <?php } ?>>
+			<div><i class="icon-user"></i></div>
+			<span>Identification</span>
+		</li>
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscHouseholdTempDetails']['ohd_approval_status']) && ($children_detail['OoscHouseholdTempDetails']['ohd_approval_status'] == '2' || $children_detail['OoscHouseholdTempDetails']['ohd_approval_status'] == '3')  ){?> class="validated" <?php } ?> >
+			<div><i class="icon-user-check"></i></div>
+			<span>Data Approval/Disapproval</span>
+		</li>
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_planning_status']) && $children_detail['OoscChildrenTempDetail']['ocd_planning_status'] == '1'){?> class="validated" <?php } ?>>
+			<div><i class="icon-stack2"></i></div>
+			<span>Planning for Enrolment</span>
+		</li>
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_enrolment_status']) && $children_detail['OoscChildrenTempDetail']['ocd_enrolment_status'] == '1'){?> class="validated" <?php } ?>>
+			<div><i class="icon-paste2"></i></div>
+			<span>Enrolment</span>
+		</li>
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_last_followup_status']) && ($children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '316' || $children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '317' || $children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '318' || $children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '319' || $children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '320' || $children_detail['OoscChildrenTempDetail']['ocd_last_followup_status'] == '321')){?> class="validated" <?php } ?>>
+			<div><i class="icon-stack3"></i></div>
+			<span>Monitoring</span>
+		</li>
+		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_mainstream_status']) && $children_detail['OoscChildrenTempDetail']['ocd_mainstream_status'] == '1'){?> class="validated" <?php } ?>>
+			<div><i class="icon-star-full2"></i></div>
+			<span>Mainstreaming</span>
+		</li>
+	</ul>
+</div>
+
 <form name="form_monitoring" id="form_monitoring" class="validateJs" method="post" enctype="multipart/form-data">
     <div class="panel panel-default add-campaign-panel">
         <div class="panel-body">
@@ -76,7 +105,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
                                 <label class="display-block">Gender</label>
-                                <span class="text-semibold"><?php echo ($children_detail['OoscChildrenTempDetail']['ocd_gender'] == '1') ? 'Male' :  (($children_detail['OoscChildrenTempDetail']['ocd_gender'] == '2') ? 'Female' : 'Transgender') ; ?></span>
+                                <span class="text-semibold"><?php echo ($children_detail['OoscChildrenTempDetail']['ocd_gender'] == '1') ? 'Male' : (($children_detail['OoscChildrenTempDetail']['ocd_gender'] == '2') ? 'Female' : 'Transgender') ; ?></span>
                             </div>
                         </div>
                     </div>
@@ -98,7 +127,7 @@
                     </div>
 
                     <div class="row text-center mt-20">
-                        <a href="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'addChildrenInformation', 'show', $children_detail['OoscHouseholdTempDetails']['ohd_id'])); ?>" target="_blank" class="btn btn-primary heading-btn">View All Details</a>
+                        <a href="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'addChildrenInformation', 'show', $children_detail['OoscHouseholdTempDetails']['ohd_id'], $children_detail['OoscChildrenTempDetail']['ocd_id'])); ?>" target="_blank" class="btn btn-primary heading-btn">View All Details</a>
                     </div>
                 </div>
             </div>
