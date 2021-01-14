@@ -404,8 +404,8 @@
                                                                     Home Based CWSN Monitoring.
                                                                     Special training Center Monitoring.
                                                                  */
-                                                                //Showing "Normal Monitoring" button except the 274, 275, 276, 281 value of enrolled while enrollment.
-                                                                if(!in_array($result['OoscChildrenTempDetail']['ocd_where_enrol'], array(274, 275, 276, 281))) {
+                                                                //Showing "Normal Monitoring" button except the 272, 274, 275, 276, 281 value of enrolled while enrollment.
+                                                                if(!in_array($result['OoscChildrenTempDetail']['ocd_where_enrol'], array(272, 274, 275, 276, 281))) {
                                                                 ?>
                                                                     <li><a href="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'addMonitoringInformation', $result['OoscChildrenTempDetail']['ocd_id'])); ?>"><i class="icon-pencil"></i> Normal Monitoring</a></li>
                                                                 <?php

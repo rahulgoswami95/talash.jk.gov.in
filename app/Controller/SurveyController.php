@@ -214,7 +214,7 @@ class SurveyController extends AppController {
                     $this->set("cc_covid_status", $cc_covid_status);
                     
                     //Enroll Planning
-                    $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childrenPlanning', 'enrol_plan');
+                    $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
                     $this->set("pi_enrol_plan", $pi_enrol_plan);
                     
                     //BOC: Made changes to show the success message after saving the survey details in the database. By Akash Roshan On 07-November-2020 PM ID: 119819
@@ -279,7 +279,7 @@ class SurveyController extends AppController {
             // Set pagetitle in variable
             $this->set('pagetitle', "Add Planning Information");
             //Enroll Planning
-            $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childrenPlanning', 'enrol_plan');
+            $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
             $this->set("pi_enrol_plan", $pi_enrol_plan);
             //Get Dropdown Content
             $dropdownContentList = array(
@@ -3302,7 +3302,7 @@ class SurveyController extends AppController {
                 $this->set("cc_covid_status", $cc_covid_status);
                 
                 //Enroll Planning
-                $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'childrenPlanning', 'enrol_plan');
+                $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
                 $this->set("pi_enrol_plan", $pi_enrol_plan);
                 
                 //Disapproval Reasons
@@ -3905,88 +3905,88 @@ class SurveyController extends AppController {
         }
     }
     
-    public function getEnrolmentOptions(){
-        
-        $request = $this->request->data;
-        $age = isset($request['age'])? $request['age'] : '';
-        
-        $response = array(
-            'enrolmentOptions' => ''
-        );
-        
-        $enrolmentDropdownHtml = '<option value="">Select Enrolment Status</option>';
-        $language_id = 1; //Set for the english language.
-        $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
-        if (isset($pi_enrol_plan) && !empty($pi_enrol_plan)) {
-            foreach ($pi_enrol_plan as $enrol_plan) {
-                if(isset($age) && $age >= 3 && $age <= 5 ){
-                    if($enrol_plan['OoscDropdownContent']['odrc_id'] == '253'){
-                        $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
-                    }
-                }else if(isset($age) && $age >= 6 && $age <= 10 ){
-                    if($enrol_plan['OoscDropdownContent']['odrc_id'] != '255' && $enrol_plan['OoscDropdownContent']['odrc_id'] != '256'){
-                        $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
-                    }
-                }else if(isset($age) && $age >= 11){
-                    if($enrol_plan['OoscDropdownContent']['odrc_id'] != '257'){
-                        $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
-                    }
-                }else{
-                    $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
-                }
-            }
-        }
-        
-        $response['enrolmentOptions'] = $enrolmentDropdownHtml;
-        echo json_encode($response);
-        die;
-    }
+//    public function getEnrolmentOptions(){
+//        
+//        $request = $this->request->data;
+//        $age = isset($request['age'])? $request['age'] : '';
+//        
+//        $response = array(
+//            'enrolmentOptions' => ''
+//        );
+//        
+//        $enrolmentDropdownHtml = '<option value="">Select Enrolment Status</option>';
+//        $language_id = 1; //Set for the english language.
+//        $pi_enrol_plan = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'planningInformation', 'enrol_plan');
+//        if (isset($pi_enrol_plan) && !empty($pi_enrol_plan)) {
+//            foreach ($pi_enrol_plan as $enrol_plan) {
+//                if(isset($age) && $age >= 3 && $age <= 5 ){
+//                    if($enrol_plan['OoscDropdownContent']['odrc_id'] == '253'){
+//                        $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+//                    }
+//                }else if(isset($age) && $age >= 6 && $age <= 10 ){
+//                    if($enrol_plan['OoscDropdownContent']['odrc_id'] != '255' && $enrol_plan['OoscDropdownContent']['odrc_id'] != '256'){
+//                        $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+//                    }
+//                }else if(isset($age) && $age >= 11){
+//                    if($enrol_plan['OoscDropdownContent']['odrc_id'] != '257'){
+//                        $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+//                    }
+//                }else{
+//                    $enrolmentDropdownHtml .= '<option value="' . $enrol_plan['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan['OoscDropdownValue']['odv_value'] . '</option>';
+//                }
+//            }
+//        }
+//        
+//        $response['enrolmentOptions'] = $enrolmentDropdownHtml;
+//        echo json_encode($response);
+//        die;
+//    }
     
-    public function getEnrolmentClasses(){
-        
-        $request = $this->request->data;
-        $enrolment_status = isset($request['enrolment_status'])? $request['enrolment_status'] : '';
-        
-        $response = array(
-            'enrolmentClasses' => ''
-        );
-        
-        $enrolmentClassDropdownHtml = '<option value="">Select Class</option>';
-        $language_id = 1; //Set for the english language.
-        $ei_enrol_class = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'enrolmentInformation', 'enrol_class');
-        if (isset($ei_enrol_class) && !empty($ei_enrol_class)) {
-            foreach ($ei_enrol_class as $enrol_class) {
-                //5-Enrolment in Samarth Residential school
-                if(isset($enrolment_status) && $enrolment_status == '271'){
-                    //allow 1st to 8th
-                    if(in_array($enrol_class['OoscDropdownContent']['odrc_id'], array('283','284','285','286','287','288','289','290'))){
-                        $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
-                    }
-                }
-                //3-Enrolment in KGBV and 4-Enrolment in JBAB
-                else if(isset($enrolment_status) && ($enrolment_status == '269' || $enrolment_status == '270')){
-                    //allow 6th to 12th
-                    if(in_array($enrol_class['OoscDropdownContent']['odrc_id'], array('288','289','290','291','292','293', '339'))){
-                        $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
-                    }
-                }
-                //1-Enrolment in Anganwari/ Shishu Sadan
-                else if(isset($enrolment_status) && $enrolment_status == '267'){
-                    //allow only Pre Nursery
-                    if($enrol_class['OoscDropdownContent']['odrc_id'] == '282'){
-                        $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
-                    }
-                }
-                else{
-                    $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
-                }
-            }
-        }
-        
-        $response['enrolmentClasses'] = $enrolmentClassDropdownHtml;
-        echo json_encode($response);
-        die;
-    }
+//    public function getEnrolmentClasses(){
+//        
+//        $request = $this->request->data;
+//        $enrolment_status = isset($request['enrolment_status'])? $request['enrolment_status'] : '';
+//        
+//        $response = array(
+//            'enrolmentClasses' => ''
+//        );
+//        
+//        $enrolmentClassDropdownHtml = '<option value="">Select Class</option>';
+//        $language_id = 1; //Set for the english language.
+//        $ei_enrol_class = $this->OoscDropdownContent->getDropDownValuesByField($language_id, 'enrolmentInformation', 'enrol_class');
+//        if (isset($ei_enrol_class) && !empty($ei_enrol_class)) {
+//            foreach ($ei_enrol_class as $enrol_class) {
+//                //5-Enrolment in Samarth Residential school
+//                if(isset($enrolment_status) && $enrolment_status == '271'){
+//                    //allow 1st to 8th
+//                    if(in_array($enrol_class['OoscDropdownContent']['odrc_id'], array('283','284','285','286','287','288','289','290'))){
+//                        $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
+//                    }
+//                }
+//                //3-Enrolment in KGBV and 4-Enrolment in JBAB
+//                else if(isset($enrolment_status) && ($enrolment_status == '269' || $enrolment_status == '270')){
+//                    //allow 6th to 12th
+//                    if(in_array($enrol_class['OoscDropdownContent']['odrc_id'], array('288','289','290','291','292','293', '339'))){
+//                        $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
+//                    }
+//                }
+//                //1-Enrolment in Anganwari/ Shishu Sadan
+//                else if(isset($enrolment_status) && $enrolment_status == '267'){
+//                    //allow only Pre Nursery
+//                    if($enrol_class['OoscDropdownContent']['odrc_id'] == '282'){
+//                        $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
+//                    }
+//                }
+//                else{
+//                    $enrolmentClassDropdownHtml .= '<option value="' . $enrol_class['OoscDropdownContent']['odrc_id'] . '">' . $enrol_class['OoscDropdownValue']['odv_value'] . '</option>';
+//                }
+//            }
+//        }
+//        
+//        $response['enrolmentClasses'] = $enrolmentClassDropdownHtml;
+//        echo json_encode($response);
+//        die;
+//    }
     
     public function getSourceDobOptions(){
         
