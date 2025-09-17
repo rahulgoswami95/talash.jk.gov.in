@@ -33,20 +33,21 @@ class OoscPanchayat extends AppModel {
     
     public $name = 'OoscPanchayat';
     public $primaryKey = 'op_id';    
-    public $belongsTo = array(
-        'OoscCluster' => array(
-            'className'     => 'OoscCluster',
-            'foreignKey'    => 'op_cluster_id'
-        ), 
-        'OoscBlock' => array(
-            'className'     => 'OoscBlock',
-            'foreignKey'    => 'op_block_id'
-        ), 
-        'OoscDistrict' => array(
-            'className'     => 'OoscDistrict',
-            'foreignKey'    => 'op_district_id'
-        )
-    );
+    
+    //public $belongsTo = array(
+    //    'OoscCluster' => array(
+    //        'className'     => 'OoscCluster',
+    //        'foreignKey'    => 'op_cluster_id'
+    //    ), 
+    //    'OoscBlock' => array(
+    //        'className'     => 'OoscBlock',
+    //        'foreignKey'    => 'op_block_id'
+    //    ), 
+    //    'OoscDistrict' => array(
+    //        'className'     => 'OoscDistrict',
+    //        'foreignKey'    => 'op_district_id'
+    //    )
+    //);
     
     /*
      * Function to get all Panchayats based on Block ID
@@ -57,10 +58,10 @@ class OoscPanchayat extends AppModel {
                 if (isset($module) && !empty($module)) {
                     //Nothing to do
                 } else {
-                    return $this->find('all', array('conditions' => array('op_status' => (int)$status, 'op_block_id' => (int) $blockID),'order'=> array('op_panchayat_name ASC')));
+                    return $this->find('all', array('conditions' => array('op_status' => (int)$status, 'op_block_id' => $blockID),'order'=> array('op_panchayat_name ASC')));
                 }
             } else {
-                return $this->find('all', array('conditions' => array('op_block_id' => (int) $blockID),'order'=> array('op_panchayat_name ASC')));
+                return $this->find('all', array('conditions' => array('op_block_id' => $blockID),'order'=> array('op_panchayat_name ASC')));
             }
         } else {
             if(isset($status) && is_numeric($status) != '') {
@@ -84,7 +85,7 @@ class OoscPanchayat extends AppModel {
             $conditions['op_status'] = (int) $status;
         }
         if (isset($id) && !empty($id)) {
-            $conditions['op_id'] = (int) $id;
+            $conditions['op_id'] = $id;
         }
         return $this->find('first', array('conditions' => $conditions));
     }
@@ -137,7 +138,7 @@ class OoscPanchayat extends AppModel {
     public function getPanchayatDetails($id) {
         if (isset($id) && !empty($id)) {
             return $this->find("all", array(
-                    "conditions" => array("op_id" => (int) $id),
+                    "conditions" => array("op_id" => $id),
                     "joins" => array(
                         array(
                             'type' => 'INNER',
@@ -190,7 +191,7 @@ class OoscPanchayat extends AppModel {
             //Get All Villages by block
             $panchayats = $this->find("all", array(
                     'conditions' => array(
-                        'op_cluster_id' => (int) $cluster_id,
+                        'op_cluster_id' => $cluster_id,
                         'op_status' => 1
                     ),
                     'joins' => array(
@@ -231,7 +232,7 @@ class OoscPanchayat extends AppModel {
             if(!empty($status) && is_numeric($status)) {
                 $panchayats = $this->find("all", array(
                         'conditions' => array(
-                            'op_cluster_id' => (int) $cluster_id,
+                            'op_cluster_id' => $cluster_id,
                             'oc_status' => 1,
                             $extra_condition,
                         ),
@@ -242,7 +243,7 @@ class OoscPanchayat extends AppModel {
             } else {
                 $panchayats = $this->find('all', array(
                         'conditions' => array(
-                            'op_cluster_id' => (int) $cluster_id,
+                            'op_cluster_id' => $cluster_id,
                             $extra_condition,
                         ),
                         'order'=> array('op_panchayat_name ASC')

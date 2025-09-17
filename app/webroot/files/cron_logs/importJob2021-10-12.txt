@@ -1,0 +1,174 @@
+2021-10-12 10:00:01.130166: importJob is started.
+2021-10-12 10:00:01.138453: importJob is stopped 
+2021-10-12 10:05:01.164153: importJob is started.
+2021-10-12 10:05:01.169384: importJob is stopped 
+2021-10-12 10:10:01.207499: importJob is started.
+2021-10-12 10:10:01.211184: importJob is stopped 
+2021-10-12 10:15:01.229880: importJob is started.
+2021-10-12 10:15:01.233159: importJob is stopped 
+2021-10-12 10:20:01.219902: importJob is started.
+2021-10-12 10:20:01.224404: importJob is stopped 
+2021-10-12 10:25:01.245755: importJob is started.
+2021-10-12 10:25:01.250241: importJob is stopped 
+2021-10-12 10:30:01.283006: importJob is started.
+2021-10-12 10:30:01.288891: importJob is stopped 
+2021-10-12 10:35:01.317100: importJob is started.
+2021-10-12 10:35:01.321305: importJob is stopped 
+2021-10-12 10:40:01.357948: importJob is started.
+2021-10-12 10:40:01.364228: importJob is stopped 
+2021-10-12 10:45:01.387042: importJob is started.
+2021-10-12 10:45:01.391680: importJob is stopped 
+2021-10-12 10:50:01.428292: importJob is started.
+2021-10-12 10:50:01.432413: importJob is stopped 
+2021-10-12 10:55:01.476600: importJob is started.
+2021-10-12 10:55:01.480174: importJob is stopped 
+2021-10-12 11:00:01.524872: importJob is started.
+2021-10-12 11:00:01.534008: importJob is stopped 
+2021-10-12 11:05:01.570669: importJob is started.
+2021-10-12 11:05:01.580061: importJob is running for: {"oij_id":"1","oij_user_id":"1","oij_import_entity":"district","oij_file_name":"district_data1634036662.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:04:22","oij_date_updated":"2021-10-12 11:04:22"}
+2021-10-12 11:05:01.954588: importJob is completed for: {"oij_id":"1","oij_user_id":"1","oij_import_entity":"district","oij_file_name":"district_data1634036662.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:04:22","oij_date_updated":"2021-10-12 11:04:22"}
+2021-10-12 11:05:01.954697: importJob is stopped 
+2021-10-12 11:10:02.005591: importJob is started.
+2021-10-12 11:10:02.011747: importJob is stopped 
+2021-10-12 11:15:01.061553: importJob is started.
+2021-10-12 11:15:01.067304: importJob is stopped 
+2021-10-12 11:20:01.246932: importJob is started.
+2021-10-12 11:20:01.250698: importJob is running for: {"oij_id":"2","oij_user_id":"1","oij_import_entity":"assembly","oij_file_name":"assembly_data1634037542.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:19:02","oij_date_updated":"2021-10-12 11:19:02"}
+2021-10-12 11:20:02.870676: importJob is completed for: {"oij_id":"2","oij_user_id":"1","oij_import_entity":"assembly","oij_file_name":"assembly_data1634037542.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:19:02","oij_date_updated":"2021-10-12 11:19:02"}
+2021-10-12 11:20:02.870767: importJob is stopped 
+2021-10-12 11:25:01.916211: importJob is started.
+2021-10-12 11:25:01.920510: importJob is running for: {"oij_id":"3","oij_user_id":"1","oij_import_entity":"cdblock","oij_file_name":"cdblock_data1634037618.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:20:18","oij_date_updated":"2021-10-12 11:20:18"}
+2021-10-12 11:25:05.128190: importJob is completed for: {"oij_id":"3","oij_user_id":"1","oij_import_entity":"cdblock","oij_file_name":"cdblock_data1634037618.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:20:18","oij_date_updated":"2021-10-12 11:20:18"}
+2021-10-12 11:25:05.128302: importJob is stopped 
+2021-10-12 11:30:01.163766: importJob is started.
+2021-10-12 11:30:01.169420: importJob is running for: {"oij_id":"4","oij_user_id":"1","oij_import_entity":"block","oij_file_name":"block_data1634037730.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:22:10","oij_date_updated":"2021-10-12 11:22:10"}
+2021-10-12 11:30:03.524041: importJob is completed for: {"oij_id":"4","oij_user_id":"1","oij_import_entity":"block","oij_file_name":"block_data1634037730.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:22:10","oij_date_updated":"2021-10-12 11:22:10"}
+2021-10-12 11:30:03.524171: importJob is stopped 
+2021-10-12 11:35:01.566327: importJob is started.
+2021-10-12 11:35:01.570277: importJob is running for: {"oij_id":"5","oij_user_id":"1","oij_import_entity":"cluster","oij_file_name":"cluster_data1634037827.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:23:47","oij_date_updated":"2021-10-12 11:23:47"}
+2021-10-12 11:35:14.742123: importJob is completed for: {"oij_id":"5","oij_user_id":"1","oij_import_entity":"cluster","oij_file_name":"cluster_data1634037827.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:23:47","oij_date_updated":"2021-10-12 11:23:47"}
+2021-10-12 11:35:14.742212: importJob is stopped 
+2021-10-12 11:40:01.811246: importJob is started.
+2021-10-12 11:40:01.816286: importJob is running for: {"oij_id":"6","oij_user_id":"1","oij_import_entity":"panchayat","oij_file_name":"panchayat_data1634037910.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:25:10","oij_date_updated":"2021-10-12 11:25:10"}
+2021-10-12 11:40:03.243718: importJob is completed for: {"oij_id":"6","oij_user_id":"1","oij_import_entity":"panchayat","oij_file_name":"panchayat_data1634037910.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:25:10","oij_date_updated":"2021-10-12 11:25:10"}
+2021-10-12 11:40:03.243826: importJob is stopped 
+2021-10-12 11:45:01.293986: importJob is started.
+2021-10-12 11:45:01.297539: importJob is running for: {"oij_id":"7","oij_user_id":"1","oij_import_entity":"village","oij_file_name":"village_data1634038371.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:32:51","oij_date_updated":"2021-10-12 11:32:51"}
+2021-10-12 11:45:55.300931: importJob is completed for: {"oij_id":"7","oij_user_id":"1","oij_import_entity":"village","oij_file_name":"village_data1634038371.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:32:51","oij_date_updated":"2021-10-12 11:32:51"}
+2021-10-12 11:45:55.301011: importJob is stopped 
+2021-10-12 11:50:01.366282: importJob is started.
+2021-10-12 11:50:01.371809: importJob is running for: {"oij_id":"8","oij_user_id":"1","oij_import_entity":"panchayat","oij_file_name":"panchayat_data1634039344.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:49:04","oij_date_updated":"2021-10-12 11:49:04"}
+2021-10-12 11:50:02.378410: importJob is completed for: {"oij_id":"8","oij_user_id":"1","oij_import_entity":"panchayat","oij_file_name":"panchayat_data1634039344.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 11:49:04","oij_date_updated":"2021-10-12 11:49:04"}
+2021-10-12 11:50:02.378512: importJob is stopped 
+2021-10-12 11:55:01.425042: importJob is started.
+2021-10-12 11:55:01.428720: importJob is stopped 
+2021-10-12 12:00:01.460176: importJob is started.
+2021-10-12 12:00:01.463585: importJob is stopped 
+2021-10-12 12:05:01.505484: importJob is started.
+2021-10-12 12:05:01.509272: importJob is stopped 
+2021-10-12 12:10:01.572125: importJob is started.
+2021-10-12 12:10:01.581198: importJob is running for: {"oij_id":"9","oij_user_id":"1","oij_import_entity":"panchayat","oij_file_name":"panchayat_data1634040386.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 12:06:26","oij_date_updated":"2021-10-12 12:06:26"}
+2021-10-12 12:10:32.464571: importJob is completed for: {"oij_id":"9","oij_user_id":"1","oij_import_entity":"panchayat","oij_file_name":"panchayat_data1634040386.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 12:06:26","oij_date_updated":"2021-10-12 12:06:26"}
+2021-10-12 12:10:32.464671: importJob is stopped 
+2021-10-12 12:15:01.512398: importJob is started.
+2021-10-12 12:15:01.530158: importJob is stopped 
+2021-10-12 12:20:01.105946: importJob is started.
+2021-10-12 12:20:01.109380: importJob is stopped 
+2021-10-12 12:25:01.133598: importJob is started.
+2021-10-12 12:25:01.137464: importJob is stopped 
+2021-10-12 12:30:01.158167: importJob is started.
+2021-10-12 12:30:01.164887: importJob is running for: {"oij_id":"10","oij_user_id":"1","oij_import_entity":"school","oij_file_name":"school_data1634041741.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 12:29:01","oij_date_updated":"2021-10-12 12:29:01"}
+2021-10-12 12:35:01.287520: importJob is started.
+2021-10-12 12:35:01.292091: importJob is stopped 
+2021-10-12 12:40:01.336757: importJob is started.
+2021-10-12 12:40:01.342724: importJob is stopped 
+2021-10-12 12:45:01.366752: importJob is started.
+2021-10-12 12:45:01.370386: importJob is stopped 
+2021-10-12 12:50:01.391319: importJob is started.
+2021-10-12 12:50:01.410972: importJob is stopped 
+2021-10-12 12:55:01.439442: importJob is started.
+2021-10-12 12:55:01.443287: importJob is running for: {"oij_id":"11","oij_user_id":"1","oij_import_entity":"school","oij_file_name":"school_data1634041754.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 12:29:14","oij_date_updated":"2021-10-12 12:29:14"}
+2021-10-12 13:00:01.863907: importJob is started.
+2021-10-12 13:00:01.883667: importJob is stopped 
+2021-10-12 13:05:01.922503: importJob is started.
+2021-10-12 13:05:01.942666: importJob is stopped 
+2021-10-12 13:10:01.994714: importJob is started.
+2021-10-12 13:10:01.998541: importJob is stopped 
+2021-10-12 13:15:01.051788: importJob is started.
+2021-10-12 13:15:01.073874: importJob is stopped 
+2021-10-12 13:20:01.583328: importJob is started.
+2021-10-12 13:20:01.587572: importJob is running for: {"oij_id":"12","oij_user_id":"1","oij_import_entity":"school","oij_file_name":"school_data1634042125.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 12:35:25","oij_date_updated":"2021-10-12 12:35:25"}
+2021-10-12 13:25:01.134517: importJob is started.
+2021-10-12 13:25:01.141911: importJob is stopped 
+2021-10-12 13:30:01.165016: importJob is started.
+2021-10-12 13:30:01.171306: importJob is stopped 
+2021-10-12 13:35:01.196222: importJob is started.
+2021-10-12 13:35:01.199803: importJob is stopped 
+2021-10-12 13:40:01.232826: importJob is started.
+2021-10-12 13:40:01.249755: importJob is stopped 
+2021-10-12 13:45:01.270704: importJob is started.
+2021-10-12 13:45:01.275502: importJob is running for: {"oij_id":"13","oij_user_id":"1","oij_import_entity":"school","oij_file_name":"school_data1634042135.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 12:35:35","oij_date_updated":"2021-10-12 12:35:35"}
+2021-10-12 13:50:01.771061: importJob is started.
+2021-10-12 13:50:01.867568: importJob is stopped 
+2021-10-12 13:55:01.902325: importJob is started.
+2021-10-12 13:55:01.907092: importJob is stopped 
+2021-10-12 14:00:01.951154: importJob is started.
+2021-10-12 14:00:01.962373: importJob is stopped 
+2021-10-12 14:05:01.989577: importJob is started.
+2021-10-12 14:05:02.018211: importJob is stopped 
+2021-10-12 14:10:01.063605: importJob is started.
+2021-10-12 14:10:01.067591: importJob is stopped 
+2021-10-12 14:15:01.090452: importJob is started.
+2021-10-12 14:15:01.094955: importJob is stopped 
+2021-10-12 14:20:02.553413: importJob is started.
+2021-10-12 14:20:02.557835: importJob is stopped 
+2021-10-12 14:25:01.599723: importJob is started.
+2021-10-12 14:25:01.604271: importJob is running for: {"oij_id":"14","oij_user_id":"1","oij_import_entity":"school","oij_file_name":"school_data1634048656.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 14:24:16","oij_date_updated":"2021-10-12 14:24:16"}
+2021-10-12 14:30:02.067070: importJob is started.
+2021-10-12 14:30:02.071178: importJob is stopped 
+2021-10-12 14:35:01.096105: importJob is started.
+2021-10-12 14:35:01.101584: importJob is stopped 
+2021-10-12 14:40:01.132193: importJob is started.
+2021-10-12 14:40:01.135395: importJob is stopped 
+2021-10-12 14:45:01.153993: importJob is started.
+2021-10-12 14:45:01.157158: importJob is stopped 
+2021-10-12 14:50:01.179895: importJob is started.
+2021-10-12 14:50:01.183301: importJob is stopped 
+2021-10-12 14:55:01.206448: importJob is started.
+2021-10-12 14:55:01.211650: importJob is stopped 
+2021-10-12 15:00:01.247496: importJob is started.
+2021-10-12 15:00:01.252316: importJob is running for: {"oij_id":"14","oij_user_id":"1","oij_import_entity":"school","oij_file_name":"school_data1634048656.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 14:24:16","oij_date_updated":"2021-10-12 14:56:15"}
+2021-10-12 15:40:01.805330: importJob is started.
+2021-10-12 15:40:01.947338: importJob is stopped 
+2021-10-12 16:00:01.983102: importJob is started.
+2021-10-12 16:00:02.000373: importJob is running for: {"oij_id":"15","oij_user_id":"1","oij_import_entity":"school","oij_file_name":"school_data1634048670.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 14:24:30","oij_date_updated":"2021-10-12 14:24:30"}
+2021-10-12 16:40:01.557631: importJob is started.
+2021-10-12 16:40:01.572394: importJob is stopped 
+2021-10-12 17:00:01.636377: importJob is started.
+2021-10-12 17:00:01.650364: importJob is running for: {"oij_id":"16","oij_user_id":"1","oij_import_entity":"school","oij_file_name":"school_data1634048682.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 14:24:42","oij_date_updated":"2021-10-12 14:24:42"}
+2021-10-12 17:40:01.936083: importJob is started.
+2021-10-12 17:40:01.962916: importJob is stopped 
+2021-10-12 18:00:02.028361: importJob is started.
+2021-10-12 18:00:02.038277: importJob is running for: {"oij_id":"17","oij_user_id":"1","oij_import_entity":"school","oij_file_name":"school_data1634048692.xlsx","oij_index":"1","oij_status":"1","oij_date_added":"2021-10-12 14:24:52","oij_date_updated":"2021-10-12 14:24:52"}
+2021-10-12 18:40:02.141530: importJob is started.
+2021-10-12 18:40:02.246478: importJob is stopped 
+2021-10-12 19:00:01.271645: importJob is started.
+2021-10-12 19:00:01.275451: importJob is stopped 
+2021-10-12 19:40:01.657096: importJob is started.
+2021-10-12 19:40:01.661284: importJob is stopped 
+2021-10-12 20:00:01.687155: importJob is started.
+2021-10-12 20:00:01.690975: importJob is stopped 
+2021-10-12 20:40:01.777300: importJob is started.
+2021-10-12 20:40:01.785591: importJob is stopped 
+2021-10-12 21:00:01.816711: importJob is started.
+2021-10-12 21:00:01.833085: importJob is stopped 
+2021-10-12 21:40:01.094596: importJob is started.
+2021-10-12 21:40:01.098456: importJob is stopped 
+2021-10-12 22:00:01.137163: importJob is started.
+2021-10-12 22:00:01.140129: importJob is stopped 
+2021-10-12 22:40:01.498370: importJob is started.
+2021-10-12 22:40:01.523389: importJob is stopped 
+2021-10-12 23:00:01.555357: importJob is started.
+2021-10-12 23:00:01.559803: importJob is stopped 
+2021-10-12 23:40:01.399699: importJob is started.
+2021-10-12 23:40:01.403201: importJob is stopped 

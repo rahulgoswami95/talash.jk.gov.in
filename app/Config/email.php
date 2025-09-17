@@ -45,12 +45,12 @@ class EmailConfig {
 
 	public $smtp = array(
 		'transport' => 'Smtp',
-		'from' => array('site@localhost' => 'My Site'),
-		'host' => 'localhost',
-		'port' => 25,
+		'from' => array('jktalaash@gmail.com' => 'TALAASH J&K'),
+		'host' => 'ssl://smtp.gmail.com',
+		'port' => 465,
 		'timeout' => 30,
-		'username' => 'user',
-		'password' => 'secret',
+		'username' => 'jktalaash@gmail.com',
+		'password' => 'Admin@123',
 		'client' => null,
 		'log' => false,
 		//'charset' => 'utf-8',

@@ -399,7 +399,7 @@ $(function () {
 
                 // Add legend
                 legend: {
-                    data:['Out of School Children']
+                    data:['Out-of-School Children']
                 },
 
                 // Enable drag recalculate
@@ -422,7 +422,7 @@ $(function () {
                 // Add series
                 series: [
                     {
-                        name: 'Out of School Children',
+                        name: 'Out-of-School Children',
                         type: 'bar',
                         stack: 'Total',
                         itemStyle: {
@@ -514,7 +514,7 @@ $(function () {
 
                 // Add legend
                 legend: {
-                    data:['Out of School Children']
+                    data:['Out-of-School Children']
                 },
 
                 // Enable drag recalculate
@@ -526,7 +526,7 @@ $(function () {
 					axisLabel: {
 						rotate: 15
 					},
-					data: ['Hindu', 'Islam', 'Christian', 'Jain']
+					data: ['Hindu', 'Islam', 'Christain', 'Jain', 'Sikh', 'Buddhism', 'Zoroastrianism', 'Others', 'Do not know']
                 }],
 
                 // Vertical axis
@@ -537,7 +537,7 @@ $(function () {
                 // Add series
                 series: [
                     {
-                        name: 'Out of School Children',
+                        name: 'Out-of-School Children',
                         type: 'bar',
                         stack: 'Total',
                         itemStyle: {
@@ -553,7 +553,7 @@ $(function () {
                                 }
                             }
                         },
-                        data:[320, 302, 130, 240]
+                        data:[320, 302, 50, 80, 100, 20, 10, 12, 22]
                     }
                 ]
                 
@@ -905,7 +905,7 @@ $(function () {
 
                 // Add legend
                 legend: {
-                    data:['Out of School Children']
+                    data:['Out-of-School Children']
                 },
 
                 // Enable drag recalculate
@@ -928,7 +928,7 @@ $(function () {
                 // Add series
                 series: [
                     {
-                        name: 'Out of School Children',
+                        name: 'Out-of-School Children',
                         type: 'bar',
                         stack: 'Total',
                         itemStyle: {

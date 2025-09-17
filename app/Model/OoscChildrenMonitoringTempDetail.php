@@ -103,11 +103,11 @@ class OoscChildrenMonitoringTempDetail extends AppModel {
                     }
                     //BOC neeraj.kumar@velsof.com 4-Feb-2020, Added changes to saved district and block id by survey id
                     if(isset($children_detail['OoscHouseholdTempDetails']['ohd_district_id']) && !empty($children_detail['OoscHouseholdTempDetails']['ohd_district_id'])){                                                
-                        $data['OoscChildrenMonitoringTempDetail']['ocmd_district_id'] = (int) $children_detail['OoscHouseholdTempDetails']['ohd_district_id'];
+                        $data['OoscChildrenMonitoringTempDetail']['ocmd_district_id'] = $children_detail['OoscHouseholdTempDetails']['ohd_district_id'];
                     }
                     //Block Id
                     if(isset($children_detail['OoscHouseholdTempDetails']['ohd_block_id']) && !empty($children_detail['OoscHouseholdTempDetails']['ohd_block_id'])){                                                
-                        $data['OoscChildrenMonitoringTempDetail']['ocmd_block_id'] = (int) $children_detail['OoscHouseholdTempDetails']['ohd_block_id'];
+                        $data['OoscChildrenMonitoringTempDetail']['ocmd_block_id'] = $children_detail['OoscHouseholdTempDetails']['ohd_block_id'];
                     }
                 }
                 //EOC

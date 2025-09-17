@@ -4274,7 +4274,8 @@ select[multiple].input-group-sm > .input-group-btn > .btn {
 .navbar-brand {
   float: left;
   padding: 13px 20px;
-  font-size: 14px;
+  font-size: 30px;
+  font-weight: bold;
   line-height: 20px;
   height: 46px;
 }

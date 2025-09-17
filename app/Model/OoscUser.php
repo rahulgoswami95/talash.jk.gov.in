@@ -136,17 +136,17 @@ class OoscUser extends AppModel {
     /*
      * Function to get users list for Quick Excel Export
      */
-
+    
     public function getAllforQuickExport($filterOptions = array(), $limit) {
         if (isset($limit) && is_numeric($limit) != '') {
             return $this->find("all", array("conditions" => $filterOptions, "order" => array("ou_id desc"), "limit" => $limit));
         }
     }
-
+    
     /*
      * Function to get users list for Full Excel Export
      */
-
+    
     public function getAllforExport($filterOptions = array(), $offset, $limit) {
         if (isset($offset) && isset($limit) && is_numeric($offset) != '' && is_numeric($limit) != '') {
             return $this->find("all", array("conditions" => $filterOptions, "order" => array("ou_id desc"), "limit" => $limit, "offset" => $offset));
@@ -216,7 +216,7 @@ class OoscUser extends AppModel {
         if(!empty($id) && !empty($dise_code)) {
             $return_result = $this->updateAll(
                 array(
-                    "ou_user_name" => $dise_code,
+                    "ou_user_name" => "'".$dise_code."'",
                 ),
                 array(
                     "ou_id" => (int) $id,
@@ -245,10 +245,39 @@ class OoscUser extends AppModel {
      * PM ID: 119820
      * CHANGES: FIRST WRITE-UP
      * -------------------------------------------------------------------------
+     * Changes done by Arihant Jain on 21-Jan-2021 to handle the multiple users for one school
+     * -------------------------------------------------------------------------
       ///////////////////////////////////////////////////////////////////////////
      */
-    public function getSchoolDetailsBySurveyorId($user_id = ''){
+    public function getSchoolDetailsBySurveyorId($user_id = '', $not_include_user_type = 0){
         $return_result = array();
+        if($not_include_user_type == 1){
+            if(!empty($user_id)) {
+                $return_result = $this->find('all', array(
+                    'fields' => array(
+                        'OoscDiseCode.odc_dise_code',
+                        'OoscDiseCode.odc_school_name',
+                    ),
+                    'joins' => array(
+                        //array(
+                        //    'table' => 'oosc_user_areas',
+                        //    'type' => 'inner',
+                        //    'alias' => 'OoscUserArea',
+                        //    'conditions' => array('OoscUserArea.oua_user_id = OoscUser.ou_id')
+                        //),
+                        array(
+                            'table' => 'oosc_dise_codes',
+                            'type' => 'inner',
+                            'alias' => 'OoscDiseCode',
+                            'conditions' => array('OoscDiseCode.odc_id = OoscUserArea.oua_dise_code_id')
+                        )
+                    ),
+                    'conditions' => array(
+                        'OoscUser.ou_id' => $user_id
+                    )
+                ));
+            }
+        }else{
         if(!empty($user_id)) {
             $return_result = $this->find('all', array(
                 'fields' => array(
@@ -256,11 +285,17 @@ class OoscUser extends AppModel {
                     'OoscDiseCode.odc_school_name',
                 ),
                 'joins' => array(
+                    //array(
+                    //    'table' => 'oosc_user_areas',
+                    //    'type' => 'inner',
+                    //    'alias' => 'OoscUserArea',
+                    //    'conditions' => array('OoscUserArea.oua_user_id = OoscUser.ou_id')
+                    //),
                     array(
                         'table' => 'oosc_dise_codes',
                         'type' => 'inner',
                         'alias' => 'OoscDiseCode',
-                        'conditions' => array('OoscUser.ou_user_name = OoscDiseCode.odc_dise_code')
+                        'conditions' => array('OoscDiseCode.odc_id = OoscUserArea.oua_dise_code_id')
                     )
                 ),
                 'conditions' => array(
@@ -268,6 +303,7 @@ class OoscUser extends AppModel {
                     'OoscUser.ou_id' => $user_id
                 )
             ));
+            }
         }
         return $return_result;
     }
@@ -297,6 +333,11 @@ class OoscUser extends AppModel {
       ///////////////////////////////////////////////////////////////////////////
      */
     public function updateHouseholdApproxCount($user_id = '', $household_approx_count = ''){
+        //This code has been added to unbind the belongsto relation in query while updating the record/column in the model table only. This is simply removing the unwanted joins here in this update query. Added by Arihant Jain on 07-Dec-2021 (PM iD: 126295)
+        $this->unbindModel(array(
+                'belongsTo' => array_keys($this->belongsTo),
+        ), true);
+        //End of Code - added by Arihant Jain on 07-Dec-2021
         $return_result = '';
         if(!empty($user_id) && !empty($household_approx_count)) {
             $return_result = $this->updateAll(
@@ -314,4 +355,25 @@ class OoscUser extends AppModel {
      * Function Name: updateHouseholdApproxCount
      * PM ID:
      */
+    
+    /*
+     *  Function to get user details by reset password token  
+     */
+    public function getUserByResetPasswordToken($reset_password_token){
+        if(isset($reset_password_token) && !empty($reset_password_token)){
+            return $this->find('first',array('conditions'=>array('ou_reset_password_token' => $reset_password_token)));
+        }
+    }
+    
+    /*
+     * Function to validate user old password
+     * Arihant Jain on 01-Oct-2021
+     * PMS Id: 124804
+     */
+    public function validateOldPassword($userid, $password) {
+        if (isset($userid) && !empty($userid) && isset($password) && !empty($password)) {
+            return $this->find('count', array('conditions' => array('ou_id' => $userid, 'ou_password' => $password)));
+        }
+    }
+    
 }

@@ -1,5 +1,5 @@
-<div class="row">
-    <div class="col-sm-12 col-md-8 col-md-offset-2">
+<div class="row"> 
+    <div class="col-sm-12 col-md-8 col-md-offset-2 min-height-400">
         <div class="panel panel-flat">
             <div class="panel-body">
                 <?php
@@ -15,7 +15,9 @@
                         <div class="form-group">
                             <label>User<span class="text-danger"> *</span></label>
 			    <?php //Called function validate the school so that school can not assign to multiple surveyor.?>
-                            <select class="form-control select" name="data[OoscUser][user]" id="user" data-rule-mandatory=true onchange="validate_school()">
+                            <?php //To remove the validation to assign the multiple surveyor to one school (Arihant Jain - 08-Feb-2020) ?>
+                            <!--<select class="form-control select" name="data[OoscUser][user]" id="user" data-rule-mandatory=true onchange="validate_school()">-->
+                            <select class="form-control select" name="data[OoscUser][user]" id="user" data-rule-mandatory=true>
                                 <option value="<?php echo $userInfo['OoscUser']['ou_id']; ?>" selected="selected"><?php echo $userInfo['OoscUser']['ou_user_first_name'] . ' ' . $userInfo['OoscUser']['ou_user_last_name'] . '('.$userInfo['OoscUser']['ou_user_unique_code'].') - ' . $userInfo['OoscUserType']['out_user_type']; ?></option>
                             </select>
                         </div>
@@ -48,17 +50,31 @@
                         foreach($district_details as $district_detail){
                               $district_options[$district_detail['OoscDistrict']['od_id']] = $district_detail['OoscDistrict']['od_district_name'];
                         }
-                    }?>
+                    }
+                    //District Disable attribute.
+                    $disable_district_id_array = array();
+                    if(isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                        //Enabling the district except for the admin and state level users.
+                        if(in_array($user_type_id, array('3', '4', '5', '6', '7', '8'))) {
+                            foreach($district_options as $id => $value) {
+                                if($id != $userAreaDetails[0]['OoscUserArea']['oua_district_id']) {
+                                    $disable_district_id_array[] =  $id;
+                                }
+                            }
+                        }
+                    }
+                    ?>
                     <?php
                     echo $this->Form->input('district_id', 
                             array(
                                 'options' => $district_options, 
                                 'class' => 'form-control select', 
-                                'id' => 'district', 
+                                'id' => 'district',
+                                'disabled' => $disable_district_id_array,
                                 'label' => 'District <span class="text-danger"> *</span>', 
                                 'data-rule-mandatory' => 'true',
                                 'div' => array('class' => 'form-group col-md-6'), 
-                                'value'=> isset($user_area_details['OoscUserArea']['oua_district_id']) ? $user_area_details['OoscUserArea']['oua_district_id'] : '',
+                                'value'=> isset($user_area_details['OoscUserArea']['oua_district_id']) ? $user_area_details['OoscUserArea']['oua_district_id'] : (isset($userAreaDetails[0]['OoscUserArea']['oua_district_id']) ? $userAreaDetails[0]['OoscUserArea']['oua_district_id']: ''),
                                 'onchange' =>'get_blocks(\''.$this->Html->url(array("controller" => "systems", "action" => "getBlocks")).'\', this.value, \'block\',false,false,\'\')',
                                 'empty' => 'Select District'
                             )
@@ -75,82 +91,49 @@
                                 $block_options[$block_detail['OoscBlock']['ob_id']] = $block_detail['OoscBlock']['ob_block_name'];
                             }
                         }
+                        //Block Disable attribute for all except the district officer.
+                        $disable_block_id_array = array();
+                        if(isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                            //Enabling the block except for the admin, state and District level users.
+                            if(in_array($user_type_id, array('4', '5', '6', '7', '8'))) {
+                                foreach($block_options as $id => $value) {
+                                    if($id != $userAreaDetails[0]['OoscUserArea']['oua_block_id']) {
+                                        $disable_block_id_array[] =  $id;
+                                    }
+                                }
+                            }
+                        }
                         //Block Disable attribute for all excet the district officer.
                         $disable_block = 'false';
                         if(isset($userInfo) && $userInfo['OoscUser']['ou_user_type_id'] == '3') {
                             $disable_block = 'true';
                         }
-                        echo $this->Form->input(
-                                'block', array('options' => $block_options, 'id' => 'block', 'class' => 'form-control select', 'label' => 'Block<span class="text-danger"> *</span>', 'div' => array('class' => 'form-group'), 'data-rule-mandatory' => 'true', 'value' => isset($user_area_details['OoscUserArea']['oua_block_id']) ? $user_area_details['OoscUserArea']['oua_block_id'] : '',
-                                'disabled' => $disable_block,
-                                'onchange' =>'get_clusters(\''.$this->Html->url(array("controller" => "systems", "action" => "getClusters")).'\', this.value, \'cluster\',false,false,\'\')', 'empty' => 'Select Block'
-                                )
-                        );
+                        if($disable_block == 'true'){
+                            echo $this->Form->input(
+                                    'block', array('options' => $block_options, 'id' => 'block', 'class' => 'form-control select', 'label' => 'Zone<span class="text-danger"> *</span>', 'div' => array('class' => 'form-group'), 'data-rule-mandatory' => 'true', 'value' => isset($user_area_details['OoscUserArea']['oua_block_id']) ? $user_area_details['OoscUserArea']['oua_block_id'] : '',
+                                    'disabled' => $disable_block,
+                                    'onchange' =>'get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\',false, false,\'\')', 'empty' => 'Select Zone'
+                                    )
+                            );
+                        }else{
+                            echo $this->Form->input(
+                                    'block', array('options' => $block_options, 
+                                    'id' => 'block', 
+                                    'class' => 'form-control select', 
+                                    'label' => 'Zone<span class="text-danger"> *</span>', 
+                                    'div' => array('class' => 'form-group'), 
+                                    'data-rule-mandatory' => 'true', 
+                                    'value' => isset($user_area_details['OoscUserArea']['oua_block_id']) ? $user_area_details['OoscUserArea']['oua_block_id'] : (isset($userAreaDetails[0]['OoscUserArea']['oua_block_id'])? $userAreaDetails[0]['OoscUserArea']['oua_block_id']: ''),
+                                    'disabled' => $disable_block_id_array,
+                                    'onchange' =>'get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\',false, false,\'\')', 'empty' => 'Select Zone'
+                                    )
+                            );
+                        }
+                        
                         ?>
                         <?php
                         if (isset($block_name_error) && !empty($block_name_error)) { ?>
-                                    <label id="block_name-error" class="validation-error-label" for="block_name"><?php echo $block_name_error; ?></label>
-                            <?php  
-                            }
-                            ?>
-                    </div>
-                </div>
-                <!-- .row Ends Here -->
-                <!--- row Begins Here -->
-                <div class="row">
-                    <div class="form-group col-md-6">
-                    <?php
-                    // Clusters
-                    $cluster_options = array();
-                    if (isset($cluster_details) && !empty($cluster_details)) {
-                        foreach ($cluster_details as $cluster_detail) {
-                            $cluster_options[$cluster_detail['OoscCluster']['oc_id']] = $cluster_detail['OoscCluster']['oc_cluster_name'];
-                        }
-                    }
-                    $disable_cluster = 'false';
-                    if(isset($userInfo) && in_array($userInfo['OoscUser']['ou_user_type_id'], array('3', '4'))) {
-                        $disable_cluster = 'true';
-                    }
-                    echo $this->Form->input(
-                            'cluster', array('options' => $cluster_options, 'id' => 'cluster', 'class' => 'form-control select', 'label' => 'Cluster<span class="text-danger"> *</span>', 'div' => array('class' => 'form-group'), 'value' => isset($user_area_details['OoscUserArea']['oua_cluster_id']) ? $user_area_details['OoscUserArea']['oua_cluster_id'] : '',
-                                'data-rule-mandatory' => 'true',
-                                'disabled' => $disable_cluster,
-                                'onchange' =>'get_panchayats_by_cluster(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByCluster")).'\', this.value, \'panchayat\', false, false, \'\', 0)', 'empty' => 'Select Cluster'
-                            )
-                    );
-                    ?>
-                    <?php
-                    if (isset($cluster_name_error) && !empty($cluster_name_error)) { ?>
-                                <label id="cluster_name-error" class="validation-error-label" for="cluster_name"><?php echo $cluster_name_error; ?></label>
-                        <?php  
-                        }
-                        ?>
-                    </div>
-                    <div class="form-group col-md-6">
-                    <?php
-                    // Panchayat
-                    $panchayat_options = array();
-                    if (isset($panchayat_details) && !empty($panchayat_details)) {
-                        foreach ($panchayat_details as $panchayat_detail) {
-                            $panchayat_options[$panchayat_detail['OoscPanchayat']['op_id']] = $panchayat_detail['OoscPanchayat']['op_panchayat_name'];
-                        }
-                    }
-                    $disable_panchayat = 'false';
-                    if(isset($userInfo) && in_array($userInfo['OoscUser']['ou_user_type_id'], array('3', '4', '5', '6'))) {
-                        $disable_panchayat = 'true';
-                    }
-                    echo $this->Form->input(
-                            'panchayat', array('options' => $panchayat_options, 'id' => 'panchayat', 'class' => 'form-control select', 'label' => 'Panchayat<span class="text-danger"> *</span>', 'div' => array('class' => 'form-group'), 'value' => isset($user_area_details['OoscUserArea']['oua_panchayat_id']) ? $user_area_details['OoscUserArea']['oua_panchayat_id'] : '',
-                                'data-rule-mandatory' => 'true',
-                                'onchange' =>'get_villages_by_panchayat(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByPanchayat")).'\', this.value, \'village\', false, false, \'\', 0)',
-                                'empty' => 'Select Panchayat',
-                                'disabled' => $disable_panchayat,
-                            )
-                    );
-                    ?>
-                    <?php
-                    if (isset($panchayat_name_error) && !empty($panchayat_name_error)) { ?>
-                                <label id="panchayat_name-error" class="validation-error-label" for="panchayat_name"><?php echo $panchayat_name_error; ?></label>
+                                <label id="block_name-error" class="validation-error-label" for="block_name"><?php echo $block_name_error; ?></label>
                         <?php  
                         }
                         ?>
@@ -159,6 +142,7 @@
                 <!-- .row Ends Here -->
                 <!--- row Begins Here -->
                 <div class="row">
+                    
                     <div class="form-group col-md-6">
                     <?php
                     // Villages
@@ -168,52 +152,58 @@
                             $village_options[$village_detail['OoscVillage']['ov_id']] = $village_detail['OoscVillage']['ov_village_name'];
                         }
                     }
+                    //Village Disable attribute for all except the planning and surveyor user
+                    $disable_village_id_array = array();
+                    if (isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                        //Enabling the village except for the admin, state, district, block and monitoring level users.
+                        if (in_array($user_type_id, array( '7', '8'))) {
+                            foreach ($village_options as $id => $value) {
+                                if ($id != $userAreaDetails[0]['OoscUserArea']['oua_village_id']) {
+                                    $disable_village_id_array[] = $id;
+                                }
+                            }
+                        }
+                    }
                     $disable_village = 'false';
                     if(isset($userInfo) && in_array($userInfo['OoscUser']['ou_user_type_id'], array('3', '4', '5', '6'))) {
                         $disable_village = 'true';
                     }
-                    echo $this->Form->input(
-                            'village', array('options' => $village_options, 'id' => 'village', 'class' => 'form-control select', 'label' => 'Village<span class="text-danger"> *</span>', 'div' => array('class' => 'form-group'), 'data-rule-mandatory' => 'true', 'value' => isset($user_area_details['OoscUserArea']['oua_village_id']) ? $user_area_details['OoscUserArea']['oua_village_id'] : '',
-                                'onchange' =>'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,false,\'\'),get_schools_by_village(\''.$this->Html->url(array("controller" => "systems", "action" => "getSchoolsByVillage")).'\', this.value, \'school\',false,false,\'\')',
-                                'empty' => 'Select Village',
-                                'disabled' => $disable_village,
-                            )
-                    );
+                    
+                    if($disable_village == 'true'){
+                        echo $this->Form->input(
+                                'village', array('options' => $village_options, 'id' => 'village', 'class' => 'form-control select', 'label' => 'Village/Ward<span class="text-danger"> *</span>   <i style="font-size:11px;font-color:gray;">(This is to get the School List)</i>', 'div' => array('class' => 'form-group'), 'data-rule-mandatory' => 'true', 'value' => isset($user_area_details['OoscUserArea']['oua_village_id']) ? $user_area_details['OoscUserArea']['oua_village_id'] : '',
+                                    'onchange' =>'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,false,\'\'),get_schools_by_village(\''.$this->Html->url(array("controller" => "systems", "action" => "getSchoolsByVillage")).'\', this.value, \'school\',false,false,\'\')',
+                                    'empty' => 'Select Village/Ward',
+                                    'disabled' => $disable_village,
+                                )
+                        );
+                    }else{
+                        echo $this->Form->input(
+                                'village', 
+                                array(
+                                    'options' => $village_options,
+                                    'id' => 'village',
+                                    'class' => 'form-control select',
+                                    'label' => 'Village/Ward<span class="text-danger"> *</span>   <i style="font-size:11px;font-color:gray;">(This is to get the School List)</i>',
+                                    'div' => array('class' => 'form-group'),
+                                    'data-rule-mandatory' => 'true',
+                                    'value' => isset($user_area_details['OoscUserArea']['oua_village_id']) ? $user_area_details['OoscUserArea']['oua_village_id'] : (isset($userAreaDetails[0]['OoscUserArea']['oua_village_id'])? $userAreaDetails[0]['OoscUserArea']['oua_village_id']: ''),
+                                    'onchange' =>'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,false,\'\'),get_schools_by_village(\''.$this->Html->url(array("controller" => "systems", "action" => "getSchoolsByVillage")).'\', this.value, \'school\',false,false,\'\')',
+                                    'empty' => 'Select Village/Ward',
+                                    'disabled' => $disable_village_id_array,
+                                )
+                        );
+                    }
+                        
                     ?>
                     <?php
                     if (isset($village_name_error) && !empty($village_name_error)) { ?>
-                                <label id="village_name-error" class="validation-error-label" for="village_name"><?php echo $village_name_error; ?></label>
-                        <?php  
-                        }
-                        ?>
-                    </div>
-                    <div class="form-group col-md-6">
-                    <?php
-                    // Habitations
-                    $habitation_options = array();
-                    if (isset($habitation_details) && !empty($habitation_details)) {
-                        foreach ($habitation_details as $habitation_detail) {
-                            $habitation_options[$habitation_detail['OoscHabitation']['oh_id']] = $habitation_detail['OoscHabitation']['oh_habitation_name'];
-                        }
+                            <label id="village_name-error" class="validation-error-label" for="village_name"><?php echo $village_name_error; ?></label>
+                    <?php  
                     }
-                    $disable_habitation = 'false';
-                    if(isset($userInfo) && in_array($userInfo['OoscUser']['ou_user_type_id'], array('3', '4', '5', '6'))) {
-                        $disable_habitation = 'true';
-                    }
-                    echo $this->Form->input(
-                            'habitation', array('options' => $habitation_options, 'id' => 'habitation', 'class' => 'form-control select', 'label' => 'Tola<span class="text-danger"> *</span>', 'div' => array('class' => 'form-group'), 'data-rule-mandatory' => 'true', 'value' => isset($user_area_details['OoscUserArea']['oua_habitation_id']) ? $user_area_details['OoscUserArea']['oua_habitation_id'] : '',
-                            'empty' => 'Select Tola',
-                            'disabled' => $disable_habitation,
-                            )
-                    );
                     ?>
-                    <?php
-                    if (isset($habitation_name_error) && !empty($habitation_name_error)) { ?>
-                                <label id="habitation_name-error" class="validation-error-label" for="habitation_name"><?php echo $habitation_name_error; ?></label>
-                        <?php  
-                        }
-                        ?>
                     </div>
+                    
                     <div class="form-group school-div col-md-6">
                     <?php
                     // School
@@ -238,7 +228,7 @@
                                 'value' => isset($user_area_details['OoscUserArea']['oua_dise_code_id']) ? $user_area_details['OoscUserArea']['oua_dise_code_id'] : '', 
                                 'disabled' => $disable_school,
                                 'empty' => 'Select School',
-                                'onchange' => 'validate_school()',
+                                //'onchange' => 'validate_school()',//To remove the validation to assign the multiple surveyor to one school (Arihant Jain - 08-Feb-2020)
                             )
                     );
                     ?>
@@ -254,7 +244,9 @@
 
                 <?php
                 echo $this->Form->submit(
-                        'Submit', array('div' => array('class' => 'form-group text-center mt-lg'), 'class' => 'btn btn-primary', 'onclick' => 'return validate_school()')
+                        //To remove the validation to assign the multiple surveyor to one school (Arihant Jain - 08-Feb-2020)
+                        //'Submit', array('div' => array('class' => 'form-group text-center mt-lg'), 'class' => 'btn btn-primary', 'onclick' => 'return validate_school()')
+                        'Submit', array('div' => array('class' => 'form-group text-center mt-lg'), 'class' => 'btn btn-primary')
                 );
                 echo $this->Form->end();
                 ?>
@@ -299,6 +291,7 @@
                 is_surveyor = true;
                 user_id = $('#user').select2('data')[0].id;
             }
+            
             //Checking for validation if dound surevyor user and school has selected
             if(dise_code_id && is_surveyor && user_id) {
                 $(".validation-error-label").remove();//removing all old validation error message.

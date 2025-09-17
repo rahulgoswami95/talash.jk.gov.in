@@ -677,6 +677,20 @@ class OoscUserArea extends AppModel {
     }
     
     /**
+     * Function to check user area existence by user id only
+     */
+    public function checkUserAreaExistOnlyByUserId($user_id) {
+        if (isset($user_id) && !empty($user_id)) {
+            return $this->find("first", array(
+                    'conditions' => array(
+                        'oua_user_id' => (int) $user_id
+                    )
+                )
+            );
+        }
+    }
+    
+    /**
      * Function to update User Areas mapping
      */
     public function updateUserAreaDetails($user_area_id, $user_id, $district, $block = '', $cluster = '', $panchayat = '', $village = '', $habitation = '', $school = '') {
@@ -692,7 +706,7 @@ class OoscUserArea extends AppModel {
                 'oua_village_id' => isset($village) && !empty($village) ? $village : NULL,
                 'oua_habitation_id' => isset($habitation) && !empty($habitation) ? $habitation : NULL,
                 //Made changes to save the school. By Akash Roshan On 17-November-2020 PM ID: 119820
-                'oua_dise_code_id' => isset($school) && !empty($school) ? $school : '',
+                'oua_dise_code_id' => isset($school) && !empty($school) ? $school : 0,
                 'oua_date_added' => date("Y-m-d H:i:s")
             );
             
@@ -719,7 +733,7 @@ class OoscUserArea extends AppModel {
                 'oua_village_id' => isset($village) && !empty($village) ? $village : NULL,
                 'oua_habitation_id' => isset($habitation) && !empty($habitation) ? $habitation : NULL,
                 //Made changes to save the school. By Akash Roshan On 17-November-2020 PM ID: 119820
-                'oua_dise_code_id' => isset($school) && !empty($school) ? $school : '',
+                'oua_dise_code_id' => isset($school) && !empty($school) ? $school : 0,
                 'oua_date_added' => date("Y-m-d H:i:s")
             );
             
@@ -811,9 +825,15 @@ class OoscUserArea extends AppModel {
                     'type' => 'left',
                     'alias' => 'OoscHabitation',
                     'conditions' => array('OoscHabitation.oh_id = OoscUserArea.oua_habitation_id')
+                ),
+                array(
+                    'table' => 'oosc_dise_codes',
+                    'type' => 'left',
+                    'alias' => 'OoscDiseCode',
+                    'conditions' => array('OoscDiseCode.odc_id = OoscUserArea.oua_dise_code_id')
                 )
             );
-            $fields = array('OoscUser.ou_user_first_name, OoscUser.ou_user_last_name, OoscUserArea.*, OoscDistrict.od_district_name, OoscBlock.ob_block_name, OoscCluster.oc_cluster_name, OoscPanchayat.op_panchayat_name, OoscVillage.ov_village_name, OoscHabitation.oh_habitation_name');
+            $fields = array('OoscUser.ou_user_first_name, OoscUser.ou_user_last_name, OoscUserArea.*, OoscDistrict.od_district_name, OoscBlock.ob_block_name, OoscCluster.oc_cluster_name, OoscPanchayat.op_panchayat_name, OoscVillage.ov_village_name, OoscHabitation.oh_habitation_name', 'OoscDiseCode.odc_school_name', 'OoscDiseCode.odc_dise_code');
             return $this->find("all", array("conditions" => $filterOptions, 'joins' => $joins, 'fields' => $fields, "order" => array("oua_id desc"), "limit" => $limit));
         }
     }
@@ -866,9 +886,15 @@ class OoscUserArea extends AppModel {
                     'type' => 'left',
                     'alias' => 'OoscHabitation',
                     'conditions' => array('OoscHabitation.oh_id = OoscUserArea.oua_habitation_id')
+                ),
+                array(
+                    'table' => 'oosc_dise_codes',
+                    'type' => 'left',
+                    'alias' => 'OoscDiseCode',
+                    'conditions' => array('OoscDiseCode.odc_id = OoscUserArea.oua_dise_code_id')
                 )
             );
-            $fields = array('OoscUser.ou_user_first_name, OoscUser.ou_user_last_name, OoscUserArea.*, OoscDistrict.od_district_name, OoscBlock.ob_block_name, OoscCluster.oc_cluster_name, OoscPanchayat.op_panchayat_name, OoscVillage.ov_village_name, OoscHabitation.oh_habitation_name');
+            $fields = array('OoscUser.ou_user_first_name, OoscUser.ou_user_last_name, OoscUserArea.*, OoscDistrict.od_district_name, OoscBlock.ob_block_name, OoscCluster.oc_cluster_name, OoscPanchayat.op_panchayat_name, OoscVillage.ov_village_name, OoscHabitation.oh_habitation_name', 'OoscDiseCode.odc_school_name', 'OoscDiseCode.odc_dise_code');
             return $this->find("all", array("conditions" => $filterOptions, 'joins' => $joins, 'fields' => $fields, "order" => array("oua_id desc"), "limit" => $limit, "offset" => $offset));
         }
     }

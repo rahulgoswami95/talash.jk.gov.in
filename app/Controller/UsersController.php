@@ -1,20 +1,32 @@
 <?php
 class UsersController extends AppController {
 
-    public $uses = array('OoscUser', 'OoscUserType', 'OoscUserArea', 'OoscUserPermission', 'OoscAccessPermission', 'OoscExportJob', 'OoscDistrict', 'OoscBlock', 'OoscCluster', 'OoscVillage', 'OoscHabitation', 'OoscPanchayat', 'OoscDiseCode');
+    public $uses = array('OoscUser', 'OoscUserType', 'OoscUserArea', 'OoscUserPermission', 'OoscAccessPermission', 'OoscExportJob', 'OoscDistrict', 'OoscBlock', 'OoscCluster', 'OoscVillage', 'OoscHabitation', 'OoscPanchayat', 'OoscDiseCode', 'Attempt', 'MyCakeSession');
 
+    //Added the Security Component to add the CSRF Token in the request (Added by Arihant Jain on 15-Sep-2021 PM ID: 124581)
+    //public $components = array('Security');
+    public $components = array( 'Security', 'Attempt');
+    
+    //Added to limit the wrong login attempt count as suggested in Security Audit (Added by Arihant Jain on 16-Sep-2021 PM ID: 124581)
+    public $loginAttemptLimit = 5;
+    public $loginAttemptDuration = '+1 hour';
+    
     /*
      * Function to work just after controller calls
      */
-
+    
     public function beforeFilter() {
         parent::beforeFilter();
+        $this->Auth->allow('resetPassword', 'forgetPassword');
+        //functions which are preverted from the CSRF token check (Added by Arihant Jain on 18-Sep-2021 PM ID: 124581)
+        //added new function 'editPermissions' to prevent csrf check. By Saurav Choudhary on 04-Jan-2022.
+        $this->Security->unlockedActions = array('resetPassword', 'forgetPassword', 'addUser', 'addUserArea', 'login', 'logout', 'changePassword', 'uploadProfilePhoto',  'userTypeList', 'lists', 'userAreasLists', 'status', 'scheduleExport', 'export', 'excelExportStatus', 'users_on_search_term', 'schoolAllocatedOtherSurveyor', 'editPermissions');
     }
-
+    
     public function index() {
 	$this->redirect($this->Auth->redirectUrl());
     }
-	
+    
     /*
      * Function to user login
      */
@@ -22,66 +34,102 @@ class UsersController extends AppController {
         $this->layout = "login_layout";
         //Check if user is already logged in
         
-        if ($this->Auth->user()) {
-            $this->redirect($this->Auth->redirectUrl());
-        }
-        // Variable to check status of enabled users and enabled company for that users
-        $validated = false;
-        // To check request data by post
-        if ($this->request->is('post')) {
-            // Get Enabled users only 
-            $users = $this->OoscUser->getUserByUserName($this->request->data['OoscUser']['ou_user_name']);
-            if (isset($users) && !empty($users)) {
-                if (!$validated) {
-                    // Check status of users if enabled then only check for company enabled
-                    if ($users['OoscUser']['ou_status'] == true) {
-                        $validated = true;
-                    } else {
-                        // Get Error message from database
-                        $this->_flash($this->Message->getMessage("1028", false), "danger", false);
-                        // To Persitent the Username and Password with new entered value
-                        if (!empty($this->request->data["remember"]) && $this->request->data["remember"] != NULL) {
-                            //Set cookie for 1 year
-                            setcookie("member_login", $this->request->data["OoscUser"]["ou_user_name"], time() + (365 * 24 * 60 * 60));
-                        } else {
-                            if (isset($_COOKIE["member_login"])) {
-                                setcookie("member_login", "", time() - 3600);
-                            }
-                        }
-                    }
-                }
-            } else {
-                // Get Error message from database
-                $this->_flash($this->Message->getMessage("1028", false), "danger", false);
-            }
+        //BOC: Made changes to limit the wrong login attempt count as suggested in Security Audit (Added by Arihant Jain on 16-Sep-2021 PM ID: 124581)
+        // check for repeated login attempts
+        if ($this->Attempt->limit('login', $this->loginAttemptLimit)) {
             
-            if ($validated) {
-                if ($this->Auth->login()) {
-                    // Set user type in session variable 
-                    $this->Session->write('user_type', $this->Auth->user('OoscUserType')['out_id']);
-                    // Set User first name in variable
-                    $this->Session->write('user_first_name', $this->Auth->user('ou_user_first_name'));
-                    $this->Session->write('user_last_name', $this->Auth->user('ou_user_last_name'));
-                    if (!empty($this->request->data["remember"]) && $this->request->data["remember"] != NULL) {
-                        //Set cookie for 1 year
-                        setcookie("member_login", $this->request->data["OoscUser"]["ou_user_name"], time() + (365 * 24 * 60 * 60));
-                    } else {
-                        if (isset($_COOKIE["member_login"])) {
-                            setcookie("member_login", "", time() - 3600);
+            if ($this->Auth->user()) {
+                $this->redirect($this->Auth->redirectUrl());
+            }
+            // Variable to check status of enabled users and enabled company for that users
+            $validated = false;
+            // To check request data by post
+            if ($this->request->is('post')) {
+                // Get Enabled users only 
+                $users = $this->OoscUser->getUserByUserName($this->request->data['OoscUser']['ou_user_name']);
+                if (isset($users) && !empty($users)) {
+                    if (!$validated) {
+                        // Check status of users if enabled then only check for company enabled
+                        if ($users['OoscUser']['ou_status'] == true) {
+                            $validated = true;
+                        } else {
+                            //Made changes to limit the wrong login attempt count as suggested in Security Audit (Added by Arihant Jain on 16-Sep-2021 PM ID: 124581)
+                            $this->Attempt->fail('login', $this->loginAttemptDuration);
+                            
+                            // Get Error message from database
+                            $this->_flash($this->Message->getMessage("1028", false), "danger", false);
+                            
+                            //BOC: Commented to remove remember me functionality from the login page (Added by Arihant Jain on 15-Sep-2021 PM ID: 124581)
+                            // To Persitent the Username and Password with new entered value
+                            //if (!empty($this->request->data["remember"]) && $this->request->data["remember"] != NULL) {
+                            //    //Set cookie for 1 year
+                            //    setcookie("member_login", $this->request->data["OoscUser"]["ou_user_name"], time() + (365 * 24 * 60 * 60));
+                            //} else {
+                            //    if (isset($_COOKIE["member_login"])) {
+                            //        setcookie("member_login", "", time() - 3600);
+                            //    }
+                            //}
+                            //EOC: Commented to remove remember me functionality from the login page (Added by Arihant Jain on 15-Sep-2021 PM ID: 124581)
                         }
                     }
-                    //Audit Log Entry
-                    parent::AuditLog($this->Auth->user('ou_id'), $this->Auth->user('ou_user_name'), $this->Auth->user('OoscUserType')['out_user_type'], $this->Auth->user('ou_user_name') . ' [' . $this->Auth->user('OoscUserType')['out_user_type'] . '] logged-in.', NULL, NULL);
-                    $this->redirect($this->Auth->redirectUrl());
                 } else {
-                    $this->_flash($this->Message->getMessage("1028", false), "danger");
+                    //Made changes to limit the wrong login attempt count as suggested in Security Audit (Added by Arihant Jain on 16-Sep-2021 PM ID: 124581)
+                    $this->Attempt->fail('login', $this->loginAttemptDuration);
+                    
+                    // Get Error message from database
+                    $this->_flash($this->Message->getMessage("1028", false), "danger", false);
                 }
-            } else {
-                $this->_flash($this->Message->getMessage('1029', false), 'danger');
-            }
-        }
-    }
+                
+                if ($validated) {
+                    if ($this->Auth->login()) {
 
+			//BOC: To check if entered using default password. if yes, redirect to the reset password page as asked by J&K team. By Arihant Jain on 28-Sep-2021 (PM ID: 124804)
+			if($this->Auth->user('ou_default_password_status') == '1'){
+				$resetPasswordToken = $this->Auth->user('ou_reset_password_token');
+				$this->Session->destroy();
+				parent::_flash($this->Message->getMessage("1194", false), 'warning');
+				$this->redirect(array("action" => "resetPassword", $resetPasswordToken));
+			}
+			//EOC: To check if entered using default password. if yes, redirect to the reset password page as asked by J&K team. By Arihant Jain on 28-Sep-2021 (PM ID: 124804)
+
+                        // Set user type in session variable 
+                        $this->Session->write('user_type', $this->Auth->user('OoscUserType')['out_id']);
+                        // Set User first name in variable
+                        $this->Session->write('user_first_name', $this->Auth->user('ou_user_first_name'));
+                        $this->Session->write('user_last_name', $this->Auth->user('ou_user_last_name'));
+                        
+                        //BOC: Commented to remove remember me functionality from the login page (Added by Arihant Jain on 15-Sep-2021 PM ID: 124581)
+                        //if (!empty($this->request->data["remember"]) && $this->request->data["remember"] != NULL) {
+                        //    //Set cookie for 1 year
+                        //    setcookie("member_login", $this->request->data["OoscUser"]["ou_user_name"], time() + (365 * 24 * 60 * 60));
+                        //} else {
+                        //    if (isset($_COOKIE["member_login"])) {
+                        //        setcookie("member_login", "", time() - 3600);
+                        //    }
+                        //}
+                        //EOC: Commented to remove remember me functionality from the login page (Added by Arihant Jain on 15-Sep-2021 PM ID: 124581)
+                        
+                        //Audit Log Entry
+                        parent::AuditLog($this->Auth->user('ou_id'), $this->Auth->user('ou_user_name'), $this->Auth->user('OoscUserType')['out_user_type'], $this->Auth->user('ou_user_name') . ' [' . $this->Auth->user('OoscUserType')['out_user_type'] . '] logged-in.', NULL, NULL);
+                        $this->redirect($this->Auth->redirectUrl());
+                    } else {
+                        //Made changes to limit the wrong login attempt count as suggested in Security Audit (Added by Arihant Jain on 16-Sep-2021 PM ID: 124581)
+                        $this->Attempt->fail('login', $this->loginAttemptDuration);
+                        
+                        $this->_flash($this->Message->getMessage("1028", false), "danger");
+                    }
+                } else {
+                    $this->_flash($this->Message->getMessage('1029', false), 'danger');
+                } 
+            }            
+        } else {
+            // $loginAttemptLimit reached
+            $this->_flash('Login limit exceeded, please try again later.', 'danger');
+            $this->Session->setFlash('Login limit exceeded, please try again later.');
+        }
+        //EOC: Made changes to limit the wrong login attempt count as suggested in Security Audit (Added by Arihant Jain on 16-Sep-2021 PM ID: 124581)
+    }
+    
     /**
      * Function for log out
      * @return null
@@ -98,6 +146,7 @@ class UsersController extends AppController {
      * Function to upload Profile Photo
      */
     public function uploadProfilePhoto() {
+        
         $breadcrumbs = array(
             array("title" => "Users", "url" => Router::url(array("controller" => "users", "action" => "lists"))),
             array("title" => "Upload Profile Photo", "url" => Router::url(array("controller" => "users", "action" => "uploadProfilePhoto"))),
@@ -242,7 +291,20 @@ class UsersController extends AppController {
                     )) {
                         //Audit Log Entry
                         parent::AuditLog($this->Auth->user('ou_id'), $this->Auth->user('ou_user_name'), $this->Auth->user('OoscUserType')['out_user_type'], 'Password changed.', NULL, NULL, NULL, NULL, $this->Auth->user('ou_id'), $this->Auth->user('ou_user_name'), $this->Auth->user('OoscUserType')['out_user_type']);
+                        
+                        //BOC: Made changes to destroy session and redirect on login page adter change password (Added by Arihant Jain on 15-Sep-2021 PM ID: 124581)
+                        //$this->Session->destroy();
+                        
+                        $this->MyCakeSession->updateAll(
+                            array('data' => "''"),
+                            array('data like ' => '%"ou_id";s:%:"'.$this->Auth->user('ou_id').'";s:15:"ou_user_type_id"%')
+                            
+                        ); 
+                        $this->Session->destroy();
                         parent::_flash($this->Message->getMessage("1092", false), 'success');
+                        $this->redirect($this->Auth->logout());
+                        //EOC: Made changes to destroy session and redirect on login page adter change password (Added by Arihant Jain on 15-Sep-2021 PM ID: 124581)
+                        
                     } else {
                         //Audit Log Entry
                         parent::AuditLog($this->Auth->user('ou_id'), $this->Auth->user('ou_user_name'), $this->Auth->user('OoscUserType')['out_user_type'], 'Failed to change password.', NULL, NULL, NULL, NULL, $this->Auth->user('ou_id'), $this->Auth->user('ou_user_name'), $this->Auth->user('OoscUserType')['out_user_type']);
@@ -288,6 +350,62 @@ class UsersController extends AppController {
             $user_type_search_details['OoscUserType'] = array(
                 'search_term' => ''
             );
+            
+            //BOC: To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+            $area_based_access_condition = array();
+            $user_id = $this->Auth->user('ou_id');
+            $user_type_id = $this->Auth->user('ou_user_type_id');
+            
+            //To show only the surveyor
+            if($user_type_id == 8) {
+                $area_based_access_condition[]['out_id !='] = 1;
+                $area_based_access_condition[]['out_id !='] = 2;
+                $area_based_access_condition[]['out_id !='] = 3;
+                $area_based_access_condition[]['out_id !='] = 4;
+                $area_based_access_condition[]['out_id !='] = 6;
+                $area_based_access_condition[]['out_id !='] = 7;
+                $area_based_access_condition[]['out_id !='] = 8;
+            }
+            //To show the all surveyor and school head master 
+            else if($user_type_id == 7) {
+                $area_based_access_condition[]['out_id !='] = 1;
+                $area_based_access_condition[]['out_id !='] = 2;
+                $area_based_access_condition[]['out_id !='] = 3;
+                $area_based_access_condition[]['out_id !='] = 4;
+                $area_based_access_condition[]['out_id !='] = 6;
+                $area_based_access_condition[]['out_id !='] = 7;
+                $area_based_access_condition[]['out_id !='] = 8;
+            }
+            //To show the all surveyor and school head master 
+            else if($user_type_id == 6) {
+                $area_based_access_condition[]['out_id !='] = 1;
+                $area_based_access_condition[]['out_id !='] = 2;
+                $area_based_access_condition[]['out_id !='] = 3;
+                $area_based_access_condition[]['out_id !='] = 4;
+                $area_based_access_condition[]['out_id !='] = 6;
+                $area_based_access_condition[]['out_id !='] = 7;
+                $area_based_access_condition[]['out_id !='] = 8;
+            }
+            //To show all users of the block
+            else if($user_type_id == 4) {
+                $area_based_access_condition[]['out_id !='] = 1;
+                $area_based_access_condition[]['out_id !='] = 2;
+                $area_based_access_condition[]['out_id !='] = 3;
+                $area_based_access_condition[]['out_id !='] = 4;
+            }
+            //To show all users of the district
+            else if($user_type_id == 3) {
+                $area_based_access_condition[]['out_id !='] = 1;
+                $area_based_access_condition[]['out_id !='] = 2;
+                $area_based_access_condition[]['out_id !='] = 3;
+            }
+            //To show all users of the state
+            else if($user_type_id == 2) {
+                $area_based_access_condition[]['out_id !='] = 1;
+                $area_based_access_condition[]['out_id !='] = 2;
+            }
+            //EOC: To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+            
             $conditions = array();
             if (isset($this->request->data) && !empty($this->request->data)) {
                 $post_data = $this->request->data;
@@ -322,6 +440,9 @@ class UsersController extends AppController {
                 }
             }
             
+            //Merging the condition to add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)  
+            $conditions[] = $area_based_access_condition;
+            
             // If search is true then set session variable
             if ($search) {
                 $this->Session->write('user_type_list_search_details', $user_type_search_details);
@@ -333,8 +454,9 @@ class UsersController extends AppController {
                 $this->paginate['conditions'] = $conditions;
             }
             
-            $this->paginate['order'] = array('out_id' => 'desc');
+            $this->paginate['order'] = array('out_date_updated' => 'desc');
             $this->Paginator->settings = $this->paginate;
+            
             $query = $this->paginate('OoscUserType');
             
             if ($this->Session->check('user_type_list_search_details')) {
@@ -360,6 +482,9 @@ class UsersController extends AppController {
      * Function for user list
      */
     public function lists() {
+        
+        $this->OoscUser->recursive = -1;
+        
         $buttons = array(
             array("type" => "export", "title" => "Export To Excel", "url" => Router::url(array("controller" => "users", "action" => "lists"))),
             array("type" => "add", 'title' => 'Add New', 'url' => Router::url(array("controller" => 'users', 'action' => 'addUser')))
@@ -382,8 +507,66 @@ class UsersController extends AppController {
             $this->set('controller', 'users');
             $this->set('params', 'users');
             
+            //BOC: To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+            $area_based_access_condition = array();
+            $user_id = $this->Auth->user('ou_id');
+            $user_type_id = $this->Auth->user('ou_user_type_id');
+            $userAreaDetails = $this->OoscUserArea->getUserAreasList($user_id);
+            
+            //To show only the surveyor
+            if($user_type_id == 8) {
+                $area_based_access_condition[]['ou_id'] = $user_id;
+                $area_based_access_condition[]['ou_user_type_id !='] = 8;
+            }
+            //To show the all surveyor and school head master 
+            else if($user_type_id == 7) {
+                if(isset($userAreaDetails[0]['OoscUserArea']['oua_dise_code_id'])) {
+                    $area_based_access_condition[]['OoscUserArea.oua_dise_code_id'] = $userAreaDetails[0]['OoscUserArea']['oua_dise_code_id'];
+                }
+                $area_based_access_condition[]['ou_user_type_id !='] = 7;
+            }
+            //To show the all surveyor and school head master 
+            else if($user_type_id == 6) {
+                if(isset($userAreaDetails[0]['OoscUserArea']['oua_dise_code_id'])) {
+                    $area_based_access_condition[]['OoscUserArea.oua_dise_code_id'] = $userAreaDetails[0]['OoscUserArea']['oua_dise_code_id'];
+                }
+                $area_based_access_condition[]['ou_user_type_id !='] = 6;
+            }
+            //To show all users of the block
+            else if($user_type_id == 4) {
+                if(isset($userAreaDetails[0]['OoscUserArea']['oua_block_id'])) {
+                    $area_based_access_condition[]['OoscUserArea.oua_block_id'] = $userAreaDetails[0]['OoscUserArea']['oua_block_id'];
+                }
+                $area_based_access_condition[]['ou_user_type_id !='] = 4;
+            }
+            //To show all users of the district
+            else if($user_type_id == 3) {
+                if(isset($userAreaDetails[0]['OoscUserArea']['oua_district_id'])) {
+                    $area_based_access_condition[]['OoscUserArea.oua_district_id'] = $userAreaDetails[0]['OoscUserArea']['oua_district_id'];
+                }
+                $area_based_access_condition[]['ou_user_type_id !='] = 3;
+                
+                //Added code to access only one next lower level users as asked by J&K Team. Added by Arihant Jain on 19-Oct-2021 (PM ID: 125348)
+                $area_based_access_condition[]['ou_user_type_id !='] = 6;
+                $area_based_access_condition[]['ou_user_type_id !='] = 7;
+                $area_based_access_condition[]['ou_user_type_id !='] = 8;
+                
+            }
+            //To show all users of the states
+            else if($user_type_id == 2) {
+                $area_based_access_condition[]['ou_user_type_id !='] = 1;
+                $area_based_access_condition[]['ou_user_type_id !='] = 2;
+                
+                //Added code to access only one next lower level users as asked by J&K Team. Added by Arihant Jain on 19-Oct-2021 (PM ID: 125348) 
+                $area_based_access_condition[]['ou_user_type_id !='] = 4;
+                $area_based_access_condition[]['ou_user_type_id !='] = 6;
+                $area_based_access_condition[]['ou_user_type_id !='] = 7;
+                $area_based_access_condition[]['ou_user_type_id !='] = 8;
+            }
+            //EOC: To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+            
             //User Types List
-            $user_type_details = $this->OoscUserType->getAll();
+            $user_type_details = $this->OoscUserType->getAll($user_type_id);
             $this->set('user_type_details', $user_type_details);
             
             $search = false;
@@ -393,6 +576,7 @@ class UsersController extends AppController {
                 'status' => '',
                 'user_type' => ''
             );
+            
             $conditions = array();
             if (isset($this->request->data) && !empty($this->request->data)) {
                 $post_data = $this->request->data;
@@ -446,7 +630,10 @@ class UsersController extends AppController {
                 }
             }
 
-			//$conditions['ou_user_type_id !='] = 1; //Exclude admin //Commented by Harsh Agarwal (hagarwal@velsof.com) on 11-Mar-2020 to include Admin Users in listing
+            //$conditions['ou_user_type_id !='] = 1; //Exclude admin //Commented by Harsh Agarwal (hagarwal@velsof.com) on 11-Mar-2020 to include Admin Users in listing
+            
+            //Merging the condition to add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)  
+            $conditions[] = $area_based_access_condition;
             
             // If search is true then set session variable
             if ($search) {
@@ -459,8 +646,39 @@ class UsersController extends AppController {
                 $this->paginate['conditions'] = $conditions;
             }
             
-            $this->paginate['order'] = array('ou_id' => 'desc');
+            $this->paginate['order'] = array('ou_date_updated' => 'desc');
+            
+            //Made changes not to add join with user area table for admin and state level users to add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)  
+            if($user_type_id == 1 || $user_type_id == 2){
+                $this->paginate['joins'] = array(
+                    array(
+                        'table' => 'oosc_user_types',
+                        'type' => 'left',
+                        'alias' => 'OoscUserType',
+                        'conditions' => array('OoscUser.ou_user_type_id = OoscUserType.out_id')
+                    ) 
+                );
+            }else{
+                $this->paginate['joins'] = array(
+                    array(
+                        'table' => 'oosc_user_types',
+                        'type' => 'left',
+                        'alias' => 'OoscUserType',
+                        'conditions' => array('OoscUser.ou_user_type_id = OoscUserType.out_id')
+                    ),
+                    array(
+                        'table' => 'oosc_user_areas',
+                        'type' => 'left',
+                        'alias' => 'OoscUserArea',
+                        'conditions' => array('OoscUserArea.oua_user_id = OoscUser.ou_id')
+                    ) 
+                );
+            }
+            
+            $this->paginate['fields'] = array('OoscUser.*, OoscUserType.*');
+            
             $this->Paginator->settings = $this->paginate;
+            
             $query = $this->paginate('OoscUser');
             $results = $query;
             
@@ -510,8 +728,69 @@ class UsersController extends AppController {
             $this->set('controller', 'users');
             $this->set('params', 'usersareas');
             
+            //BOC: To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+            $area_based_access_condition = array();
+            $user_id = $this->Auth->user('ou_id');
+            $user_type_id = $this->Auth->user('ou_user_type_id');
+            $userAreaDetails = $this->OoscUserArea->getUserAreasList($user_id);
+            
+            //To show only the surveyor
+            if($user_type_id == 8) {
+                $area_based_access_condition[]['ou_id'] = $user_id;
+                $area_based_access_condition[]['ou_user_type_id !='] = 8;
+            }
+            //To show the all surveyor and school head master 
+            else if($user_type_id == 7) {
+                if(isset($userAreaDetails[0]['OoscUserArea']['oua_dise_code_id'])) {
+                    $area_based_access_condition[]['OoscUserArea.oua_dise_code_id'] = $userAreaDetails[0]['OoscUserArea']['oua_dise_code_id'];
+                }
+                $area_based_access_condition[]['ou_user_type_id !='] = 7;
+            }
+            //To show the all surveyor and school head master 
+            else if($user_type_id == 6) {
+                if(isset($userAreaDetails[0]['OoscUserArea']['oua_dise_code_id'])) {
+                    $area_based_access_condition[]['OoscUserArea.oua_dise_code_id'] = $userAreaDetails[0]['OoscUserArea']['oua_dise_code_id'];
+                }
+                $area_based_access_condition[]['ou_user_type_id !='] = 6;
+            }
+            //To show all users of the block
+            else if($user_type_id == 4) {
+                if(isset($userAreaDetails[0]['OoscUserArea']['oua_block_id'])) {
+                    $area_based_access_condition[]['OoscUserArea.oua_block_id'] = $userAreaDetails[0]['OoscUserArea']['oua_block_id'];
+                }
+                $area_based_access_condition[]['ou_user_type_id !='] = 4;
+            }
+            //To show all users of the district
+            else if($user_type_id == 3) {
+                if(isset($userAreaDetails[0]['OoscUserArea']['oua_district_id'])) {
+                    $area_based_access_condition[]['OoscUserArea.oua_district_id'] = $userAreaDetails[0]['OoscUserArea']['oua_district_id'];
+                }
+                $area_based_access_condition[]['ou_user_type_id !='] = 3;
+                
+                //Added code to access only one next lower level users as asked by J&K Team. Added by Arihant Jain on 19-Oct-2021 (PM ID: 125348)
+                $area_based_access_condition[]['ou_user_type_id !='] = 6;
+                $area_based_access_condition[]['ou_user_type_id !='] = 7;
+                $area_based_access_condition[]['ou_user_type_id !='] = 8;
+            }
+            //To show all users of the state
+            else if($user_type_id == 2) {
+                $area_based_access_condition[]['ou_user_type_id !='] = 1;
+                $area_based_access_condition[]['ou_user_type_id !='] = 2;
+                
+                //Added code to access only one next lower level users as asked by J&K Team. Added by Arihant Jain on 19-Oct-2021 (PM ID: 125348)
+                $area_based_access_condition[]['ou_user_type_id !='] = 4;
+                $area_based_access_condition[]['ou_user_type_id !='] = 6;
+                $area_based_access_condition[]['ou_user_type_id !='] = 7;
+                $area_based_access_condition[]['ou_user_type_id !='] = 8;
+            }
+            
+            $this->set('user_id', $user_id);
+            $this->set('user_type_id', $user_type_id);
+            $this->set('userAreaDetails', $userAreaDetails);            
+            //EOC: To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+            
             //User Types List
-            $user_type_details = $this->OoscUserType->getAll();
+            $user_type_details = $this->OoscUserType->getAll($user_type_id);
             $this->set('user_type_details', $user_type_details);
             
             $show_district_filter = true;
@@ -523,14 +802,60 @@ class UsersController extends AppController {
                 'block' => '',
                 'cluster' => '',
                 'panchayat' => '',
-                'village' => '',
-                'habitation' => ''
+                'village' => ''
             );
             
             $district_details = $this->OoscDistrict->getAll();
             $this->set('district_details', $district_details);
             
             $this->set('show_district_filter', $show_district_filter);
+            
+            //BOC: Setting filter according to the user's area. To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+            if (!$this->Session->check('user_area_list_search_details_conditions') || (isset($this->request->data['reset']) && $this->request->data['reset'] == '1')) {
+                if(isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                    //Adding filter of the district of surveyor and planning officer.
+                    if(in_array($user_type_id, array('7', '8'))) {
+                        $this->request->data['filter'] = 1;
+                        $this->request->data['search_term'] = '';
+                        $this->request->data['district'] = $userAreaDetails[0]['OoscUserArea']['oua_district_id'];
+                        $this->request->data['block'] = $userAreaDetails[0]['OoscUserArea']['oua_block_id'];
+                        $this->request->data['cluster'] = $userAreaDetails[0]['OoscUserArea']['oua_cluster_id'];
+                        $this->request->data['panchayat'] = $userAreaDetails[0]['OoscUserArea']['oua_panchayat_id'];
+                        $this->request->data['village'] = $userAreaDetails[0]['OoscUserArea']['oua_village_id'];
+                    }
+                    //Monitor and Cluster Officer filters
+                    else if(in_array($user_type_id, array('5', '6'))) {
+                        $this->request->data['filter'] = 1;
+                        $this->request->data['search_term'] = '';
+                        $this->request->data['district'] = $userAreaDetails[0]['OoscUserArea']['oua_district_id'];
+                        $this->request->data['block'] = $userAreaDetails[0]['OoscUserArea']['oua_block_id'];
+                        $this->request->data['cluster'] = $userAreaDetails[0]['OoscUserArea']['oua_cluster_id'];
+                        $this->request->data['panchayat'] = '';
+                        $this->request->data['village'] = '';
+                    }
+                    //Block Officer filters
+                    else if($user_type_id == '4') {
+                        $this->request->data['filter'] = 1;
+                        $this->request->data['search_term'] = '';
+                        $this->request->data['district'] = $userAreaDetails[0]['OoscUserArea']['oua_district_id'];
+                        $this->request->data['block'] = $userAreaDetails[0]['OoscUserArea']['oua_block_id'];
+                        $this->request->data['cluster'] = '';
+                        $this->request->data['panchayat'] = '';
+                        $this->request->data['village'] = '';
+                    }
+                    //District Officer filters
+                    else if($user_type_id == '3') {
+                        $this->request->data['filter'] = 1;
+                        $this->request->data['search_term'] = '';
+                        $this->request->data['district'] = $userAreaDetails[0]['OoscUserArea']['oua_district_id'];
+                        $this->request->data['block'] = '';
+                        $this->request->data['cluster'] = '';
+                        $this->request->data['panchayat'] = '';
+                        $this->request->data['village'] = '';
+                    }
+                }
+            }
+            //EOC: Setting filter according to the user's area. To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
             
             $conditions = array();
             if (isset($this->request->data) && !empty($this->request->data)) {
@@ -542,8 +867,7 @@ class UsersController extends AppController {
                         'block' => isset($post_data['block']) ? $post_data['block'] : '',
                         'cluster' => isset($post_data['cluster']) ? $post_data['cluster'] : '',
                         'panchayat' => isset($post_data['panchayat']) ? $post_data['panchayat'] : '',
-                        'village' => isset($post_data['village']) ? $post_data['village'] : '',
-                        'habitation' => isset($post_data['habitation']) ? $post_data['habitation'] : ''
+                        'village' => isset($post_data['village']) ? $post_data['village'] : ''
                     );
                     
                     //Conditions for Search Term
@@ -585,12 +909,6 @@ class UsersController extends AppController {
                         $conditions['oua_village_id'] = $post_data['village'];
                     }
                     
-                    //Conditions for Habitation
-                    if (isset($post_data['habitation']) && !empty($post_data['habitation'])) {
-                        $search = true;
-                        $conditions['oua_habitation_id'] = $post_data['habitation'];
-                    }
-                    
                     //Destroy session in case of new search
                     if ($this->Session->check('user_area_list_search_details')) {
                         $this->Session->delete('user_area_list_search_details');
@@ -609,7 +927,10 @@ class UsersController extends AppController {
                 }
             }
             
-            // If search is true then set session variable
+            //Merging the condition to add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)  
+            $conditions[] = $area_based_access_condition;
+            
+            // If search is true then set session variable    
             if ($search) {
                 $this->Session->write('user_area_list_search_details', $user_area_search_details);
                 $this->Session->write('user_area_list_search_details_conditions', $conditions);
@@ -620,7 +941,7 @@ class UsersController extends AppController {
                 $this->paginate['conditions'] = $conditions;
             }
             
-            $this->paginate['order'] = array('oua_id' => 'desc');
+            $this->paginate['order'] = array('oua_date_updated' => 'desc');
             $joins = array(
                 array(
                     'table' => 'oosc_users',
@@ -658,12 +979,6 @@ class UsersController extends AppController {
                     'alias' => 'OoscVillage',
                     'conditions' => array('OoscVillage.ov_id = OoscUserArea.oua_village_id')
                 ),
-                array(
-                    'table' => 'oosc_habitations',
-                    'type' => 'left',
-                    'alias' => 'OoscHabitation',
-                    'conditions' => array('OoscHabitation.oh_id = OoscUserArea.oua_habitation_id')
-                ),
                 //BOC: Added join to find the school name. By Akash Roshan On 17-November-2020 PM ID: 119820
                 array(
                     'table' => 'oosc_dise_codes',
@@ -677,12 +992,12 @@ class UsersController extends AppController {
             if (isset($joins) && !empty($joins)) {
                 $this->paginate['joins'] = $joins;
                 //Added fields to find the school name.
-                $this->paginate['fields'] = array('OoscUser.ou_user_first_name, OoscUser.ou_user_last_name, OoscUserArea.*, OoscDistrict.od_district_name, OoscBlock.ob_block_name, OoscCluster.oc_cluster_name, OoscPanchayat.op_panchayat_name, OoscVillage.ov_village_name, OoscHabitation.oh_habitation_name, OoscDiseCode.odc_school_name');
+                $this->paginate['fields'] = array('OoscUser.ou_user_first_name, OoscUser.ou_user_last_name, OoscUserArea.*, OoscDistrict.od_district_name, OoscBlock.ob_block_name, OoscCluster.oc_cluster_name, OoscPanchayat.op_panchayat_name, OoscVillage.ov_village_name, OoscDiseCode.odc_school_name, OoscDiseCode.odc_dise_code');
             }
             $this->Paginator->settings = $this->paginate;
             $query = $this->paginate('OoscUserArea');
             $results = $query;
-
+            
             if ($this->Session->check('user_area_list_search_details')) {
                 //Blocks
                 if (isset($this->Session->read('user_area_list_search_details')['OoscUserArea']['district']) && !empty($this->Session->read('user_area_list_search_details')['OoscUserArea']['district'])) {
@@ -691,24 +1006,22 @@ class UsersController extends AppController {
                 }
                 //Clusters
                 if (isset($this->Session->read('user_area_list_search_details')['OoscUserArea']['block']) && !empty($this->Session->read('user_area_list_search_details')['OoscUserArea']['block'])) {
-                    $cluster_details = $this->OoscCluster->getAll($this->Session->read('user_area_list_search_details')['OoscUserArea']['block']);
+                    //$cluster_details = $this->OoscCluster->getAll($this->Session->read('user_area_list_search_details')['OoscUserArea']['block']);
+                    $cluster_details = $this->OoscDiseCode->getClustersByBlockThroughDisecodesDropDown($this->Session->read('user_area_list_search_details')['OoscUserArea']['block']);
                     $this->set('cluster_details', $cluster_details);
                 }
                 //Panchayats
-                if (isset($this->Session->read('user_area_list_search_details')['OoscUserArea']['cluster']) && !empty($this->Session->read('user_area_list_search_details')['OoscUserArea']['cluster'])) {
-                    $panchayat_details = $this->OoscPanchayat->getPanchayatByClusterDropDown($this->Session->read('user_area_list_search_details')['OoscUserArea']['cluster']);
+                if (isset($this->Session->read('user_area_list_search_details')['OoscUserArea']['block']) && !empty($this->Session->read('user_area_list_search_details')['OoscUserArea']['block'])) {
+                    //$panchayat_details = $this->OoscPanchayat->getPanchayatByClusterDropDown($this->Session->read('user_area_list_search_details')['OoscUserArea']['cluster']);
+                    $panchayat_details = $this->OoscDiseCode->getPanchayatsByBlockThroughDisecodesDropDown($this->Session->read('user_area_list_search_details')['OoscUserArea']['block']);
                     $this->set('panchayat_details', $panchayat_details);
                 }
                 //Villages
-                if (isset($this->Session->read('user_area_list_search_details')['OoscUserArea']['panchayat']) && !empty($this->Session->read('user_area_list_search_details')['OoscUserArea']['panchayat'])) {
-                    $village_details = $this->OoscVillage->getVillageByPanchayatDropDown($this->Session->read('user_area_list_search_details')['OoscUserArea']['panchayat']);
+                if (isset($this->Session->read('user_area_list_search_details')['OoscUserArea']['block']) && !empty($this->Session->read('user_area_list_search_details')['OoscUserArea']['block'])) {
+                    //$village_details = $this->OoscVillage->getVillageByPanchayatDropDown($this->Session->read('user_area_list_search_details')['OoscUserArea']['panchayat']);
+                    $village_details = $this->OoscVillage->getVillageByBlockDropDown($this->Session->read('user_area_list_search_details')['OoscUserArea']['block']);
                     $this->set('village_details', $village_details);
                 }
-                //Habitations
-                if (isset($this->Session->read('user_area_list_search_details')['OoscUserArea']['village']) && !empty($this->Session->read('user_area_list_search_details')['OoscUserArea']['village'])) {
-                    $habitation_details = $this->OoscHabitation->getAll($this->Session->read('user_area_list_search_details')['OoscUserArea']['village']);
-                    $this->set('habitation_details', $habitation_details);
-                }                
                 $this->set('user_area_search_details', $this->Session->read('user_area_list_search_details'));
                 $this->set('filterOptions', base64_encode(json_encode($this->Session->read('user_area_list_search_details_conditions'))));
             } else {
@@ -763,17 +1076,19 @@ class UsersController extends AppController {
             // Get district details from DB table
             $district_details = $this->OoscDistrict->getDistrictList(1);
             $this->set('district_details', $district_details);
-
-            $user_details = $this->OoscUser->getAll();
-            $this->set('user_details', $user_details);
-
+            
+            //Code commented because now users are populated on basis of search (not added all users in dopdown on page load)
+            //$user_details = $this->OoscUser->getAll();
+            //$this->set('user_details', $user_details);
+            
             if (isset($this->params->pass[0]) && isset($this->params->pass[1]) && $this->params->pass[0] == 'edit' && !empty($this->params->pass[1])) {
                 // To Edit
                 $user_area_details = $this->OoscUserArea->getUserAreasById($this->params->pass[1]);
                 $this->set('user_area_details', $user_area_details);
-
-				$user_details = $this->OoscUser->getSingleUser($user_area_details['OoscUserArea']['oua_user_id']);
-				$this->set('user_details', $user_details);
+                
+                //Code commented because now users are populated on basis of search (not added all users in dopdown on page load)
+                //$user_details = $this->OoscUser->getSingleUser($user_area_details['OoscUserArea']['oua_user_id']);
+                //$this->set('user_details', $user_details);
 			
                 $userInfo = $this->OoscUser->getUser($user_area_details['OoscUserArea']['oua_user_id']);
                 $this->set('userInfo', $userInfo);
@@ -783,71 +1098,93 @@ class UsersController extends AppController {
                     $block_details = $this->OoscBlock->getAll($user_area_details['OoscUserArea']['oua_district_id']);
                     $this->set('block_details', $block_details);
                 }
-                //Clusters
-                if (isset($user_area_details['OoscUserArea']['oua_block_id']) && !empty($user_area_details['OoscUserArea']['oua_block_id'])) {
-                    $cluster_details = $this->OoscCluster->getAll($user_area_details['OoscUserArea']['oua_block_id']);
-                    $this->set('cluster_details', $cluster_details);
-                }
-                //Panchayats
-                if (isset($user_area_details['OoscUserArea']['oua_cluster_id']) && !empty($user_area_details['OoscUserArea']['oua_cluster_id'])) {
-                    $panchayat_details = $this->OoscPanchayat->getPanchayatByClusterDropDown($user_area_details['OoscUserArea']['oua_cluster_id']);
-                    $this->set('panchayat_details', $panchayat_details);
-                }
+                
                 //Villages
-                if (isset($user_area_details['OoscUserArea']['oua_panchayat_id']) && !empty($user_area_details['OoscUserArea']['oua_panchayat_id'])) {
-                    $village_details = $this->OoscVillage->getVillageByPanchayatDropDown($user_area_details['OoscUserArea']['oua_panchayat_id']);
+                if (isset($user_area_details['OoscUserArea']['oua_block_id']) && !empty($user_area_details['OoscUserArea']['oua_block_id'])) {
+                    $village_details = $this->OoscVillage->getVillageByBlockDropDown($user_area_details['OoscUserArea']['oua_block_id']);
                     $this->set('village_details', $village_details);
                 }
-                //Habitations
+                
+                //Schools
                 if (isset($user_area_details['OoscUserArea']['oua_village_id']) && !empty($user_area_details['OoscUserArea']['oua_village_id'])) {
-                    $habitation_details = $this->OoscHabitation->getAll($user_area_details['OoscUserArea']['oua_village_id']);
-                    $this->set('habitation_details', $habitation_details);
-                    
-                    //School
                     $school_details = $this->OoscDiseCode->getSchoolsByVillageDropDown($user_area_details['OoscUserArea']['oua_village_id']);
                     $this->set('school_details', $school_details);
                 }
             }
+            
             if (isset($this->request->data) && !empty($this->request->data)) {
-
+                
                 $postData = $this->request->data['OoscUser'];
+                
+                //Made changes to save the cluster and panchayat same as in selected school for Surveyor and Planning Officer
+                //Here the user type is fetched and if 
+                $thisUserType = 0;
+                if(isset($postData['user']) && $postData['user'] != ''){
+                    $user_data = $this->OoscUser->getSingleUser($postData['user']);
+                    if(!empty($user_data) && isset($user_data[0]['OoscUser']['ou_user_type_id'])){
+                        $thisUserType = $user_data[0]['OoscUser']['ou_user_type_id'];
+                        if($thisUserType == '7' || $thisUserType == '8'){
+                            if(isset($postData['school']) && $postData['school'] != 0){
+                                $school_details = $this->OoscDiseCode->getDiseCode($postData['school']);
+                                if(!empty($school_details)){
+                                    $clusterBySchool = $school_details['OoscDiseCode']['odc_cluster_id'];
+                                    $panchayatBySchool = $school_details['OoscDiseCode']['odc_panchayat_id'];
+                                }
+                            }
+                        }
+                    }
+                }
                 
                 //handle KRP and Shiksha sevak fields
                 //Set block NULL for district officer.
                 if (!isset($postData['block'])) {
                     $postData['block'] = NULL;
                 }
-                if (!isset($postData['cluster'])) {
+                
+                //Set Cluster NULL for KRP and same as in school for Surveyor and Planning Officer
+                if($thisUserType == '7' || $thisUserType == '8'){
+                    $postData['cluster'] = isset($clusterBySchool)? $clusterBySchool: NULL;    
+                }else if (!isset($postData['cluster'])) {
                     $postData['cluster'] = NULL;
                 }
-                //Set Panchayat NULL for KRP
-                if (!isset($postData['panchayat'])) {
+                
+                //Set Panchayat NULL for KRP and same as in school for Surveyor and Planning Officer
+                if($thisUserType == '7' || $thisUserType == '8'){
+                    $postData['panchayat'] = isset($panchayatBySchool)? $panchayatBySchool: NULL;
+                }else if (!isset($postData['panchayat'])) {
                     $postData['panchayat'] = NULL;
                 }
+                
                 //Set Village NULL for KRP
                 if (!isset($postData['village'])) {
                     $postData['village'] = NULL;
                 }
+                
                 //Set Habitation NULL for KRP
                 if (!isset($postData['habitation'])) {
                     $postData['habitation'] = NULL;
                 }
+                
                 //Set School blank because except the surveyor and planned school will not be mapped.
                 if (!isset($postData['school'])) {
-                    $postData['school'] = '';
+                    $postData['school'] = 0;
+                }else if(isset($postData['school']) && $postData['school'] == ''){
+                    $postData['school'] = 0;
                 }
+                
+                //Commented by Arihant Jain as multiple teachers can be created for one school so username will have to be entered.
                 //BOC: Made changes to fetch the user-type and to add validation for the school for surveyor. By Akash Roshan On 18-November-2020 PM ID: 119820
-                $userDatails = $this->OoscUser->getUser($postData['user']);
-                $is_surveyor_user = false;
-                $dise_code = '';
-                if(count($userDatails) > 0 && $userDatails['OoscUser']['ou_user_type_id'] == 8) {
-                    $is_surveyor_user  = true;
-                    //Fetching the school dise code by the id. so that we can update the username by dise-code for the surveyor
-                    $school_details = $this->OoscDiseCode->getDiseCode($postData['school']);
-                    if(count($school_details) > 0) {
-                        $dise_code = $school_details['OoscDiseCode']['odc_dise_code'];
-                    }
-                }
+                //$userDatails = $this->OoscUser->getUser($postData['user']);
+                //$is_surveyor_user = false;
+                //$dise_code = '';
+                //if(count($userDatails) > 0 && $userDatails['OoscUser']['ou_user_type_id'] == 8) {
+                //    $is_surveyor_user  = true;
+                //    //Fetching the school dise code by the id. so that we can update the username by dise-code for the surveyor
+                //    $school_details = $this->OoscDiseCode->getDiseCode($postData['school']);
+                //    if(count($school_details) > 0) {
+                //        $dise_code = $school_details['OoscDiseCode']['odc_dise_code'];
+                //    }
+                //}
                 //EOC: Made changes to fetch the user-type. By Akash Roshan On 18-November-2020 PM ID: 119820
                 
                 $checkUserAreaExist = $this->OoscUserArea->checkUserAreaExist($postData['user'], $postData['district_id'], $postData['block'], $postData['cluster'], $postData['panchayat'], $postData['village'], $postData['habitation']);
@@ -856,29 +1193,31 @@ class UsersController extends AppController {
                 
                 if (isset($this->params->pass[0]) && isset($this->params->pass[1]) && $this->params->pass[0] == 'edit' && !empty($this->params->pass[1])) {
                     //Update Details
-                    if ($this->OoscUserArea->updateUserAreaDetails($this->params->pass[1], $postData['user'], $postData['district_id'], $postData['block'], $postData['cluster'], $postData['panchayat'], $postData['village'], $postData['habitation'], $postData['school'])) {
+                    if ($this->OoscUserArea->updateUserAreaDetails($this->params->pass[1], $postData['user'], htmlentities($postData['district_id']), htmlentities($postData['block']), htmlentities($postData['cluster']), htmlentities($postData['panchayat']), htmlentities($postData['village']), htmlentities($postData['habitation']), htmlentities($postData['school']))) {
                         $error = false;
                     }
                 } else {
                     if (isset($checkUserAreaExist['OoscUserArea']['oua_id']) && !empty($checkUserAreaExist['OoscUserArea']['oua_id']))  {
                         //Update Details
-                        if ($this->OoscUserArea->updateUserAreaDetails($checkUserAreaExist['OoscUserArea']['oua_id'], $postData['user'], $postData['district_id'], $postData['block'], $postData['cluster'], $postData['panchayat'], $postData['village'], $postData['habitation'], $postData['school'])) {
+                        if ($this->OoscUserArea->updateUserAreaDetails($checkUserAreaExist['OoscUserArea']['oua_id'], htmlentities($postData['user']), htmlentities($postData['district_id']), htmlentities($postData['block']), htmlentities($postData['cluster']), htmlentities($postData['panchayat']), htmlentities($postData['village']), htmlentities($postData['habitation']), htmlentities($postData['school']))) {
                             $error = false;
                         }
                     } else {
                         //Insert Details
-                        if ($this->OoscUserArea->insertUserAreaDetails($postData['user'], $postData['district_id'], $postData['block'], $postData['cluster'], $postData['panchayat'], $postData['village'], $postData['habitation'], $postData['school'])) {
+                        if ($this->OoscUserArea->insertUserAreaDetails(htmlentities($postData['user']), htmlentities($postData['district_id']), htmlentities($postData['block']), htmlentities($postData['cluster']), htmlentities($postData['panchayat']), htmlentities($postData['village']), htmlentities($postData['habitation']), htmlentities($postData['school']))) {
                             $error = false;
                         }
                     }
                 }
                 
                 if (!$error) {
-                    //Added code to update the dise code in the username for the surveyor user.
-                    if($is_surveyor_user && $dise_code != '') {
-                        //Update the dise code as username in the users table for the surveyor.
-                        $this->OoscUser->updateDiseCodeSurveyor($postData['user'], $dise_code);
-                    }
+                    
+                    //Commented by Arihant Jain as multiple teachers can be created for one school so username will have to be entered.
+                    ////Added code to update the dise code in the username for the surveyor user.
+                    //if($is_surveyor_user && $dise_code != '') {
+                    //    //Update the dise code as username in the users table for the surveyor.
+                    //    $this->OoscUser->updateDiseCodeSurveyor($postData['user'], $dise_code);
+                    //}
                     
                     //Success Message
                     //Audit Log Entry
@@ -891,9 +1230,68 @@ class UsersController extends AppController {
                     parent::AuditLog($this->Auth->user('ou_id'), $this->Auth->user('ou_user_name'), $this->Auth->user('OoscUserType')['out_user_type'], 'User Areas could not be mapped successfully.', json_encode($this->request->data), NULL, NULL);
                     $this->_flash($this->Message->getMessage("1081", false), "danger");
                 }
+            }else{
+                
+                //BOC: To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+                $user_id = $this->Auth->user('ou_id');
+                $user_type_id = $this->Auth->user('ou_user_type_id');
+                $userAreaDetails = $this->OoscUserArea->getUserAreasList($user_id);
+                $this->set('user_id', $user_id);
+                $this->set('user_type_id', $user_type_id);
+                $this->set('userAreaDetails', $userAreaDetails);
+                //EOC: To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+                
+                //BOC: To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+                if(isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                    //Adding filter of the district of surveyor and planning officer.
+                    if(in_array($user_type_id, array('7', '8'))) {
+                        $this->request->data['district'] = $userAreaDetails[0]['OoscUserArea']['oua_district_id'];
+                        $this->request->data['block'] = $userAreaDetails[0]['OoscUserArea']['oua_block_id'];
+                        $this->request->data['village'] = $userAreaDetails[0]['OoscUserArea']['oua_village_id'];
+                        $this->request->data['school'] = $userAreaDetails[0]['OoscUserArea']['oua_dise_code_id'];
+                    }
+                    //Monitor and Cluster Officer filters
+                    else if(in_array($user_type_id, array('5', '6'))) {
+                        $this->request->data['district'] = $userAreaDetails[0]['OoscUserArea']['oua_district_id'];
+                        $this->request->data['block'] = $userAreaDetails[0]['OoscUserArea']['oua_block_id'];
+                        $this->request->data['village'] = $userAreaDetails[0]['OoscUserArea']['oua_village_id'];
+                        $this->request->data['school'] = '';
+                    }
+                    //Block Officer filters
+                    else if($user_type_id == '4') {
+                        $this->request->data['district'] = $userAreaDetails[0]['OoscUserArea']['oua_district_id'];
+                        $this->request->data['block'] = $userAreaDetails[0]['OoscUserArea']['oua_block_id'];
+                        $this->request->data['village'] = '';
+                        $this->request->data['school'] = '';
+                    }
+                    //District Officer filters
+                    else if($user_type_id == '3') {
+                        $this->request->data['district'] = $userAreaDetails[0]['OoscUserArea']['oua_district_id'];
+                        $this->request->data['block'] = '';
+                        $this->request->data['village'] = '';
+                        $this->request->data['school'] = '';
+                    }
+                }
+                
+                //Blocks
+                if (isset($userAreaDetails[0]['OoscUserArea']['oua_district_id']) && !empty($userAreaDetails[0]['OoscUserArea']['oua_district_id'])) {
+                    $block_details = $this->OoscBlock->getAll($userAreaDetails[0]['OoscUserArea']['oua_district_id']);
+                    $this->set('block_details', $block_details);
+                }
+                
+                //Villages
+                if (isset($userAreaDetails[0]['OoscUserArea']['oua_block_id']) && !empty($userAreaDetails[0]['OoscUserArea']['oua_block_id'])) {
+                    $village_details = $this->OoscVillage->getVillageByBlockDropDown($userAreaDetails[0]['OoscUserArea']['oua_block_id']);
+                    $this->set('village_details', $village_details);
+                }
+                
+                //Schools
+                if (isset($userAreaDetails[0]['OoscUserArea']['oua_village_id']) && !empty($userAreaDetails[0]['OoscUserArea']['oua_village_id'])) {
+                    $school_details = $this->OoscDiseCode->getSchoolsByVillageDropDown($userAreaDetails[0]['OoscUserArea']['oua_village_id']);
+                    $this->set('school_details', $school_details);
+                }
+                //EOC: To add the area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
             }
-            
-            
         } else {
             // No access permission
             parent::showNoAccess();
@@ -936,9 +1334,12 @@ class UsersController extends AppController {
                 $redirect_url = base64_decode($this->params->pass[1]);
             }
             // User Type Details
-            $user_type_details = $this->OoscUserType->getAll();
+            //To fetch the roles on basis of area based access by Arihant Jain on 27-Sep-2021 (PM ID: 124804)
+            $user_id = $this->Auth->user('ou_id');
+            $user_type_id = $this->Auth->user('ou_user_type_id');
+            $user_type_details = $this->OoscUserType->getAll($user_type_id);
             $this->set('user_type_details', $user_type_details);
-
+            
             // User exists error
             $user_email_error = '';
             $user_name_error = '';
@@ -954,7 +1355,8 @@ class UsersController extends AppController {
                 // Check for create admin
                 if (isset($this->params->pass[0]) && !empty($this->params->pass[0])) {
                     // Get all user type from DB table.
-                    $user_types = $this->OoscUserType->getAll();
+                    $user_types = $this->OoscUserType->getAll($user_type_id);
+                    
                     // Set user type in variable
                     $this->set('user_types', $user_types);
                 }
@@ -974,7 +1376,7 @@ class UsersController extends AppController {
                     'ou_date_added' => '',
                 );
             }
-
+            
             // To check request data 
             if (isset($this->request->data) && !empty($this->request->data)) {
                 
@@ -986,23 +1388,24 @@ class UsersController extends AppController {
                 $user_first_name = $OoscUser['first_name'];
                 $user_last_name = $OoscUser['last_name'];
                 //Made changes to store the username if not found. By Akash Roshan On 17-November-2020 PM ID: 119820
-                $username = isset($OoscUser['username']) ? $OoscUser['username'] : NULL;
-                $unique_code = $OoscUser['unique_code'];
+                //$username = isset($OoscUser['username']) ? $OoscUser['username'] : NULL;
+                $username = $OoscUser['username'];
+                $unique_code = isset($OoscUser['unique_code']) && $OoscUser['unique_code'] != '' ? $OoscUser['unique_code']: NULL;
                 $email = $OoscUser['email'];
-                $password = $OoscUser['password'];
+                $password = isset($OoscUser['password'])?$OoscUser['password']:'';
                 $contact_no = isset($OoscUser['contact_no']) && !empty($OoscUser['contact_no']) ? $OoscUser['contact_no'] : NULL;
                 
                 // User details
                 $user_details = array();
                 $user_details['OoscUser'] = array(
                     'ou_user_type_id' => $user_type_id,
-                    'ou_user_first_name' => ucwords($user_first_name),
-                    'ou_user_last_name' => ucwords($user_last_name),
-                    'ou_user_name' => $username,
-                    'ou_user_unique_code' => $unique_code,
-                    'ou_email_id' => !empty($email) ? $email : NULL,
+                    'ou_user_first_name' => ucwords(htmlentities($user_first_name)),
+                    'ou_user_last_name' => ucwords(htmlentities($user_last_name)),
+                    'ou_user_name' => htmlentities($username),
+                    'ou_user_unique_code' => !empty(htmlentities($unique_code)) ? htmlentities($unique_code) : NULL,
+                    'ou_email_id' => !empty(htmlentities($email)) ? htmlentities($email) : NULL,
                     'ou_password' => Security::hash($password, 'blowfish', false),
-                    'ou_user_contact_no' => $contact_no,
+                    'ou_user_contact_no' => htmlentities($contact_no),
                     'ou_date_added' => date("Y-m-d H:i:s")
                 );
                 $validated = true;
@@ -1014,21 +1417,31 @@ class UsersController extends AppController {
                         $record_count = $this->OoscUser->find('count', array('conditions' => array('ou_email_id' => $email, 'ou_id !=' => (int) $user_id)));
                     }
                     $record_count1 = $this->OoscUser->find('count', array('conditions' => array('ou_user_name' => $username, 'ou_id !=' => (int) $user_id)));
+                    
+                    if($unique_code != '' && $unique_code != NULL){
                     $record_count2 = $this->OoscUser->find('count', array('conditions' => array('ou_user_unique_code' => $unique_code, 'ou_id !=' => (int) $user_id)));
+                    }
                 } else {
                     // Record count to check email id and username exist during adding user.
                     if (isset($email) && !empty($email)) {
                         $record_count = $this->OoscUser->find('count', array('conditions' => array('ou_email_id' => $email)));
                     }
+                    
+                    //Commented by Arihant Jain as multiple teachers can be created for one school so username will have to be entered.
                     //BOC: Made changes to not validate the username while adding new surveyor. As username will updated by the "User Area" module by the schoold code. By Akash Roshan On 17-November-2020 PM ID: 119820
-                    if($user_type_id == '8') {
-                        $record_count1 = 0;
-                    }
+                    //if($user_type_id == '8') {
+                    //    $record_count1 = 0;
+                    //}
                     //EOC: Made changes to not validate the username while adding new surveyor. As username will updated by the "User Area" module by the schoold code. By Akash Roshan On 17-November-2020 PM ID: 119820
-                    else {
-                        $record_count1 = $this->OoscUser->find('count', array('conditions' => array('ou_user_name' => $username)));
-                    }
+                    //else {
+                    //    $record_count1 = $this->OoscUser->find('count', array('conditions' => array('ou_user_name' => $username)));
+                    //}
+                    
+                    $record_count1 = $this->OoscUser->find('count', array('conditions' => array('ou_user_name' => $username)));
+                    
+                    if($unique_code != '' && $unique_code != NULL){
                     $record_count2 = $this->OoscUser->find('count', array('conditions' => array('ou_user_unique_code' => $unique_code)));
+                }
                 }
 
                 if (isset($record_count) && $record_count > 0) {
@@ -1055,6 +1468,10 @@ class UsersController extends AppController {
                         }
                         unset($user_details['OoscUser']['ou_date_added']);
                     } else {
+                        //Set the default password status and reset token as so that after first login, user have to reset the password. Added by Arihant Jain on 29-Sep-2021 (PM ID: 124804)
+                        $user_details['OoscUser']['ou_reset_password_token'] = parent::resetPasswordTokenGenerator();
+                        $user_details['OoscUser']['ou_default_password_status'] = 1;
+                        
                         // To add user 
                         $this->OoscUser->create();
                     }
@@ -1066,7 +1483,6 @@ class UsersController extends AppController {
                         }
                         
                         //Map User with selected Areas
-                        
                         
                         if (!$edit) {
                             //Audit Log Entry
@@ -1396,15 +1812,14 @@ class UsersController extends AppController {
                     // Table heading
                     $tableHeader = array(
                         array('label' => __('S.No.')),
-
                         array('label' => __('Name')),
                         array('label' => __('Username')),
                         array('label' => __('Email')),
-                        array('label' => __('Unique Code')),
+                        array('label' => __('Employee ID')),
                         array('label' => __('Contact No.')),
                         array('label' => __('User Type')),
                         array('label' => __('Status')),
-                        array('label' => __('Added On'))
+                        array('label' => __('Added/Updated On'))
                     );
                     
                     // add heading with different font and bold text
@@ -1435,7 +1850,7 @@ class UsersController extends AppController {
                     $tableHeader = array(
                         array('label' => __('S.No.')),
                         array('label' => __('User Type')),
-                        array('label' => __('Added On')),
+                        array('label' => __('Added/Updated On')),
                     );
                      // add heading with different font and bold text
                     $this->PhpExcel->addTableHeader($tableHeader, array('bold' => true));
@@ -1466,12 +1881,14 @@ class UsersController extends AppController {
                         array('label' => __('S.No.')),
                         array('label' => __('Name')),
                         array('label' => __('District')),
-                        array('label' => __('Block')),
+                        array('label' => __('Zone')),
                         array('label' => __('Cluster')),
-                        array('label' => __('Panchayat')),
-                        array('label' => __('Village')),
-                        array('label' => __('Tola')),
-                        array('label' => __('Added On'))
+                        array('label' => __('Panchayat/Municipal')),
+                        array('label' => __('Village/Ward')),
+                        array('label' => __('Habitation')),
+                        array('label' => __('School')),
+                        array('label' => __('UDise Code')),
+                        array('label' => __('Date Added/Updated'))
                     );
                     
                     // add heading with different font and bold text
@@ -1490,6 +1907,8 @@ class UsersController extends AppController {
                                 isset($user['OoscPanchayat']['op_panchayat_name']) && !empty($user['OoscPanchayat']['op_panchayat_name']) ? $user['OoscPanchayat']['op_panchayat_name'] : 'NA',
                                 isset($user['OoscVillage']['ov_village_name']) && !empty($user['OoscVillage']['ov_village_name']) ? $user['OoscVillage']['ov_village_name'] : 'NA',
                                 isset($user['OoscHabitation']['oh_habitation_name']) && !empty($user['OoscHabitation']['oh_habitation_name']) ? $user['OoscHabitation']['oh_habitation_name'] : 'NA',
+                                isset($user['OoscDiseCode']['odc_school_name']) && !empty($user['OoscDiseCode']['odc_school_name']) ? $user['OoscDiseCode']['odc_school_name'] : 'NA',
+                                isset($user['OoscDiseCode']['odc_dise_code']) && !empty($user['OoscDiseCode']['odc_dise_code']) ? $user['OoscDiseCode']['odc_dise_code'] : 'NA',
                                 PHPExcel_Shared_Date::PHPToExcel(strtotime($user['OoscUserArea']['oua_date_added'])) . '##DateFormat',
                             ));
                             $record_counter++; 
@@ -1619,5 +2038,275 @@ class UsersController extends AppController {
      * Function Name: schoolAllocatedOtherSurveyor
      * PM ID: 119820
      */
+    
+    ///////////////////////////////////////////////////////////////////////////
+    /* Start:
+     * Function Name: resetPasswordRequestByAdmin
+     * Purpose: This function is to reset the password.
+     * RETURN VALUES:
+     *   N/A
+     * CALLED FROM:
+     *   1. 
+      ////////////////////////CHANGE LOG/////////////////////////////////////////
+     * -------------------------------------------------------------------------
+     * By: Arihant Jain
+     * Date: 27-Sep-2021
+     * PM ID: 124804
+     * CHANGES: FIRST WRITE-UP
+     * -------------------------------------------------------------------------
+      ///////////////////////////////////////////////////////////////////////////
+    */
+    public function resetPasswordRequestByAdmin(){
+        
+        if(isset($this->params->pass[0]) && $this->params->pass[0] == 'resetByAdmin' && isset($this->params->pass[1]) && $this->params->pass[1] != ''){
+            
+            $user_id = $this->params->pass[1];
+            $userDetails = $this->OoscUser->getUser($user_id);
+            if(isset($userDetails) && !empty($userDetails)){
+                
+                if(isset($userDetails['OoscUserType']['out_id']) && ($userDetails['OoscUserType']['out_id'] == 2 || $userDetails['OoscUserType']['out_id'] == 3 || $userDetails['OoscUserType']['out_id'] == 4 || $userDetails['OoscUserType']['out_id'] == 6)){
+                    
+                    if(isset($userDetails['OoscUser']['ou_email_id']) && $userDetails['OoscUser']['ou_email_id'] != ''){
+                        
+                        $resetPasswordToken = rand(100000000000000, 9999999999999999);
+                        
+                        if ($this->OoscUser->updateAll(
+                            array('ou_reset_password_token' => "'".$resetPasswordToken."'"),
+                            array('ou_id' => (int)$user_id)
+                        )) {
+                            //reset Password Email to sent
+                            $resetEmailData = array(
+                                'user_first_name' => $userDetails['OoscUser']['ou_user_first_name'],
+                                'user_name' => $userDetails['OoscUser']['ou_user_name'],
+                                'reset_password_url' => Configure::read('SITE_URL') . "users/resetPassword/" . $resetPasswordToken,
+                            );
+                            $resetEmailSubject = 'TALAASH - Reset Password';
+                            $resetEmailTo = trim($userDetails['OoscUser']['ou_email_id']);
+                            $resetEmailCc = '';
+                            $resetEmailTemplate = 'reset_password';
+                            parent::sendMail($resetEmailTo, $resetEmailCc, $resetEmailSubject, $resetEmailData, $resetEmailTemplate, 'smtp', 'html', array());
+                            
+                            //Audit Log Entry
+                            parent::AuditLog($user_id, $userDetails['OoscUser']['ou_user_name'], $userDetails['OoscUserType']['out_user_type'], 'Reset Password Email Sent By Admin.', NULL, NULL, NULL, NULL, $user_id, $userDetails['OoscUser']['ou_user_name'], $userDetails['OoscUserType']['out_user_type']);
+                            parent::_flash($this->Message->getMessage("1193", false), 'success');
+                        } else {
+                            //Audit Log Entry
+                            parent::AuditLog($user_id, $userDetails['OoscUser']['ou_user_name'], $userDetails['OoscUserType']['out_user_type'], 'Failed to sending Reset Password Email by Admin.', NULL, NULL, NULL, NULL, $user_id, $userDetails['OoscUser']['ou_user_name'], $userDetails['OoscUserType']['out_user_type']);
+                            parent::_flash($this->Message->getMessage("1192", false), 'error');
+                        }
+                        $this->redirect(array("action" => "lists"));
+                        
+                    }else{
+                        //error - user should have email while it is not here
+                        parent::_flash($this->Message->getMessage("1191", false), 'error');
+                        $this->redirect(array("action" => "lists"));
+                    }
+                }else if(isset($userDetails['OoscUserType']['out_id']) && ($userDetails['OoscUserType']['out_id'] == 8 || $userDetails['OoscUserType']['out_id'] == 7)){
+                    if(isset($userDetails['OoscUserArea']['oua_dise_code_id']) && $userDetails['OoscUserArea']['oua_dise_code_id'] != ''){
+                        
+                        $disecodeOfUser = $this->OoscDiseCode->getDiseCode($userDetails['OoscUserArea']['oua_dise_code_id']);
+                        $password = Security::hash($disecodeOfUser['OoscDiseCode']['odc_dise_code'], 'blowfish', false);
+                        
+                        $resetPasswordToken = rand(100000000000000, 9999999999999999);
+                        if ($this->OoscUser->updateAll(
+                            array('ou_password' => "'".$password."'", 'ou_default_password_status' => 1, 'ou_reset_password_token' => "'".$resetPasswordToken."'"),
+                            array('ou_id' => (int)$user_id)
+                        )) {
+                            
+                            if(isset($userDetails['OoscUser']['ou_email_id']) && $userDetails['OoscUser']['ou_email_id'] != ''){
+                                //reset Password Email to sent
+                                $resetEmailData = array(
+                                    'user_first_name' => $userDetails['OoscUser']['ou_user_first_name'],
+                                    'user_name' => $userDetails['OoscUser']['ou_user_name']
+                                );
+                                $resetEmailSubject = 'TALAASH - Password set to Default Password';
+                                $resetEmailTo = trim($userDetails['OoscUser']['ou_email_id']);
+                                $resetEmailCc = '';
+                                $resetEmailTemplate = 'set_default_password';
+                                parent::sendMail($resetEmailTo, $resetEmailCc, $resetEmailSubject, $resetEmailData, $resetEmailTemplate, 'smtp', 'html', array());
+                            }
+                            
+                            //Audit Log Entry
+                            parent::AuditLog($user_id, $userDetails['OoscUser']['ou_user_name'], $userDetails['OoscUserType']['out_user_type'], 'Password Reset By Admin.', NULL, NULL, NULL, NULL, $user_id, $userDetails['OoscUser']['ou_user_name'], $userDetails['OoscUserType']['out_user_type']);
+                            parent::_flash($this->Message->getMessage("1195", false), 'success');
+                        } else {
+                            //Audit Log Entry
+                            parent::AuditLog($user_id, $userDetails['OoscUser']['ou_user_name'], $userDetails['OoscUserType']['out_user_type'], 'Failed to Reset Password by Admin.', NULL, NULL, NULL, NULL, $user_id, $userDetails['OoscUser']['ou_user_name'], $userDetails['OoscUserType']['out_user_type']);
+                            parent::_flash($this->Message->getMessage("1096", false), 'error');
+                        }
+                        $this->redirect(array("action" => "lists"));
+                    }else{
+                        //error - user is not mapped with area
+                        parent::_flash($this->Message->getMessage("1190", false), 'error');
+                        $this->redirect(array("action" => "lists"));
+                    }
+                }
+                
+            }else{
+                //error - user does not exist
+                parent::_flash($this->Message->getMessage("1003", false), 'error');
+                $this->redirect(array("action" => "lists"));
+            }
+        }else{
+            $this->redirect(array("action" => "lists"));
+        }
+        die;
+    }
+    /* End:
+     * Function Name: resetPasswordRequestByAdmin
+     * PM ID: 124804
+     */
+    
+    
+    ///////////////////////////////////////////////////////////////////////////
+    /* Start:
+     * Function Name: resetPassword
+     * Purpose: This function is to reset the password.
+     * RETURN VALUES:
+     *   N/A
+     * CALLED FROM:
+     *   1. 
+      ////////////////////////CHANGE LOG/////////////////////////////////////////
+     * -------------------------------------------------------------------------
+     * By: Arihant Jain
+     * Date: 27-Sep-2021
+     * PM ID: 124804
+     * CHANGES: FIRST WRITE-UP
+     * -------------------------------------------------------------------------
+      ///////////////////////////////////////////////////////////////////////////
+    */
+    public function resetPassword(){
+        
+        if(isset($this->params->pass[0]) && isset($this->params->pass[0]) != ''){
+            
+            $checkIfTokenExistForUser = $this->OoscUser->getUserByResetPasswordToken(trim($this->params->pass[0]));
+            if(!(isset($checkIfTokenExistForUser) && !empty($checkIfTokenExistForUser))){ //Condition if token not exist
+                $this->set('link_error_status', 'true');
+                $this->set('link_error_status', $this->Message->getMessage("2006", false));
+            }else if(isset($this->request->data['OoscUser'])){
+                $resetPasswordToken = isset($this->params->pass[0])? $this->params->pass[0]: '';
+                $resetPasswordUserName = isset($this->request->data['OoscUser']['ou_user_name'])? $this->request->data['OoscUser']['ou_user_name']: '';
+                $resetPasswordPassword = isset($this->request->data['OoscUser']['ou_password'])? $this->request->data['OoscUser']['ou_password']: '';
+                
+                //Check if entered user name exist or not
+                $resetPasswordUsers = $this->OoscUser->getUserByUserName($resetPasswordUserName);
+                if (isset($resetPasswordUsers) && !empty($resetPasswordUsers)) {
+                    //Check if token from URL and token for user match
+                    if(isset($resetPasswordUsers['OoscUser']['ou_reset_password_token']) && $resetPasswordUsers['OoscUser']['ou_reset_password_token'] == $resetPasswordToken){
+
+                        $password = Security::hash($resetPasswordPassword, 'blowfish', false);
+                        if ($this->OoscUser->updateAll(
+                            array('ou_password' => "'".$password."'", 'ou_default_password_status' => 0, 'ou_reset_password_token' => NULL),
+                            array('ou_id' => (int)$resetPasswordUsers['OoscUser']['ou_id'])
+                        )) {
+                            //Audit Log Entry
+                            parent::AuditLog($resetPasswordUsers['OoscUser']['ou_id'], $resetPasswordUsers['OoscUser']['ou_user_name'], $resetPasswordUsers['OoscUserType']['out_user_type'], 'Password Reset By Front End User.', NULL, NULL, NULL, NULL, $resetPasswordUsers['OoscUser']['ou_id'], $resetPasswordUsers['OoscUser']['ou_user_name'], $resetPasswordUsers['OoscUserType']['out_user_type']);
+                            $this->Session->destroy();
+                            $this->Session->write('Auth.redirect', '/dashboards/home');//Redirect to dashboard page so that reset password page could not open again
+                            parent::_flash($this->Message->getMessage("1196", false), 'success'); //Success - Password Reset Successfully
+                            $this->redirect(array("action" => "login"));
+                        } else {
+                            //Audit Log Entry
+                            parent::AuditLog($resetPasswordUsers['OoscUser']['ou_id'], $resetPasswordUsers['OoscUser']['ou_user_name'], $resetPasswordUsers['OoscUserType']['out_user_type'], 'Failed to Reset Password by Front End User.', NULL, NULL, NULL, NULL, $resetPasswordUsers['OoscUser']['ou_id'], $resetPasswordUsers['OoscUser']['ou_user_name'], $resetPasswordUsers['OoscUserType']['out_user_type']);
+                            parent::_flash($this->Message->getMessage("1192", false), 'error'); //error - Password could not be Reset. Please try later
+                            $this->redirect(array("action" => "resetPassword", $resetPasswordToken));
+                        }
+                    }else{
+                        parent::_flash($this->Message->getMessage("1197", false), 'error'); //error - reset password link has been expired
+                        $this->redirect(array("action" => "resetPassword", $resetPasswordToken));
+                    }
+                }else{
+                    parent::_flash($this->Message->getMessage("1110", false), 'error'); //error - UserName Does Not Exist
+                    $this->redirect(array("action" => "resetPassword", $resetPasswordToken));
+                }
+            }
+        }else{
+            $this->set('link_error_status', 'true');
+            $this->set('link_error_status', $this->Message->getMessage("2006", false));
+        }
+        $this->layout = "reset_password_layout";
+    }
+    /* End:
+     * Function Name: resetPassword
+     * PM ID: 124804
+     */
+    
+    
+    ///////////////////////////////////////////////////////////////////////////
+    /* Start:
+     * Function Name: forgotPassword
+     * Purpose: This function is to implement the forgot password funcvtionality.
+     * RETURN VALUES:
+     *   N/A
+     * CALLED FROM:
+     *   1. 
+      ////////////////////////CHANGE LOG/////////////////////////////////////////
+     * -------------------------------------------------------------------------
+     * By: Arihant Jain
+     * Date: 29-Sep-2021
+     * PM ID: 124804
+     * CHANGES: FIRST WRITE-UP
+     * -------------------------------------------------------------------------
+      ///////////////////////////////////////////////////////////////////////////
+    */
+    public function forgetPassword(){
+        
+        if(isset($this->request->data['OoscUser'])){
+            
+            $forgotPasswordUserName = isset($this->request->data['OoscUser']['ou_user_name'])? $this->request->data['OoscUser']['ou_user_name']: '';
+            
+            //Check if entered user name exist or not
+            $forgotPasswordUsers = $this->OoscUser->getUserByUserName($forgotPasswordUserName);
+            if (isset($forgotPasswordUsers) && !empty($forgotPasswordUsers)) {
+                
+                $forgotPasswordEmailAddress = isset($forgotPasswordUsers['OoscUser']['ou_email_id'])? $forgotPasswordUsers['OoscUser']['ou_email_id']: '';
+                
+                if($forgotPasswordEmailAddress != ''){
+                            
+                    $forgotPasswordToken = rand(100000000000000, 9999999999999999);
+                        
+                    if ($this->OoscUser->updateAll(
+                        array('ou_reset_password_token' => "'".$forgotPasswordToken."'"),
+                        array('ou_id' => (int)$forgotPasswordUsers['OoscUser']['ou_id'])
+                    )) {
+                        //reset Password Email to sent
+                        $forgotPasswordEmailData = array(
+                            'user_first_name' => $forgotPasswordUsers['OoscUser']['ou_user_first_name'],
+                            'user_name' => $forgotPasswordUsers['OoscUser']['ou_user_name'],
+                            'reset_password_url' => Configure::read('SITE_URL') . "users/resetPassword/" . $forgotPasswordToken,
+                        );
+                        $forgotPasswordEmailSubject = 'TALAASH - Reset Password';
+                        $forgotPasswordEmailTo = trim($forgotPasswordUsers['OoscUser']['ou_email_id']);
+                        $forgotPasswordEmailCc = '';
+                        $forgotPasswordEmailTemplate = 'reset_password';
+                        parent::sendMail($forgotPasswordEmailTo, $forgotPasswordEmailCc, $forgotPasswordEmailSubject, $forgotPasswordEmailData, $forgotPasswordEmailTemplate, 'smtp', 'html', array());
+                        
+                        //Audit Log Entry
+                        parent::AuditLog($forgotPasswordUsers['OoscUser']['ou_id'], $forgotPasswordUsers['OoscUser']['ou_user_name'], $forgotPasswordUsers['OoscUserType']['out_user_type'], 'Reset Password Email Request Completed.', NULL, NULL, NULL, NULL, $forgotPasswordUsers['OoscUser']['ou_id'], $forgotPasswordUsers['OoscUser']['ou_user_name'], $forgotPasswordUsers['OoscUserType']['out_user_type']);
+                        $success_message = $this->Message->getMessage("1193", false).' to '. parent::maskEmailAddress($forgotPasswordUsers['OoscUser']['ou_email_id']);
+                        parent::_flash($success_message, 'success');
+                    } else {
+                        //Audit Log Entry
+                        parent::AuditLog($forgotPasswordUsers['OoscUser']['ou_id'], $forgotPasswordUsers['OoscUser']['ou_user_name'], $forgotPasswordUsers['OoscUserType']['out_user_type'], 'Failed to sending Reset Password Email Requested by User.', NULL, NULL, NULL, NULL, $forgotPasswordUsers['OoscUser']['ou_id'], $forgotPasswordUsers['OoscUser']['ou_user_name'], $forgotPasswordUsers['OoscUserType']['out_user_type']);
+                        parent::_flash($this->Message->getMessage("1192", false), 'error');
+                    }
+                    $this->redirect(array("action" => "forgetPassword"));
+                    
+                }else{
+                    parent::_flash($this->Message->getMessage("1198", false), 'error'); //Error - Email does not exist, ask your upper level officer to reset to default password.
+                    $this->redirect(array("action" => "forgetPassword"));   
+                }
+            }else{
+                parent::_flash($this->Message->getMessage("1110", false), 'error'); //error - UserName Does Not Exist
+                $this->redirect(array("action" => "forgetPassword"));
+            }
+        }
+        $this->layout = "forgot_password_layout";
+    }
+    /* End:
+     * Function Name: forgotPassword
+     * PM ID: 124804
+     */
+    
 }
 ?>

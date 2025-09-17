@@ -34,14 +34,14 @@ class OoscVillage extends AppModel {
     public $name = 'OoscVillage';
     public $primaryKey = 'ov_id';    
     public $belongsTo = array(
-        'OoscPanchayat' => array(
-            'className'     => 'OoscPanchayat',
-            'foreignKey'    => 'ov_panchayat_id'
-        ),
-        'OoscCluster' => array(
-            'className'     => 'OoscCluster',
-            'foreignKey'    => 'ov_cluster_id'
-        ), 
+        //'OoscPanchayat' => array(
+        //    'className'     => 'OoscPanchayat',
+        //    'foreignKey'    => 'ov_panchayat_id'
+        //),
+        //'OoscCluster' => array(
+        //    'className'     => 'OoscCluster',
+        //    'foreignKey'    => 'ov_cluster_id'
+        //),
         'OoscBlock' => array(
             'className'     => 'OoscBlock',
             'foreignKey'    => 'ov_block_id'
@@ -69,20 +69,20 @@ class OoscVillage extends AppModel {
                                     'fields'     => array('oh_village_id'),
                                     'table'      => $db->fullTableName($this->OoscHabitation),
                                     'alias'      => 'OoscHabitation',
-                                    'conditions' => array('oh_id' => (int) $module_id)
+                                    'conditions' => array('oh_id' => $module_id)
                                 ),
                                 $this->OoscHabitation
                             );
                             $subQuery = 'ov_id IN (' . $subQuery . ') ';
                             $subQueryExpression = $db->expression($subQuery);
-                            return $this->find('all', array('conditions' => array('ov_cluster_id' => (int) $clusterID, 'OR' => array('ov_status' => (int)$status, $subQueryExpression)),'order'=> array('ov_village_name ASC')));
+                            return $this->find('all', array('conditions' => array('ov_cluster_id' => $clusterID, 'OR' => array('ov_status' => (int)$status, $subQueryExpression)),'order'=> array('ov_village_name ASC')));
                             break;
                     }
                 } else {
-                    return $this->find('all', array('conditions' => array('ov_status' => (int)$status, 'ov_cluster_id' => (int) $clusterID),'order'=> array('ov_village_name ASC')));
+                    return $this->find('all', array('conditions' => array('ov_status' => (int)$status, 'ov_cluster_id' => $clusterID),'order'=> array('ov_village_name ASC')));
                 }
             } else {
-                return $this->find('all', array('conditions' => array('ov_cluster_id' => (int) $clusterID),'order'=> array('ov_village_name ASC')));
+                return $this->find('all', array('conditions' => array('ov_cluster_id' => $clusterID),'order'=> array('ov_village_name ASC')));
             }
         } else {
             if(isset($status) && is_numeric($status) != '') {
@@ -97,7 +97,7 @@ class OoscVillage extends AppModel {
                                     'fields'     => array('oh_village_id'),
                                     'table'      => $db->fullTableName($this->OoscHabitation),
                                     'alias'      => 'OoscHabitation',
-                                    'conditions' => array('oh_id' => (int) $module_id)
+                                    'conditions' => array('oh_id' => $module_id)
                                 ),
                                 $this->OoscHabitation
                             );
@@ -124,7 +124,7 @@ class OoscVillage extends AppModel {
             $conditions['ov_status'] = (int) $status;
         }
         if (isset($id) && !empty($id)) {
-            $conditions['ov_id'] = (int) $id;
+            $conditions['ov_id'] = $id;
         }
         return $this->find('first', array('conditions' => $conditions));
     }
@@ -187,7 +187,7 @@ class OoscVillage extends AppModel {
             //Get All Villages by block
             $villages = $this->find("all", array(
                     'conditions' => array(
-                        'ov_block_id' => (int) $block_id,
+                        'ov_block_id' => $block_id,
                         'ov_status' => 1
                     ),
                     'joins' => array(
@@ -218,7 +218,7 @@ class OoscVillage extends AppModel {
             //Get All Villages by block
             $villages = $this->find("all", array(
                     'conditions' => array(
-                        'ov_panchayat_id' => (int) $panchayat_id,
+                        'ov_panchayat_id' => $panchayat_id,
                         'ov_status' => 1
                     ),
                     'joins' => array(
@@ -236,19 +236,31 @@ class OoscVillage extends AppModel {
     /**
      * Function to get Villages details by Block ID for dropdown
      */
-    public function getVillageByBlockDropDown($block_id) {
+    public function getVillageByBlockDropDown($block_id, $status = '', $extra_condition = array()) {
         if (isset($block_id) && !empty($block_id)) {
+            if(isset($status) && $status == '1'){
+                //Get All Villages by block
+                $villages = $this->find("all", array(
+                        'conditions' => array(
+                            'ov_block_id' => $block_id,
+                            'ov_status' => 1,
+                            $extra_condition
+                        )
+                    )
+                );
+                return $villages;
+            }else{
             //Get All Villages by block
             $villages = $this->find("all", array(
                     'conditions' => array(
-                        'ov_block_id' => (int) $block_id,
-                        'ov_status' => 1
+                        'ov_block_id' => $block_id,
+                        $extra_condition
                     )
                 )
             );
             return $villages;
         }
-        
+        }
         return '';
     }
     
@@ -279,7 +291,7 @@ class OoscVillage extends AppModel {
                 //Get All Villages by panchayat
                 $villages = $this->find("all", array(
                         'conditions' => array(
-                            'ov_panchayat_id' => (int) $panchayat_id,
+                            'ov_panchayat_id' => $panchayat_id,
                             'ov_status' => 1,
                             $extra_condition,
                         ),
@@ -289,7 +301,7 @@ class OoscVillage extends AppModel {
             } else {
                 $villages = $this->find("all", array(
                         'conditions' => array(
-                            'ov_panchayat_id' => (int) $panchayat_id,
+                            'ov_panchayat_id' => $panchayat_id,
                             $extra_condition,
                         ),
                         'order'=> array('ov_village_name ASC')
@@ -349,6 +361,25 @@ class OoscVillage extends AppModel {
             return $userAreas;
         }
         return false;
+    }
+    
+    /*
+     * Function to Get Village By an array of village IDs
+     * author: Saurav Choudhary
+     * task ID: 127610
+     * date: 04-Feb-2022
+     */
+    public function getVillagesByIds($id = array(), $status ='') {
+        //to remove the default joins
+        $this->recursive = -1;
+        $conditions = array();
+        if(isset($status) && $status !=''){
+            $conditions['ov_status'] = (int) $status;
+        }
+        if (isset($id) && !empty($id)) {
+            $conditions['ov_id'] = $id;
+        }
+        return $this->find('first', array('conditions' => $conditions));
     }
     
     

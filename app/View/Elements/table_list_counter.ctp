@@ -9,7 +9,7 @@ if (isset($this->params['named']['listCount']) && !empty($this->params['named'][
 }
 ?>
 <div class="pl-5 pr-5 pt-15">
-    <div class="col-sm-12 form-group">
+    <div class="col-sm-6 form-group">
         <div class="table_list_count">
             <label>Show 
                 <select name="basic-table_length" aria-controls="basic-table" class="form-control input-xs select" onchange="window.location.href='<?php echo str_replace($replaceArray, "", $pageURL); ?>/listCount:'+this.value">
@@ -22,5 +22,14 @@ if (isset($this->params['named']['listCount']) && !empty($this->params['named'][
             </label>
         </div>
     </div>
+    <?php
+    //BOC: added export button only for Survey -> reportedChildrenList page (by Saurav Choudhary : saurav.chaudhary@velsof.com; Task ID : 121681)
+    if($this->params['controller'] == 'survey' && $this->params['action'] == 'reportedChildrenList'){?>
+    <div class="text-right mb-5 mt-5 mr-10">
+        <a href="#" class="btn btn-warning" data-toggle = "modal" data-target = "#reported_child_export_type"><i class="icon-file-spreadsheet"></i> Export</a>
+    </div>
+    <?php 
+    //EOC: added export button only for Survey -> reportedChildrenList page (by Saurav Choudhary : saurav.chaudhary@velsof.com; Task ID : 121681)
+    }?>
 </div>
 

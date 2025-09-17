@@ -1,2 +1,2 @@
-# OOSC Gujrat
+# oosc-jammukashmir
 

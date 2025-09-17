@@ -1,0 +1,540 @@
+2021-12-21 10:06:21	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:08:10	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:09:09	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:09:32	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:09:35	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:09:36	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:09:39	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:09:44	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:09:54	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:10:19	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:14:50	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:15:11	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:26:12	API: postSurveyDetails; RESPONSE: <pre class="cake-error"><a href="javascript:void(0);" onclick="document.getElementById('cakeErr61c1abc49cc59-trace').style.display = (document.getElementById('cakeErr61c1abc49cc59-trace').style.display == 'none' ? '' : 'none');"><b>Notice</b> (8)</a>: Undefined index: is_migrated [<b>APP/Model/OoscHouseholdTempDetail.php</b>, line <b>583</b>]<div id="cakeErr61c1abc49cc59-trace" class="cake-stack-trace" style="display: none;"><a href="javascript:void(0);" onclick="document.getElementById('cakeErr61c1abc49cc59-code').style.display = (document.getElementById('cakeErr61c1abc49cc59-code').style.display == 'none' ? '' : 'none')">Code</a> <a href="javascript:void(0);" onclick="document.getElementById('cakeErr61c1abc49cc59-context').style.display = (document.getElementById('cakeErr61c1abc49cc59-context').style.display == 'none' ? '' : 'none')">Context</a><pre id="cakeErr61c1abc49cc59-code" class="cake-code-dump" style="display: none;"><code><span style="color: #000000"><span style="color: #0000BB">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #DD0000">'ohd_16_17_dropped_out_girls'&nbsp;</span><span style="color: #007700">=&gt;&nbsp;(int)&nbsp;</span><span style="color: #0000BB">$data</span><span style="color: #007700">[</span><span style="color: #DD0000">'drop_girls_1617'</span><span style="color: #007700">],*/</span></span></code>
+<code><span style="color: #000000"><span style="color: #0000BB">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #FF8000">//EOC-Columns&nbsp;added&nbsp;to&nbsp;capture&nbsp;OOSC&nbsp;Count&nbsp;by&nbsp;Population,&nbsp;Enrolment&nbsp;and&nbsp;Other&nbsp;Status&nbsp;-&nbsp;added&nbsp;by&nbsp;Harsh&nbsp;Agarwal&nbsp;on&nbsp;23-Nov-2020</span></span></code>
+<span class="code-highlight"><code><span style="color: #000000"><span style="color: #0000BB">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #DD0000">'ohd_is_migrated'&nbsp;</span><span style="color: #007700">=&gt;&nbsp;(int)&nbsp;</span><span style="color: #0000BB">$data</span><span style="color: #007700">[</span><span style="color: #DD0000">'is_migrated'</span><span style="color: #007700">],</span></span></code></span></pre><pre id="cakeErr61c1abc49cc59-context" class="cake-context" style="display: none;">$user_id = &#039;29140&#039;
+$habitation_id = &#039;001&#039;
+$data = array(
+	&#039;habitation_id&#039; =&gt; &#039;001&#039;,
+	&#039;household_code&#039; =&gt; &#039;404&#039;,
+	&#039;household_head&#039; =&gt; &#039;Priya&#039;,
+	&#039;gender&#039; =&gt; &#039;2&#039;,
+	&#039;marital_status&#039; =&gt; &#039;1&#039;,
+	&#039;religion&#039; =&gt; &#039;6&#039;,
+	&#039;social_group&#039; =&gt; &#039;15&#039;,
+	&#039;main_occupation&#039; =&gt; &#039;24&#039;,
+	&#039;is_in_bpl&#039; =&gt; &#039;1&#039;,
+	&#039;total_members&#039; =&gt; &#039;4&#039;,
+	&#039;total_male&#039; =&gt; &#039;2&#039;,
+	&#039;total_female&#039; =&gt; &#039;2&#039;,
+	&#039;total_transgender&#039; =&gt; &#039;0&#039;,
+	&#039;0_2_years&#039; =&gt; &#039;0&#039;,
+	&#039;3_5_years&#039; =&gt; &#039;1&#039;,
+	&#039;6_13_years&#039; =&gt; &#039;0&#039;,
+	&#039;14_18_years&#039; =&gt; &#039;0&#039;,
+	&#039;6_10_years&#039; =&gt; &#039;1&#039;,
+	&#039;11_13_years&#039; =&gt; &#039;0&#039;,
+	&#039;14_15_years&#039; =&gt; &#039;0&#039;,
+	&#039;16_17_years&#039; =&gt; &#039;0&#039;,
+	&#039;18_plus_years&#039; =&gt; &#039;0&#039;,
+	&#039;migration_category&#039; =&gt; &#039;120&#039;,
+	&#039;when_migrated&#039; =&gt; &#039;11-2021&#039;,
+	&#039;when_return&#039; =&gt; &#039;12-2021&#039;,
+	&#039;where_migrated&#039; =&gt; &#039;29&#039;,
+	&#039;state_where_migrated&#039; =&gt; &#039;125&#039;,
+	&#039;who_migrated&#039; =&gt; &#039;35&#039;,
+	&#039;approval_status&#039; =&gt; &#039;1&#039;,
+	&#039;latitude&#039; =&gt; &#039;25.6126384&#039;,
+	&#039;longitude&#039; =&gt; &#039;85.1681883&#039;,
+	&#039;household_mobile1&#039; =&gt; &#039;&#039;,
+	&#039;household_mobile2&#039; =&gt; &#039;&#039;,
+	&#039;children&#039; =&gt; array(
+		(int) 0 =&gt; array(
+			&#039;id&#039; =&gt; &#039;&#039;,
+			&#039;household_code&#039; =&gt; &#039;404&#039;,
+			&#039;child_name&#039; =&gt; &#039;TANYA&#039;,
+			&#039;s_no&#039; =&gt; &#039;100&#039;,
+			&#039;father_name&#039; =&gt; &#039;SHREY&#039;,
+			&#039;mother_name&#039; =&gt; &#039;SHOUMYA&#039;,
+			&#039;dob&#039; =&gt; &#039;28-3-2018&#039;,
+			&#039;age&#039; =&gt; &#039;3&#039;,
+			&#039;gender&#039; =&gt; &#039;2&#039;,
+			&#039;marital_status&#039; =&gt; &#039;&#039;,
+			&#039;aadhar_status&#039; =&gt; &#039;162&#039;,
+			&#039;aadhar_number&#039; =&gt; &#039;&#039;,
+			&#039;dob_source&#039; =&gt; &#039;164&#039;,
+			&#039;is_child_disabled&#039; =&gt; &#039;1&#039;,
+			&#039;disability_type&#039; =&gt; &#039;&#039;,
+			&#039;seeing_status&#039; =&gt; &#039;226&#039;,
+			&#039;hearing_status&#039; =&gt; &#039;226&#039;,
+			&#039;walking_status&#039; =&gt; &#039;226&#039;,
+			&#039;fine_motor_status&#039; =&gt; &#039;226&#039;,
+			&#039;comm_understanding_status&#039; =&gt; &#039;226&#039;,
+			&#039;comm_understood_status&#039; =&gt; &#039;226&#039;,
+			&#039;concentrating_status&#039; =&gt; &#039;226&#039;,
+			&#039;accepting_change_status&#039; =&gt; &#039;226&#039;,
+			&#039;behaviour_status&#039; =&gt; &#039;226&#039;,
+			&#039;making_friends_status&#039; =&gt; &#039;226&#039;,
+			&#039;is_child_engaged&#039; =&gt; &#039;1&#039;,
+			&#039;work_status&#039; =&gt; &#039;&#039;,
+			&#039;education_status&#039; =&gt; &#039;346&#039;,
+			&#039;enrolled_class&#039; =&gt; &#039;230&#039;,
+			&#039;enrolled_institute&#039; =&gt; &#039;51&#039;,
+			&#039;child_status&#039; =&gt; array(
+				[maximum depth reached]
+			),
+			&#039;dropout_class&#039; =&gt; &#039;&#039;,
+			&#039;reason1&#039; =&gt; &#039;&#039;,
+			&#039;reason2&#039; =&gt; &#039;&#039;,
+			&#039;is_commuting_outside&#039; =&gt; &#039;1&#039;,
+			&#039;mode_of_transport&#039; =&gt; &#039;&#039;,
+			&#039;school_distance&#039; =&gt; &#039;&#039;,
+			&#039;covid_status&#039; =&gt; &#039;&#039;,
+			&#039;covid_impact_reason&#039; =&gt; &#039;&#039;,
+			&#039;enroll_plan&#039; =&gt; &#039;&#039;,
+			&#039;enroll_plan_duration&#039; =&gt; &#039;&#039;
+		),
+		(int) 1 =&gt; array(
+			&#039;id&#039; =&gt; &#039;&#039;,
+			&#039;household_code&#039; =&gt; &#039;404&#039;,
+			&#039;child_name&#039; =&gt; &#039;VISHAL&#039;,
+			&#039;s_no&#039; =&gt; &#039;101&#039;,
+			&#039;father_name&#039; =&gt; &#039;SHREY&#039;,
+			&#039;mother_name&#039; =&gt; &#039;SHOUMYA&#039;,
+			&#039;dob&#039; =&gt; &#039;31-3-2015&#039;,
+			&#039;age&#039; =&gt; &#039;6&#039;,
+			&#039;gender&#039; =&gt; &#039;1&#039;,
+			&#039;marital_status&#039; =&gt; &#039;&#039;,
+			&#039;aadhar_status&#039; =&gt; &#039;160&#039;,
+			&#039;aadhar_number&#039; =&gt; &#039;&#039;,
+			&#039;dob_source&#039; =&gt; &#039;164&#039;,
+			&#039;is_child_disabled&#039; =&gt; &#039;1&#039;,
+			&#039;disability_type&#039; =&gt; &#039;&#039;,
+			&#039;seeing_status&#039; =&gt; &#039;226&#039;,
+			&#039;hearing_status&#039; =&gt; &#039;226&#039;,
+			&#039;walking_status&#039; =&gt; &#039;226&#039;,
+			&#039;fine_motor_status&#039; =&gt; &#039;226&#039;,
+			&#039;comm_understanding_status&#039; =&gt; &#039;226&#039;,
+			&#039;comm_understood_status&#039; =&gt; &#039;226&#039;,
+			&#039;concentrating_status&#039; =&gt; &#039;226&#039;,
+			&#039;accepting_change_status&#039; =&gt; &#039;226&#039;,
+			&#039;behaviour_status&#039; =&gt; &#039;226&#039;,
+			&#039;making_friends_status&#039; =&gt; &#039;226&#039;,
+			&#039;is_child_engaged&#039; =&gt; &#039;1&#039;,
+			&#039;work_status&#039; =&gt; &#039;&#039;,
+			&#039;education_status&#039; =&gt; &#039;346&#039;,
+			&#039;enrolled_class&#039; =&gt; &#039;229&#039;,
+			&#039;enrolled_institute&#039; =&gt; &#039;51&#039;,
+			&#039;child_status&#039; =&gt; array(
+				[maximum depth reached]
+			),
+			&#039;dropout_class&#039; =&gt; &#039;&#039;,
+			&#039;reason1&#039; =&gt; &#039;&#039;,
+			&#039;reason2&#039; =&gt; &#039;&#039;,
+			&#039;is_commuting_outside&#039; =&gt; &#039;1&#039;,
+			&#039;mode_of_transport&#039; =&gt; &#039;&#039;,
+			&#039;school_distance&#039; =&gt; &#039;&#039;,
+			&#039;covid_status&#039; =&gt; &#039;&#039;,
+			&#039;covid_impact_reason&#039; =&gt; &#039;&#039;,
+			&#039;enroll_plan&#039; =&gt; &#039;&#039;,
+			&#039;enroll_plan_duration&#039; =&gt; &#039;&#039;
+		)
+	)
+)
+$survey_year = &#039;2021&#039;
+$udise_code = &#039;01060100102&#039;
+$habitationDetails = array(
+	&#039;OoscHabitation&#039; =&gt; array(
+		&#039;oh_id&#039; =&gt; &#039;001&#039;,
+		&#039;oh_district_id&#039; =&gt; &#039;0106&#039;,
+		&#039;oh_assembly_id&#039; =&gt; null,
+		&#039;oh_block_id&#039; =&gt; &#039;010601&#039;,
+		&#039;oh_cluster_id&#039; =&gt; null,
+		&#039;oh_panchayat_id&#039; =&gt; null,
+		&#039;oh_village_id&#039; =&gt; &#039;010601001&#039;,
+		&#039;oh_habitation_name&#039; =&gt; &#039;Habitation Test&#039;,
+		&#039;oh_habitation_identifier&#039; =&gt; null,
+		&#039;oh_latitude&#039; =&gt; null,
+		&#039;oh_longitude&#039; =&gt; null,
+		&#039;oh_status&#039; =&gt; true,
+		&#039;oh_date_added&#039; =&gt; &#039;2021-10-12 14:25:52&#039;,
+		&#039;oh_date_updated&#039; =&gt; &#039;2021-10-12 14:25:52&#039;,
+		&#039;oh_index&#039; =&gt; &#039;1&#039;
+	),
+	&#039;OoscVillage&#039; =&gt; array(
+		&#039;ov_id&#039; =&gt; &#039;010601001&#039;,
+		&#039;ov_district_id&#039; =&gt; &#039;0106&#039;,
+		&#039;ov_assembly_id&#039; =&gt; null,
+		&#039;ov_block_id&#039; =&gt; &#039;010601&#039;,
+		&#039;ov_cluster_id&#039; =&gt; null,
+		&#039;ov_panchayat_id&#039; =&gt; null,
+		&#039;ov_village_name&#039; =&gt; &#039;DONI PAWA&#039;,
+		&#039;ov_status&#039; =&gt; true,
+		&#039;ov_date_added&#039; =&gt; &#039;2021-10-12 11:45:26&#039;,
+		&#039;ov_date_updated&#039; =&gt; &#039;2021-10-12 11:45:26&#039;,
+		&#039;ov_index&#039; =&gt; &#039;2075&#039;
+	),
+	&#039;OoscBlock&#039; =&gt; array(
+		&#039;ob_id&#039; =&gt; &#039;010601&#039;,
+		&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,
+		&#039;ob_assembly_id&#039; =&gt; null,
+		&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,
+		&#039;ob_status&#039; =&gt; true,
+		&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,
+		&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;
+	),
+	&#039;OoscDistrict&#039; =&gt; array(
+		&#039;od_id&#039; =&gt; &#039;0106&#039;,
+		&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,
+		&#039;od_status&#039; =&gt; true,
+		&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,
+		&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;
+	)
+)
+$disecodeDetails = array(
+	(int) 0 =&gt; array(
+		&#039;OoscDiseCode&#039; =&gt; array(
+			&#039;odc_id&#039; =&gt; &#039;3941&#039;,
+			&#039;odc_dise_code&#039; =&gt; &#039;01060100102&#039;,
+			&#039;odc_school_name&#039; =&gt; &#039;GMS DONIPAWA&#039;,
+			&#039;odc_district_id&#039; =&gt; &#039;0106&#039;,
+			&#039;odc_assembly_id&#039; =&gt; &#039;0106001&#039;,
+			&#039;odc_cdblock_id&#039; =&gt; null,
+			&#039;odc_block_id&#039; =&gt; &#039;010601&#039;,
+			&#039;odc_cluster_id&#039; =&gt; &#039;0106010001&#039;,
+			&#039;odc_panchayat_id&#039; =&gt; &#039;010601001&#039;,
+			&#039;odc_village_id&#039; =&gt; &#039;010601001&#039;,
+			&#039;odc_rural_urban_status&#039; =&gt; &#039;1&#039;,
+			&#039;odc_school_special_training_center&#039; =&gt; &#039;241&#039;,
+			&#039;odc_status&#039; =&gt; true,
+			&#039;odc_date_added&#039; =&gt; &#039;2021-10-12 12:55:42&#039;,
+			&#039;odc_date_updated&#039; =&gt; &#039;2021-10-12 12:55:42&#039;
+		),
+		&#039;OoscBlock&#039; =&gt; array(
+			&#039;ob_id&#039; =&gt; &#039;010601&#039;,
+			&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,
+			&#039;ob_assembly_id&#039; =&gt; null,
+			&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,
+			&#039;ob_status&#039; =&gt; true,
+			&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,
+			&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;
+		),
+		&#039;OoscDistrict&#039; =&gt; array(
+			&#039;od_id&#039; =&gt; &#039;0106&#039;,
+			&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,
+			&#039;od_status&#039; =&gt; true,
+			&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,
+			&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;
+		)
+	),
+	(int) 1 =&gt; array(
+		&#039;OoscDiseCode&#039; =&gt; array(
+			&#039;odc_id&#039; =&gt; &#039;23577&#039;,
+			&#039;odc_dise_code&#039; =&gt; &#039;01060100102&#039;,
+			&#039;odc_school_name&#039; =&gt; &#039;GMS DONIPAWA&#039;,
+			&#039;odc_district_id&#039; =&gt; &#039;0106&#039;,
+			&#039;odc_assembly_id&#039; =&gt; &#039;0106001&#039;,
+			&#039;odc_cdblock_id&#039; =&gt; null,
+			&#039;odc_block_id&#039; =&gt; &#039;010601&#039;,
+			&#039;odc_cluster_id&#039; =&gt; &#039;0106010001&#039;,
+			&#039;odc_panchayat_id&#039; =&gt; &#039;010601001&#039;,
+			&#039;odc_village_id&#039; =&gt; &#039;010601001&#039;,
+			&#039;odc_rural_urban_status&#039; =&gt; &#039;1&#039;,
+			&#039;odc_school_special_training_center&#039; =&gt; &#039;241&#039;,
+			&#039;odc_status&#039; =&gt; true,
+			&#039;odc_date_added&#039; =&gt; &#039;2021-10-12 16:00:49&#039;,
+			&#039;odc_date_updated&#039; =&gt; &#039;2021-10-12 16:00:49&#039;
+		),
+		&#039;OoscBlock&#039; =&gt; array(
+			&#039;ob_id&#039; =&gt; &#039;010601&#039;,
+			&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,
+			&#039;ob_assembly_id&#039; =&gt; null,
+			&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,
+			&#039;ob_status&#039; =&gt; true,
+			&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,
+			&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;
+		),
+		&#039;OoscDistrict&#039; =&gt; array(
+			&#039;od_id&#039; =&gt; &#039;0106&#039;,
+			&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,
+			&#039;od_status&#039; =&gt; true,
+			&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,
+			&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;
+		)
+	)
+)</pre><pre class="stack-trace">OoscHouseholdTempDetail::insertDetails() - APP/Model/OoscHouseholdTempDetail.php, line 583
+ApiController::postSurveyDetails() - APP/Controller/ApiController.php, line 3554
+ReflectionMethod::invokeArgs() - [internal], line ??
+Controller::invokeAction() - CORE/Cake/Controller/Controller.php, line 491
+Dispatcher::_invoke() - CORE/Cake/Routing/Dispatcher.php, line 193
+Dispatcher::dispatch() - CORE/Cake/Routing/Dispatcher.php, line 167
+[main] - APP/webroot/index.php, line 110</pre></div></pre>{"response":{"status":"success","message":"Data Submitted successfully.","message_code":"1123","timestamp":"2021-12-21 10:26:12","survey_id":28,"children_ids":[{"child_id":"23","sno":"100"},{"child_id":"24","sno":"101"}]}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: Value <pre of type java.lang.String cannot be converted to JSONObject","received_response":"API: postSurveyDetails; RESPONSE: <pre class=\"cake-error\"><a href=\"javascript:void(0);\" onclick=\"document.getElementById('cakeErr61c1abc49cc59-trace').style.display = (document.getElementById('cakeErr61c1abc49cc59-trace').style.display == 'none' ? '' : 'none');\"><b>Notice<\/b> (8)<\/a>: Undefined index: is_migrated [<b>APP\/Model\/OoscHouseholdTempDetail.php<\/b>, line <b>583<\/b>]<div id=\"cakeErr61c1abc49cc59-trace\" class=\"cake-stack-trace\" style=\"display: none;\"><a href=\"javascript:void(0);\" onclick=\"document.getElementById('cakeErr61c1abc49cc59-code').style.display = (document.getElementById('cakeErr61c1abc49cc59-code').style.display == 'none' ? '' : 'none')\">Code<\/a> <a href=\"javascript:void(0);\" onclick=\"document.getElementById('cakeErr61c1abc49cc59-context').style.display = (document.getElementById('cakeErr61c1abc49cc59-context').style.display == 'none' ? '' : 'none')\">Context<\/a><pre id=\"cakeErr61c1abc49cc59-code\" class=\"cake-code-dump\" style=\"display: none;\"><code><span style=\"color: #000000\"><span style=\"color: #0000BB\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<\/span><span style=\"color: #DD0000\">'ohd_16_17_dropped_out_girls'&nbsp;<\/span><span style=\"color: #007700\">=&gt;&nbsp;(int)&nbsp;<\/span><span style=\"color: #0000BB\">$data<\/span><span style=\"color: #007700\">[<\/span><span style=\"color: #DD0000\">'drop_girls_1617'<\/span><span style=\"color: #007700\">],*\/<\/span><\/span><\/code>\n<code><span style=\"color: #000000\"><span style=\"color: #0000BB\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<\/span><span style=\"color: #FF8000\">\/\/EOC-Columns&nbsp;added&nbsp;to&nbsp;capture&nbsp;OOSC&nbsp;Count&nbsp;by&nbsp;Population,&nbsp;Enrolment&nbsp;and&nbsp;Other&nbsp;Status&nbsp;-&nbsp;added&nbsp;by&nbsp;Harsh&nbsp;Agarwal&nbsp;on&nbsp;23-Nov-2020<\/span><\/span><\/code>\n<span class=\"code-highlight\"><code><span style=\"color: #000000\"><span style=\"color: #0000BB\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<\/span><span style=\"color: #DD0000\">'ohd_is_migrated'&nbsp;<\/span><span style=\"color: #007700\">=&gt;&nbsp;(int)&nbsp;<\/span><span style=\"color: #0000BB\">$data<\/span><span style=\"color: #007700\">[<\/span><span style=\"color: #DD0000\">'is_migrated'<\/span><span style=\"color: #007700\">],<\/span><\/span><\/code><\/span><\/pre><pre id=\"cakeErr61c1abc49cc59-context\" class=\"cake-context\" style=\"display: none;\">$user_id = &#039;29140&#039;\n$habitation_id = &#039;001&#039;\n$data = array(\n\t&#039;habitation_id&#039; =&gt; &#039;001&#039;,\n\t&#039;household_code&#039; =&gt; &#039;404&#039;,\n\t&#039;household_head&#039; =&gt; &#039;Priya&#039;,\n\t&#039;gender&#039; =&gt; &#039;2&#039;,\n\t&#039;marital_status&#039; =&gt; &#039;1&#039;,\n\t&#039;religion&#039; =&gt; &#039;6&#039;,\n\t&#039;social_group&#039; =&gt; &#039;15&#039;,\n\t&#039;main_occupation&#039; =&gt; &#039;24&#039;,\n\t&#039;is_in_bpl&#039; =&gt; &#039;1&#039;,\n\t&#039;total_members&#039; =&gt; &#039;4&#039;,\n\t&#039;total_male&#039; =&gt; &#039;2&#039;,\n\t&#039;total_female&#039; =&gt; &#039;2&#039;,\n\t&#039;total_transgender&#039; =&gt; &#039;0&#039;,\n\t&#039;0_2_years&#039; =&gt; &#039;0&#039;,\n\t&#039;3_5_years&#039; =&gt; &#039;1&#039;,\n\t&#039;6_13_years&#039; =&gt; &#039;0&#039;,\n\t&#039;14_18_years&#039; =&gt; &#039;0&#039;,\n\t&#039;6_10_years&#039; =&gt; &#039;1&#039;,\n\t&#039;11_13_years&#039; =&gt; &#039;0&#039;,\n\t&#039;14_15_years&#039; =&gt; &#039;0&#039;,\n\t&#039;16_17_years&#039; =&gt; &#039;0&#039;,\n\t&#039;18_plus_years&#039; =&gt; &#039;0&#039;,\n\t&#039;migration_category&#039; =&gt; &#039;120&#039;,\n\t&#039;when_migrated&#039; =&gt; &#039;11-2021&#039;,\n\t&#039;when_return&#039; =&gt; &#039;12-2021&#039;,\n\t&#039;where_migrated&#039; =&gt; &#039;29&#039;,\n\t&#039;state_where_migrated&#039; =&gt; &#039;125&#039;,\n\t&#039;who_migrated&#039; =&gt; &#039;35&#039;,\n\t&#039;approval_status&#039; =&gt; &#039;1&#039;,\n\t&#039;latitude&#039; =&gt; &#039;25.6126384&#039;,\n\t&#039;longitude&#039; =&gt; &#039;85.1681883&#039;,\n\t&#039;household_mobile1&#039; =&gt; &#039;&#039;,\n\t&#039;household_mobile2&#039; =&gt; &#039;&#039;,\n\t&#039;children&#039; =&gt; array(\n\t\t(int) 0 =&gt; array(\n\t\t\t&#039;id&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;household_code&#039; =&gt; &#039;404&#039;,\n\t\t\t&#039;child_name&#039; =&gt; &#039;TANYA&#039;,\n\t\t\t&#039;s_no&#039; =&gt; &#039;100&#039;,\n\t\t\t&#039;father_name&#039; =&gt; &#039;SHREY&#039;,\n\t\t\t&#039;mother_name&#039; =&gt; &#039;SHOUMYA&#039;,\n\t\t\t&#039;dob&#039; =&gt; &#039;28-3-2018&#039;,\n\t\t\t&#039;age&#039; =&gt; &#039;3&#039;,\n\t\t\t&#039;gender&#039; =&gt; &#039;2&#039;,\n\t\t\t&#039;marital_status&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;aadhar_status&#039; =&gt; &#039;162&#039;,\n\t\t\t&#039;aadhar_number&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;dob_source&#039; =&gt; &#039;164&#039;,\n\t\t\t&#039;is_child_disabled&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;disability_type&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;seeing_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;hearing_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;walking_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;fine_motor_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;comm_understanding_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;comm_understood_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;concentrating_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;accepting_change_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;behaviour_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;making_friends_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;is_child_engaged&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;work_status&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;education_status&#039; =&gt; &#039;346&#039;,\n\t\t\t&#039;enrolled_class&#039; =&gt; &#039;230&#039;,\n\t\t\t&#039;enrolled_institute&#039; =&gt; &#039;51&#039;,\n\t\t\t&#039;child_status&#039; =&gt; array(\n\t\t\t\t[maximum depth reached]\n\t\t\t),\n\t\t\t&#039;dropout_class&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;reason1&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;reason2&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;is_commuting_outside&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;mode_of_transport&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;school_distance&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;covid_status&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;covid_impact_reason&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;enroll_plan&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;enroll_plan_duration&#039; =&gt; &#039;&#039;\n\t\t),\n\t\t(int) 1 =&gt; array(\n\t\t\t&#039;id&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;household_code&#039; =&gt; &#039;404&#039;,\n\t\t\t&#039;child_name&#039; =&gt; &#039;VISHAL&#039;,\n\t\t\t&#039;s_no&#039; =&gt; &#039;101&#039;,\n\t\t\t&#039;father_name&#039; =&gt; &#039;SHREY&#039;,\n\t\t\t&#039;mother_name&#039; =&gt; &#039;SHOUMYA&#039;,\n\t\t\t&#039;dob&#039; =&gt; &#039;31-3-2015&#039;,\n\t\t\t&#039;age&#039; =&gt; &#039;6&#039;,\n\t\t\t&#039;gender&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;marital_status&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;aadhar_status&#039; =&gt; &#039;160&#039;,\n\t\t\t&#039;aadhar_number&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;dob_source&#039; =&gt; &#039;164&#039;,\n\t\t\t&#039;is_child_disabled&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;disability_type&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;seeing_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;hearing_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;walking_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;fine_motor_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;comm_understanding_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;comm_understood_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;concentrating_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;accepting_change_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;behaviour_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;making_friends_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;is_child_engaged&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;work_status&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;education_status&#039; =&gt; &#039;346&#039;,\n\t\t\t&#039;enrolled_class&#039; =&gt; &#039;229&#039;,\n\t\t\t&#039;enrolled_institute&#039; =&gt; &#039;51&#039;,\n\t\t\t&#039;child_status&#039; =&gt; array(\n\t\t\t\t[maximum depth reached]\n\t\t\t),\n\t\t\t&#039;dropout_class&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;reason1&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;reason2&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;is_commuting_outside&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;mode_of_transport&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;school_distance&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;covid_status&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;covid_impact_reason&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;enroll_plan&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;enroll_plan_duration&#039; =&gt; &#039;&#039;\n\t\t)\n\t)\n)\n$survey_year = &#039;2021&#039;\n$udise_code = &#039;01060100102&#039;\n$habitationDetails = array(\n\t&#039;OoscHabitation&#039; =&gt; array(\n\t\t&#039;oh_id&#039; =&gt; &#039;001&#039;,\n\t\t&#039;oh_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t&#039;oh_assembly_id&#039; =&gt; null,\n\t\t&#039;oh_block_id&#039; =&gt; &#039;010601&#039;,\n\t\t&#039;oh_cluster_id&#039; =&gt; null,\n\t\t&#039;oh_panchayat_id&#039; =&gt; null,\n\t\t&#039;oh_village_id&#039; =&gt; &#039;010601001&#039;,\n\t\t&#039;oh_habitation_name&#039; =&gt; &#039;Habitation Test&#039;,\n\t\t&#039;oh_habitation_identifier&#039; =&gt; null,\n\t\t&#039;oh_latitude&#039; =&gt; null,\n\t\t&#039;oh_longitude&#039; =&gt; null,\n\t\t&#039;oh_status&#039; =&gt; true,\n\t\t&#039;oh_date_added&#039; =&gt; &#039;2021-10-12 14:25:52&#039;,\n\t\t&#039;oh_date_updated&#039; =&gt; &#039;2021-10-12 14:25:52&#039;,\n\t\t&#039;oh_index&#039; =&gt; &#039;1&#039;\n\t),\n\t&#039;OoscVillage&#039; =&gt; array(\n\t\t&#039;ov_id&#039; =&gt; &#039;010601001&#039;,\n\t\t&#039;ov_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t&#039;ov_assembly_id&#039; =&gt; null,\n\t\t&#039;ov_block_id&#039; =&gt; &#039;010601&#039;,\n\t\t&#039;ov_cluster_id&#039; =&gt; null,\n\t\t&#039;ov_panchayat_id&#039; =&gt; null,\n\t\t&#039;ov_village_name&#039; =&gt; &#039;DONI PAWA&#039;,\n\t\t&#039;ov_status&#039; =&gt; true,\n\t\t&#039;ov_date_added&#039; =&gt; &#039;2021-10-12 11:45:26&#039;,\n\t\t&#039;ov_date_updated&#039; =&gt; &#039;2021-10-12 11:45:26&#039;,\n\t\t&#039;ov_index&#039; =&gt; &#039;2075&#039;\n\t),\n\t&#039;OoscBlock&#039; =&gt; array(\n\t\t&#039;ob_id&#039; =&gt; &#039;010601&#039;,\n\t\t&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t&#039;ob_assembly_id&#039; =&gt; null,\n\t\t&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,\n\t\t&#039;ob_status&#039; =&gt; true,\n\t\t&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,\n\t\t&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;\n\t),\n\t&#039;OoscDistrict&#039; =&gt; array(\n\t\t&#039;od_id&#039; =&gt; &#039;0106&#039;,\n\t\t&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,\n\t\t&#039;od_status&#039; =&gt; true,\n\t\t&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,\n\t\t&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;\n\t)\n)\n$disecodeDetails = array(\n\t(int) 0 =&gt; array(\n\t\t&#039;OoscDiseCode&#039; =&gt; array(\n\t\t\t&#039;odc_id&#039; =&gt; &#039;3941&#039;,\n\t\t\t&#039;odc_dise_code&#039; =&gt; &#039;01060100102&#039;,\n\t\t\t&#039;odc_school_name&#039; =&gt; &#039;GMS DONIPAWA&#039;,\n\t\t\t&#039;odc_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;odc_assembly_id&#039; =&gt; &#039;0106001&#039;,\n\t\t\t&#039;odc_cdblock_id&#039; =&gt; null,\n\t\t\t&#039;odc_block_id&#039; =&gt; &#039;010601&#039;,\n\t\t\t&#039;odc_cluster_id&#039; =&gt; &#039;0106010001&#039;,\n\t\t\t&#039;odc_panchayat_id&#039; =&gt; &#039;010601001&#039;,\n\t\t\t&#039;odc_village_id&#039; =&gt; &#039;010601001&#039;,\n\t\t\t&#039;odc_rural_urban_status&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;odc_school_special_training_center&#039; =&gt; &#039;241&#039;,\n\t\t\t&#039;odc_status&#039; =&gt; true,\n\t\t\t&#039;odc_date_added&#039; =&gt; &#039;2021-10-12 12:55:42&#039;,\n\t\t\t&#039;odc_date_updated&#039; =&gt; &#039;2021-10-12 12:55:42&#039;\n\t\t),\n\t\t&#039;OoscBlock&#039; =&gt; array(\n\t\t\t&#039;ob_id&#039; =&gt; &#039;010601&#039;,\n\t\t\t&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;ob_assembly_id&#039; =&gt; null,\n\t\t\t&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,\n\t\t\t&#039;ob_status&#039; =&gt; true,\n\t\t\t&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,\n\t\t\t&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;\n\t\t),\n\t\t&#039;OoscDistrict&#039; =&gt; array(\n\t\t\t&#039;od_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,\n\t\t\t&#039;od_status&#039; =&gt; true,\n\t\t\t&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,\n\t\t\t&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;\n\t\t)\n\t),\n\t(int) 1 =&gt; array(\n\t\t&#039;OoscDiseCode&#039; =&gt; array(\n\t\t\t&#039;odc_id&#039; =&gt; &#039;23577&#039;,\n\t\t\t&#039;odc_dise_code&#039; =&gt; &#039;01060100102&#039;,\n\t\t\t&#039;odc_school_name&#039; =&gt; &#039;GMS DONIPAWA&#039;,\n\t\t\t&#039;odc_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;odc_assembly_id&#039; =&gt; &#039;0106001&#039;,\n\t\t\t&#039;odc_cdblock_id&#039; =&gt; null,\n\t\t\t&#039;odc_block_id&#039; =&gt; &#039;010601&#039;,\n\t\t\t&#039;odc_cluster_id&#039; =&gt; &#039;0106010001&#039;,\n\t\t\t&#039;odc_panchayat_id&#039; =&gt; &#039;010601001&#039;,\n\t\t\t&#039;odc_village_id&#039; =&gt; &#039;010601001&#039;,\n\t\t\t&#039;odc_rural_urban_status&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;odc_school_special_training_center&#039; =&gt; &#039;241&#039;,\n\t\t\t&#039;odc_status&#039; =&gt; true,\n\t\t\t&#039;odc_date_added&#039; =&gt; &#039;2021-10-12 16:00:49&#039;,\n\t\t\t&#039;odc_date_updated&#039; =&gt; &#039;2021-10-12 16:00:49&#039;\n\t\t),\n\t\t&#039;OoscBlock&#039; =&gt; array(\n\t\t\t&#039;ob_id&#039; =&gt; &#039;010601&#039;,\n\t\t\t&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;ob_assembly_id&#039; =&gt; null,\n\t\t\t&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,\n\t\t\t&#039;ob_status&#039; =&gt; true,\n\t\t\t&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,\n\t\t\t&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;\n\t\t),\n\t\t&#039;OoscDistrict&#039; =&gt; array(\n\t\t\t&#039;od_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,\n\t\t\t&#039;od_status&#039; =&gt; true,\n\t\t\t&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,\n\t\t\t&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;\n\t\t)\n\t)\n)<\/pre><pre class=\"stack-trace\">OoscHouseholdTempDetail::insertDetails() - APP\/Model\/OoscHouseholdTempDetail.php, line 583\nApiController::postSurveyDetails() - APP\/Controller\/ApiController.php, line 3554\nReflectionMethod::invokeArgs() - [internal], line ??\nController::invokeAction() - CORE\/Cake\/Controller\/Controller.php, line 491\nDispatcher::_invoke() - CORE\/Cake\/Routing\/Dispatcher.php, line 193\nDispatcher::dispatch() - CORE\/Cake\/Routing\/Dispatcher.php, line 167\n[main] - APP\/webroot\/index.php, line 110<\/pre><\/div><\/pre>{\"response\":{\"status\":\"success\",\"message\":\"Data Submitted successfully.\",\"message_code\":\"1123\",\"timestamp\":\"2021-12-21 10:26:12\",\"survey_id\":28,\"children_ids\":[{\"child_id\":\"23\",\"sno\":\"100\"},{\"child_id\":\"24\",\"sno\":\"101\"}]}}"}	org.json.JSONException: Value <pre of type java.lang.String cannot be converted to JSONObject
+2021-12-21 10:31:21	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:32:04	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 10:32:13	API: markReadNotifications; RESPONSE: {"response":{"status":"success","message_code":"1129","message":"Notification marked as read."}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for status","received_response":"API: markReadNotifications; RESPONSE: {\"response\":{\"status\":\"success\",\"message_code\":\"1129\",\"message\":\"Notification marked as read.\"}}"}	org.json.JSONException: No value for status
+2021-12-21 11:01:25	API: getUserAreas; RESPONSE: {"response":{"status":"success","message":"User Areas fetched successfully.","message_code":"1118","timestamp":"2021-12-21 11:01:25","user_id":29144,"areas":{}}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for district","received_response":"API: getUserAreas; RESPONSE: {\"response\":{\"status\":\"success\",\"message\":\"User Areas fetched successfully.\",\"message_code\":\"1118\",\"timestamp\":\"2021-12-21 11:01:25\",\"user_id\":29144,\"areas\":{}}}"}	org.json.JSONException: No value for district
+2021-12-21 11:01:46	API: getSchoolDetails; RESPONSE: {"response":{"status":"success","message":"School Details Fetched Successfully.","message_code":"1133","timestamp":"2021-12-21 11:01:46","school_details":{}}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for district","received_response":"API: getSchoolDetails; RESPONSE: {\"response\":{\"status\":\"success\",\"message\":\"School Details Fetched Successfully.\",\"message_code\":\"1133\",\"timestamp\":\"2021-12-21 11:01:46\",\"school_details\":{}}}"}	org.json.JSONException: No value for district
+2021-12-21 11:05:51	API: getUserAreas; RESPONSE: {"response":{"status":"success","message":"User Areas fetched successfully.","message_code":"1118","timestamp":"2021-12-21 11:05:51","user_id":29144,"areas":{}}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for district","received_response":"API: getUserAreas; RESPONSE: {\"response\":{\"status\":\"success\",\"message\":\"User Areas fetched successfully.\",\"message_code\":\"1118\",\"timestamp\":\"2021-12-21 11:05:51\",\"user_id\":29144,\"areas\":{}}}"}	org.json.JSONException: No value for district
+2021-12-21 11:05:52	API: getSchoolDetails; RESPONSE: {"response":{"status":"success","message":"School Details Fetched Successfully.","message_code":"1133","timestamp":"2021-12-21 11:05:52","school_details":{}}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for district","received_response":"API: getSchoolDetails; RESPONSE: {\"response\":{\"status\":\"success\",\"message\":\"School Details Fetched Successfully.\",\"message_code\":\"1133\",\"timestamp\":\"2021-12-21 11:05:52\",\"school_details\":{}}}"}	org.json.JSONException: No value for district
+2021-12-21 11:23:30	API: postSurveyDetails; RESPONSE: <pre class="cake-error"><a href="javascript:void(0);" onclick="document.getElementById('cakeErr61c1b93297a3b-trace').style.display = (document.getElementById('cakeErr61c1b93297a3b-trace').style.display == 'none' ? '' : 'none');"><b>Notice</b> (8)</a>: Undefined index: is_migrated [<b>APP/Model/OoscHouseholdTempDetail.php</b>, line <b>583</b>]<div id="cakeErr61c1b93297a3b-trace" class="cake-stack-trace" style="display: none;"><a href="javascript:void(0);" onclick="document.getElementById('cakeErr61c1b93297a3b-code').style.display = (document.getElementById('cakeErr61c1b93297a3b-code').style.display == 'none' ? '' : 'none')">Code</a> <a href="javascript:void(0);" onclick="document.getElementById('cakeErr61c1b93297a3b-context').style.display = (document.getElementById('cakeErr61c1b93297a3b-context').style.display == 'none' ? '' : 'none')">Context</a><pre id="cakeErr61c1b93297a3b-code" class="cake-code-dump" style="display: none;"><code><span style="color: #000000"><span style="color: #0000BB">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #DD0000">'ohd_16_17_dropped_out_girls'&nbsp;</span><span style="color: #007700">=&gt;&nbsp;(int)&nbsp;</span><span style="color: #0000BB">$data</span><span style="color: #007700">[</span><span style="color: #DD0000">'drop_girls_1617'</span><span style="color: #007700">],*/</span></span></code>
+<code><span style="color: #000000"><span style="color: #0000BB">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #FF8000">//EOC-Columns&nbsp;added&nbsp;to&nbsp;capture&nbsp;OOSC&nbsp;Count&nbsp;by&nbsp;Population,&nbsp;Enrolment&nbsp;and&nbsp;Other&nbsp;Status&nbsp;-&nbsp;added&nbsp;by&nbsp;Harsh&nbsp;Agarwal&nbsp;on&nbsp;23-Nov-2020</span></span></code>
+<span class="code-highlight"><code><span style="color: #000000"><span style="color: #0000BB">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color: #DD0000">'ohd_is_migrated'&nbsp;</span><span style="color: #007700">=&gt;&nbsp;(int)&nbsp;</span><span style="color: #0000BB">$data</span><span style="color: #007700">[</span><span style="color: #DD0000">'is_migrated'</span><span style="color: #007700">],</span></span></code></span></pre><pre id="cakeErr61c1b93297a3b-context" class="cake-context" style="display: none;">$user_id = &#039;29144&#039;
+$habitation_id = &#039;001&#039;
+$data = array(
+	&#039;habitation_id&#039; =&gt; &#039;001&#039;,
+	&#039;household_code&#039; =&gt; &#039;101&#039;,
+	&#039;household_head&#039; =&gt; &#039;PRIYA&#039;,
+	&#039;gender&#039; =&gt; &#039;2&#039;,
+	&#039;marital_status&#039; =&gt; &#039;1&#039;,
+	&#039;religion&#039; =&gt; &#039;6&#039;,
+	&#039;social_group&#039; =&gt; &#039;15&#039;,
+	&#039;main_occupation&#039; =&gt; &#039;24&#039;,
+	&#039;is_in_bpl&#039; =&gt; &#039;1&#039;,
+	&#039;total_members&#039; =&gt; &#039;4&#039;,
+	&#039;total_male&#039; =&gt; &#039;2&#039;,
+	&#039;total_female&#039; =&gt; &#039;2&#039;,
+	&#039;total_transgender&#039; =&gt; &#039;0&#039;,
+	&#039;0_2_years&#039; =&gt; &#039;0&#039;,
+	&#039;3_5_years&#039; =&gt; &#039;1&#039;,
+	&#039;6_13_years&#039; =&gt; &#039;0&#039;,
+	&#039;14_18_years&#039; =&gt; &#039;0&#039;,
+	&#039;6_10_years&#039; =&gt; &#039;1&#039;,
+	&#039;11_13_years&#039; =&gt; &#039;0&#039;,
+	&#039;14_15_years&#039; =&gt; &#039;0&#039;,
+	&#039;16_17_years&#039; =&gt; &#039;0&#039;,
+	&#039;18_plus_years&#039; =&gt; &#039;0&#039;,
+	&#039;migration_category&#039; =&gt; &#039;120&#039;,
+	&#039;when_migrated&#039; =&gt; &#039;11-2021&#039;,
+	&#039;when_return&#039; =&gt; &#039;12-2021&#039;,
+	&#039;where_migrated&#039; =&gt; &#039;29&#039;,
+	&#039;state_where_migrated&#039; =&gt; &#039;126&#039;,
+	&#039;who_migrated&#039; =&gt; &#039;35&#039;,
+	&#039;approval_status&#039; =&gt; &#039;1&#039;,
+	&#039;latitude&#039; =&gt; &#039;25.6126384&#039;,
+	&#039;longitude&#039; =&gt; &#039;85.1681883&#039;,
+	&#039;household_mobile1&#039; =&gt; &#039;&#039;,
+	&#039;household_mobile2&#039; =&gt; &#039;&#039;,
+	&#039;children&#039; =&gt; array(
+		(int) 0 =&gt; array(
+			&#039;id&#039; =&gt; &#039;&#039;,
+			&#039;household_code&#039; =&gt; &#039;101&#039;,
+			&#039;child_name&#039; =&gt; &#039;CHILD1&#039;,
+			&#039;s_no&#039; =&gt; &#039;100&#039;,
+			&#039;father_name&#039; =&gt; &#039;FATHER&#039;,
+			&#039;mother_name&#039; =&gt; &#039;MOTHER&#039;,
+			&#039;dob&#039; =&gt; &#039;28-3-2018&#039;,
+			&#039;age&#039; =&gt; &#039;3&#039;,
+			&#039;gender&#039; =&gt; &#039;2&#039;,
+			&#039;marital_status&#039; =&gt; &#039;&#039;,
+			&#039;aadhar_status&#039; =&gt; &#039;162&#039;,
+			&#039;aadhar_number&#039; =&gt; &#039;&#039;,
+			&#039;dob_source&#039; =&gt; &#039;164&#039;,
+			&#039;is_child_disabled&#039; =&gt; &#039;2&#039;,
+			&#039;disability_type&#039; =&gt; &#039;205&#039;,
+			&#039;seeing_status&#039; =&gt; &#039;226&#039;,
+			&#039;hearing_status&#039; =&gt; &#039;226&#039;,
+			&#039;walking_status&#039; =&gt; &#039;226&#039;,
+			&#039;fine_motor_status&#039; =&gt; &#039;226&#039;,
+			&#039;comm_understanding_status&#039; =&gt; &#039;226&#039;,
+			&#039;comm_understood_status&#039; =&gt; &#039;226&#039;,
+			&#039;concentrating_status&#039; =&gt; &#039;226&#039;,
+			&#039;accepting_change_status&#039; =&gt; &#039;226&#039;,
+			&#039;behaviour_status&#039; =&gt; &#039;226&#039;,
+			&#039;making_friends_status&#039; =&gt; &#039;226&#039;,
+			&#039;is_child_engaged&#039; =&gt; &#039;2&#039;,
+			&#039;work_status&#039; =&gt; &#039;41&#039;,
+			&#039;education_status&#039; =&gt; &#039;352&#039;,
+			&#039;enrolled_class&#039; =&gt; &#039;&#039;,
+			&#039;enrolled_institute&#039; =&gt; &#039;&#039;,
+			&#039;child_status&#039; =&gt; array(
+				[maximum depth reached]
+			),
+			&#039;dropout_class&#039; =&gt; &#039;229&#039;,
+			&#039;reason1&#039; =&gt; &#039;58&#039;,
+			&#039;reason2&#039; =&gt; &#039;59&#039;,
+			&#039;is_commuting_outside&#039; =&gt; &#039;1&#039;,
+			&#039;mode_of_transport&#039; =&gt; &#039;&#039;,
+			&#039;school_distance&#039; =&gt; &#039;&#039;,
+			&#039;covid_status&#039; =&gt; &#039;355&#039;,
+			&#039;covid_impact_reason&#039; =&gt; &#039;367&#039;,
+			&#039;enroll_plan&#039; =&gt; &#039;253&#039;,
+			&#039;enroll_plan_duration&#039; =&gt; &#039;&#039;
+		),
+		(int) 1 =&gt; array(
+			&#039;id&#039; =&gt; &#039;&#039;,
+			&#039;household_code&#039; =&gt; &#039;101&#039;,
+			&#039;child_name&#039; =&gt; &#039;CHILD2&#039;,
+			&#039;s_no&#039; =&gt; &#039;101&#039;,
+			&#039;father_name&#039; =&gt; &#039;FATHER&#039;,
+			&#039;mother_name&#039; =&gt; &#039;MOTHER&#039;,
+			&#039;dob&#039; =&gt; &#039;31-3-2015&#039;,
+			&#039;age&#039; =&gt; &#039;6&#039;,
+			&#039;gender&#039; =&gt; &#039;1&#039;,
+			&#039;marital_status&#039; =&gt; &#039;&#039;,
+			&#039;aadhar_status&#039; =&gt; &#039;160&#039;,
+			&#039;aadhar_number&#039; =&gt; &#039;&#039;,
+			&#039;dob_source&#039; =&gt; &#039;164&#039;,
+			&#039;is_child_disabled&#039; =&gt; &#039;1&#039;,
+			&#039;disability_type&#039; =&gt; &#039;&#039;,
+			&#039;seeing_status&#039; =&gt; &#039;226&#039;,
+			&#039;hearing_status&#039; =&gt; &#039;226&#039;,
+			&#039;walking_status&#039; =&gt; &#039;226&#039;,
+			&#039;fine_motor_status&#039; =&gt; &#039;226&#039;,
+			&#039;comm_understanding_status&#039; =&gt; &#039;226&#039;,
+			&#039;comm_understood_status&#039; =&gt; &#039;226&#039;,
+			&#039;concentrating_status&#039; =&gt; &#039;226&#039;,
+			&#039;accepting_change_status&#039; =&gt; &#039;226&#039;,
+			&#039;behaviour_status&#039; =&gt; &#039;226&#039;,
+			&#039;making_friends_status&#039; =&gt; &#039;226&#039;,
+			&#039;is_child_engaged&#039; =&gt; &#039;1&#039;,
+			&#039;work_status&#039; =&gt; &#039;&#039;,
+			&#039;education_status&#039; =&gt; &#039;346&#039;,
+			&#039;enrolled_class&#039; =&gt; &#039;229&#039;,
+			&#039;enrolled_institute&#039; =&gt; &#039;171&#039;,
+			&#039;child_status&#039; =&gt; array(
+				[maximum depth reached]
+			),
+			&#039;dropout_class&#039; =&gt; &#039;&#039;,
+			&#039;reason1&#039; =&gt; &#039;&#039;,
+			&#039;reason2&#039; =&gt; &#039;&#039;,
+			&#039;is_commuting_outside&#039; =&gt; &#039;1&#039;,
+			&#039;mode_of_transport&#039; =&gt; &#039;&#039;,
+			&#039;school_distance&#039; =&gt; &#039;&#039;,
+			&#039;covid_status&#039; =&gt; &#039;&#039;,
+			&#039;covid_impact_reason&#039; =&gt; &#039;&#039;,
+			&#039;enroll_plan&#039; =&gt; &#039;&#039;,
+			&#039;enroll_plan_duration&#039; =&gt; &#039;&#039;
+		)
+	)
+)
+$survey_year = &#039;2021&#039;
+$udise_code = &#039;01060100102&#039;
+$habitationDetails = array(
+	&#039;OoscHabitation&#039; =&gt; array(
+		&#039;oh_id&#039; =&gt; &#039;001&#039;,
+		&#039;oh_district_id&#039; =&gt; &#039;0106&#039;,
+		&#039;oh_assembly_id&#039; =&gt; null,
+		&#039;oh_block_id&#039; =&gt; &#039;010601&#039;,
+		&#039;oh_cluster_id&#039; =&gt; null,
+		&#039;oh_panchayat_id&#039; =&gt; null,
+		&#039;oh_village_id&#039; =&gt; &#039;010601001&#039;,
+		&#039;oh_habitation_name&#039; =&gt; &#039;Habitation Test&#039;,
+		&#039;oh_habitation_identifier&#039; =&gt; null,
+		&#039;oh_latitude&#039; =&gt; null,
+		&#039;oh_longitude&#039; =&gt; null,
+		&#039;oh_status&#039; =&gt; true,
+		&#039;oh_date_added&#039; =&gt; &#039;2021-10-12 14:25:52&#039;,
+		&#039;oh_date_updated&#039; =&gt; &#039;2021-10-12 14:25:52&#039;,
+		&#039;oh_index&#039; =&gt; &#039;1&#039;
+	),
+	&#039;OoscVillage&#039; =&gt; array(
+		&#039;ov_id&#039; =&gt; &#039;010601001&#039;,
+		&#039;ov_district_id&#039; =&gt; &#039;0106&#039;,
+		&#039;ov_assembly_id&#039; =&gt; null,
+		&#039;ov_block_id&#039; =&gt; &#039;010601&#039;,
+		&#039;ov_cluster_id&#039; =&gt; null,
+		&#039;ov_panchayat_id&#039; =&gt; null,
+		&#039;ov_village_name&#039; =&gt; &#039;DONI PAWA&#039;,
+		&#039;ov_status&#039; =&gt; true,
+		&#039;ov_date_added&#039; =&gt; &#039;2021-10-12 11:45:26&#039;,
+		&#039;ov_date_updated&#039; =&gt; &#039;2021-10-12 11:45:26&#039;,
+		&#039;ov_index&#039; =&gt; &#039;2075&#039;
+	),
+	&#039;OoscBlock&#039; =&gt; array(
+		&#039;ob_id&#039; =&gt; &#039;010601&#039;,
+		&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,
+		&#039;ob_assembly_id&#039; =&gt; null,
+		&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,
+		&#039;ob_status&#039; =&gt; true,
+		&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,
+		&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;
+	),
+	&#039;OoscDistrict&#039; =&gt; array(
+		&#039;od_id&#039; =&gt; &#039;0106&#039;,
+		&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,
+		&#039;od_status&#039; =&gt; true,
+		&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,
+		&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;
+	)
+)
+$disecodeDetails = array(
+	(int) 0 =&gt; array(
+		&#039;OoscDiseCode&#039; =&gt; array(
+			&#039;odc_id&#039; =&gt; &#039;3941&#039;,
+			&#039;odc_dise_code&#039; =&gt; &#039;01060100102&#039;,
+			&#039;odc_school_name&#039; =&gt; &#039;GMS DONIPAWA&#039;,
+			&#039;odc_district_id&#039; =&gt; &#039;0106&#039;,
+			&#039;odc_assembly_id&#039; =&gt; &#039;0106001&#039;,
+			&#039;odc_cdblock_id&#039; =&gt; null,
+			&#039;odc_block_id&#039; =&gt; &#039;010601&#039;,
+			&#039;odc_cluster_id&#039; =&gt; &#039;0106010001&#039;,
+			&#039;odc_panchayat_id&#039; =&gt; &#039;010601001&#039;,
+			&#039;odc_village_id&#039; =&gt; &#039;010601001&#039;,
+			&#039;odc_rural_urban_status&#039; =&gt; &#039;1&#039;,
+			&#039;odc_school_special_training_center&#039; =&gt; &#039;241&#039;,
+			&#039;odc_status&#039; =&gt; true,
+			&#039;odc_date_added&#039; =&gt; &#039;2021-10-12 12:55:42&#039;,
+			&#039;odc_date_updated&#039; =&gt; &#039;2021-10-12 12:55:42&#039;
+		),
+		&#039;OoscBlock&#039; =&gt; array(
+			&#039;ob_id&#039; =&gt; &#039;010601&#039;,
+			&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,
+			&#039;ob_assembly_id&#039; =&gt; null,
+			&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,
+			&#039;ob_status&#039; =&gt; true,
+			&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,
+			&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;
+		),
+		&#039;OoscDistrict&#039; =&gt; array(
+			&#039;od_id&#039; =&gt; &#039;0106&#039;,
+			&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,
+			&#039;od_status&#039; =&gt; true,
+			&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,
+			&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;
+		)
+	),
+	(int) 1 =&gt; array(
+		&#039;OoscDiseCode&#039; =&gt; array(
+			&#039;odc_id&#039; =&gt; &#039;23577&#039;,
+			&#039;odc_dise_code&#039; =&gt; &#039;01060100102&#039;,
+			&#039;odc_school_name&#039; =&gt; &#039;GMS DONIPAWA&#039;,
+			&#039;odc_district_id&#039; =&gt; &#039;0106&#039;,
+			&#039;odc_assembly_id&#039; =&gt; &#039;0106001&#039;,
+			&#039;odc_cdblock_id&#039; =&gt; null,
+			&#039;odc_block_id&#039; =&gt; &#039;010601&#039;,
+			&#039;odc_cluster_id&#039; =&gt; &#039;0106010001&#039;,
+			&#039;odc_panchayat_id&#039; =&gt; &#039;010601001&#039;,
+			&#039;odc_village_id&#039; =&gt; &#039;010601001&#039;,
+			&#039;odc_rural_urban_status&#039; =&gt; &#039;1&#039;,
+			&#039;odc_school_special_training_center&#039; =&gt; &#039;241&#039;,
+			&#039;odc_status&#039; =&gt; true,
+			&#039;odc_date_added&#039; =&gt; &#039;2021-10-12 16:00:49&#039;,
+			&#039;odc_date_updated&#039; =&gt; &#039;2021-10-12 16:00:49&#039;
+		),
+		&#039;OoscBlock&#039; =&gt; array(
+			&#039;ob_id&#039; =&gt; &#039;010601&#039;,
+			&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,
+			&#039;ob_assembly_id&#039; =&gt; null,
+			&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,
+			&#039;ob_status&#039; =&gt; true,
+			&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,
+			&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;
+		),
+		&#039;OoscDistrict&#039; =&gt; array(
+			&#039;od_id&#039; =&gt; &#039;0106&#039;,
+			&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,
+			&#039;od_status&#039; =&gt; true,
+			&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,
+			&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;
+		)
+	)
+)</pre><pre class="stack-trace">OoscHouseholdTempDetail::insertDetails() - APP/Model/OoscHouseholdTempDetail.php, line 583
+ApiController::postSurveyDetails() - APP/Controller/ApiController.php, line 3554
+ReflectionMethod::invokeArgs() - [internal], line ??
+Controller::invokeAction() - CORE/Cake/Controller/Controller.php, line 491
+Dispatcher::_invoke() - CORE/Cake/Routing/Dispatcher.php, line 193
+Dispatcher::dispatch() - CORE/Cake/Routing/Dispatcher.php, line 167
+[main] - APP/webroot/index.php, line 110</pre></div></pre>{"response":{"status":"success","message":"Data Submitted successfully.","message_code":"1123","timestamp":"2021-12-21 11:23:30","survey_id":29,"children_ids":[{"child_id":"25","sno":"100"},{"child_id":"26","sno":"101"}]}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: Value <pre of type java.lang.String cannot be converted to JSONObject","received_response":"API: postSurveyDetails; RESPONSE: <pre class=\"cake-error\"><a href=\"javascript:void(0);\" onclick=\"document.getElementById('cakeErr61c1b93297a3b-trace').style.display = (document.getElementById('cakeErr61c1b93297a3b-trace').style.display == 'none' ? '' : 'none');\"><b>Notice<\/b> (8)<\/a>: Undefined index: is_migrated [<b>APP\/Model\/OoscHouseholdTempDetail.php<\/b>, line <b>583<\/b>]<div id=\"cakeErr61c1b93297a3b-trace\" class=\"cake-stack-trace\" style=\"display: none;\"><a href=\"javascript:void(0);\" onclick=\"document.getElementById('cakeErr61c1b93297a3b-code').style.display = (document.getElementById('cakeErr61c1b93297a3b-code').style.display == 'none' ? '' : 'none')\">Code<\/a> <a href=\"javascript:void(0);\" onclick=\"document.getElementById('cakeErr61c1b93297a3b-context').style.display = (document.getElementById('cakeErr61c1b93297a3b-context').style.display == 'none' ? '' : 'none')\">Context<\/a><pre id=\"cakeErr61c1b93297a3b-code\" class=\"cake-code-dump\" style=\"display: none;\"><code><span style=\"color: #000000\"><span style=\"color: #0000BB\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<\/span><span style=\"color: #DD0000\">'ohd_16_17_dropped_out_girls'&nbsp;<\/span><span style=\"color: #007700\">=&gt;&nbsp;(int)&nbsp;<\/span><span style=\"color: #0000BB\">$data<\/span><span style=\"color: #007700\">[<\/span><span style=\"color: #DD0000\">'drop_girls_1617'<\/span><span style=\"color: #007700\">],*\/<\/span><\/span><\/code>\n<code><span style=\"color: #000000\"><span style=\"color: #0000BB\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<\/span><span style=\"color: #FF8000\">\/\/EOC-Columns&nbsp;added&nbsp;to&nbsp;capture&nbsp;OOSC&nbsp;Count&nbsp;by&nbsp;Population,&nbsp;Enrolment&nbsp;and&nbsp;Other&nbsp;Status&nbsp;-&nbsp;added&nbsp;by&nbsp;Harsh&nbsp;Agarwal&nbsp;on&nbsp;23-Nov-2020<\/span><\/span><\/code>\n<span class=\"code-highlight\"><code><span style=\"color: #000000\"><span style=\"color: #0000BB\">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<\/span><span style=\"color: #DD0000\">'ohd_is_migrated'&nbsp;<\/span><span style=\"color: #007700\">=&gt;&nbsp;(int)&nbsp;<\/span><span style=\"color: #0000BB\">$data<\/span><span style=\"color: #007700\">[<\/span><span style=\"color: #DD0000\">'is_migrated'<\/span><span style=\"color: #007700\">],<\/span><\/span><\/code><\/span><\/pre><pre id=\"cakeErr61c1b93297a3b-context\" class=\"cake-context\" style=\"display: none;\">$user_id = &#039;29144&#039;\n$habitation_id = &#039;001&#039;\n$data = array(\n\t&#039;habitation_id&#039; =&gt; &#039;001&#039;,\n\t&#039;household_code&#039; =&gt; &#039;101&#039;,\n\t&#039;household_head&#039; =&gt; &#039;PRIYA&#039;,\n\t&#039;gender&#039; =&gt; &#039;2&#039;,\n\t&#039;marital_status&#039; =&gt; &#039;1&#039;,\n\t&#039;religion&#039; =&gt; &#039;6&#039;,\n\t&#039;social_group&#039; =&gt; &#039;15&#039;,\n\t&#039;main_occupation&#039; =&gt; &#039;24&#039;,\n\t&#039;is_in_bpl&#039; =&gt; &#039;1&#039;,\n\t&#039;total_members&#039; =&gt; &#039;4&#039;,\n\t&#039;total_male&#039; =&gt; &#039;2&#039;,\n\t&#039;total_female&#039; =&gt; &#039;2&#039;,\n\t&#039;total_transgender&#039; =&gt; &#039;0&#039;,\n\t&#039;0_2_years&#039; =&gt; &#039;0&#039;,\n\t&#039;3_5_years&#039; =&gt; &#039;1&#039;,\n\t&#039;6_13_years&#039; =&gt; &#039;0&#039;,\n\t&#039;14_18_years&#039; =&gt; &#039;0&#039;,\n\t&#039;6_10_years&#039; =&gt; &#039;1&#039;,\n\t&#039;11_13_years&#039; =&gt; &#039;0&#039;,\n\t&#039;14_15_years&#039; =&gt; &#039;0&#039;,\n\t&#039;16_17_years&#039; =&gt; &#039;0&#039;,\n\t&#039;18_plus_years&#039; =&gt; &#039;0&#039;,\n\t&#039;migration_category&#039; =&gt; &#039;120&#039;,\n\t&#039;when_migrated&#039; =&gt; &#039;11-2021&#039;,\n\t&#039;when_return&#039; =&gt; &#039;12-2021&#039;,\n\t&#039;where_migrated&#039; =&gt; &#039;29&#039;,\n\t&#039;state_where_migrated&#039; =&gt; &#039;126&#039;,\n\t&#039;who_migrated&#039; =&gt; &#039;35&#039;,\n\t&#039;approval_status&#039; =&gt; &#039;1&#039;,\n\t&#039;latitude&#039; =&gt; &#039;25.6126384&#039;,\n\t&#039;longitude&#039; =&gt; &#039;85.1681883&#039;,\n\t&#039;household_mobile1&#039; =&gt; &#039;&#039;,\n\t&#039;household_mobile2&#039; =&gt; &#039;&#039;,\n\t&#039;children&#039; =&gt; array(\n\t\t(int) 0 =&gt; array(\n\t\t\t&#039;id&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;household_code&#039; =&gt; &#039;101&#039;,\n\t\t\t&#039;child_name&#039; =&gt; &#039;CHILD1&#039;,\n\t\t\t&#039;s_no&#039; =&gt; &#039;100&#039;,\n\t\t\t&#039;father_name&#039; =&gt; &#039;FATHER&#039;,\n\t\t\t&#039;mother_name&#039; =&gt; &#039;MOTHER&#039;,\n\t\t\t&#039;dob&#039; =&gt; &#039;28-3-2018&#039;,\n\t\t\t&#039;age&#039; =&gt; &#039;3&#039;,\n\t\t\t&#039;gender&#039; =&gt; &#039;2&#039;,\n\t\t\t&#039;marital_status&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;aadhar_status&#039; =&gt; &#039;162&#039;,\n\t\t\t&#039;aadhar_number&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;dob_source&#039; =&gt; &#039;164&#039;,\n\t\t\t&#039;is_child_disabled&#039; =&gt; &#039;2&#039;,\n\t\t\t&#039;disability_type&#039; =&gt; &#039;205&#039;,\n\t\t\t&#039;seeing_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;hearing_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;walking_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;fine_motor_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;comm_understanding_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;comm_understood_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;concentrating_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;accepting_change_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;behaviour_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;making_friends_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;is_child_engaged&#039; =&gt; &#039;2&#039;,\n\t\t\t&#039;work_status&#039; =&gt; &#039;41&#039;,\n\t\t\t&#039;education_status&#039; =&gt; &#039;352&#039;,\n\t\t\t&#039;enrolled_class&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;enrolled_institute&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;child_status&#039; =&gt; array(\n\t\t\t\t[maximum depth reached]\n\t\t\t),\n\t\t\t&#039;dropout_class&#039; =&gt; &#039;229&#039;,\n\t\t\t&#039;reason1&#039; =&gt; &#039;58&#039;,\n\t\t\t&#039;reason2&#039; =&gt; &#039;59&#039;,\n\t\t\t&#039;is_commuting_outside&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;mode_of_transport&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;school_distance&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;covid_status&#039; =&gt; &#039;355&#039;,\n\t\t\t&#039;covid_impact_reason&#039; =&gt; &#039;367&#039;,\n\t\t\t&#039;enroll_plan&#039; =&gt; &#039;253&#039;,\n\t\t\t&#039;enroll_plan_duration&#039; =&gt; &#039;&#039;\n\t\t),\n\t\t(int) 1 =&gt; array(\n\t\t\t&#039;id&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;household_code&#039; =&gt; &#039;101&#039;,\n\t\t\t&#039;child_name&#039; =&gt; &#039;CHILD2&#039;,\n\t\t\t&#039;s_no&#039; =&gt; &#039;101&#039;,\n\t\t\t&#039;father_name&#039; =&gt; &#039;FATHER&#039;,\n\t\t\t&#039;mother_name&#039; =&gt; &#039;MOTHER&#039;,\n\t\t\t&#039;dob&#039; =&gt; &#039;31-3-2015&#039;,\n\t\t\t&#039;age&#039; =&gt; &#039;6&#039;,\n\t\t\t&#039;gender&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;marital_status&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;aadhar_status&#039; =&gt; &#039;160&#039;,\n\t\t\t&#039;aadhar_number&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;dob_source&#039; =&gt; &#039;164&#039;,\n\t\t\t&#039;is_child_disabled&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;disability_type&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;seeing_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;hearing_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;walking_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;fine_motor_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;comm_understanding_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;comm_understood_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;concentrating_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;accepting_change_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;behaviour_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;making_friends_status&#039; =&gt; &#039;226&#039;,\n\t\t\t&#039;is_child_engaged&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;work_status&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;education_status&#039; =&gt; &#039;346&#039;,\n\t\t\t&#039;enrolled_class&#039; =&gt; &#039;229&#039;,\n\t\t\t&#039;enrolled_institute&#039; =&gt; &#039;171&#039;,\n\t\t\t&#039;child_status&#039; =&gt; array(\n\t\t\t\t[maximum depth reached]\n\t\t\t),\n\t\t\t&#039;dropout_class&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;reason1&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;reason2&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;is_commuting_outside&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;mode_of_transport&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;school_distance&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;covid_status&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;covid_impact_reason&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;enroll_plan&#039; =&gt; &#039;&#039;,\n\t\t\t&#039;enroll_plan_duration&#039; =&gt; &#039;&#039;\n\t\t)\n\t)\n)\n$survey_year = &#039;2021&#039;\n$udise_code = &#039;01060100102&#039;\n$habitationDetails = array(\n\t&#039;OoscHabitation&#039; =&gt; array(\n\t\t&#039;oh_id&#039; =&gt; &#039;001&#039;,\n\t\t&#039;oh_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t&#039;oh_assembly_id&#039; =&gt; null,\n\t\t&#039;oh_block_id&#039; =&gt; &#039;010601&#039;,\n\t\t&#039;oh_cluster_id&#039; =&gt; null,\n\t\t&#039;oh_panchayat_id&#039; =&gt; null,\n\t\t&#039;oh_village_id&#039; =&gt; &#039;010601001&#039;,\n\t\t&#039;oh_habitation_name&#039; =&gt; &#039;Habitation Test&#039;,\n\t\t&#039;oh_habitation_identifier&#039; =&gt; null,\n\t\t&#039;oh_latitude&#039; =&gt; null,\n\t\t&#039;oh_longitude&#039; =&gt; null,\n\t\t&#039;oh_status&#039; =&gt; true,\n\t\t&#039;oh_date_added&#039; =&gt; &#039;2021-10-12 14:25:52&#039;,\n\t\t&#039;oh_date_updated&#039; =&gt; &#039;2021-10-12 14:25:52&#039;,\n\t\t&#039;oh_index&#039; =&gt; &#039;1&#039;\n\t),\n\t&#039;OoscVillage&#039; =&gt; array(\n\t\t&#039;ov_id&#039; =&gt; &#039;010601001&#039;,\n\t\t&#039;ov_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t&#039;ov_assembly_id&#039; =&gt; null,\n\t\t&#039;ov_block_id&#039; =&gt; &#039;010601&#039;,\n\t\t&#039;ov_cluster_id&#039; =&gt; null,\n\t\t&#039;ov_panchayat_id&#039; =&gt; null,\n\t\t&#039;ov_village_name&#039; =&gt; &#039;DONI PAWA&#039;,\n\t\t&#039;ov_status&#039; =&gt; true,\n\t\t&#039;ov_date_added&#039; =&gt; &#039;2021-10-12 11:45:26&#039;,\n\t\t&#039;ov_date_updated&#039; =&gt; &#039;2021-10-12 11:45:26&#039;,\n\t\t&#039;ov_index&#039; =&gt; &#039;2075&#039;\n\t),\n\t&#039;OoscBlock&#039; =&gt; array(\n\t\t&#039;ob_id&#039; =&gt; &#039;010601&#039;,\n\t\t&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t&#039;ob_assembly_id&#039; =&gt; null,\n\t\t&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,\n\t\t&#039;ob_status&#039; =&gt; true,\n\t\t&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,\n\t\t&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;\n\t),\n\t&#039;OoscDistrict&#039; =&gt; array(\n\t\t&#039;od_id&#039; =&gt; &#039;0106&#039;,\n\t\t&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,\n\t\t&#039;od_status&#039; =&gt; true,\n\t\t&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,\n\t\t&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;\n\t)\n)\n$disecodeDetails = array(\n\t(int) 0 =&gt; array(\n\t\t&#039;OoscDiseCode&#039; =&gt; array(\n\t\t\t&#039;odc_id&#039; =&gt; &#039;3941&#039;,\n\t\t\t&#039;odc_dise_code&#039; =&gt; &#039;01060100102&#039;,\n\t\t\t&#039;odc_school_name&#039; =&gt; &#039;GMS DONIPAWA&#039;,\n\t\t\t&#039;odc_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;odc_assembly_id&#039; =&gt; &#039;0106001&#039;,\n\t\t\t&#039;odc_cdblock_id&#039; =&gt; null,\n\t\t\t&#039;odc_block_id&#039; =&gt; &#039;010601&#039;,\n\t\t\t&#039;odc_cluster_id&#039; =&gt; &#039;0106010001&#039;,\n\t\t\t&#039;odc_panchayat_id&#039; =&gt; &#039;010601001&#039;,\n\t\t\t&#039;odc_village_id&#039; =&gt; &#039;010601001&#039;,\n\t\t\t&#039;odc_rural_urban_status&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;odc_school_special_training_center&#039; =&gt; &#039;241&#039;,\n\t\t\t&#039;odc_status&#039; =&gt; true,\n\t\t\t&#039;odc_date_added&#039; =&gt; &#039;2021-10-12 12:55:42&#039;,\n\t\t\t&#039;odc_date_updated&#039; =&gt; &#039;2021-10-12 12:55:42&#039;\n\t\t),\n\t\t&#039;OoscBlock&#039; =&gt; array(\n\t\t\t&#039;ob_id&#039; =&gt; &#039;010601&#039;,\n\t\t\t&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;ob_assembly_id&#039; =&gt; null,\n\t\t\t&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,\n\t\t\t&#039;ob_status&#039; =&gt; true,\n\t\t\t&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,\n\t\t\t&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;\n\t\t),\n\t\t&#039;OoscDistrict&#039; =&gt; array(\n\t\t\t&#039;od_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,\n\t\t\t&#039;od_status&#039; =&gt; true,\n\t\t\t&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,\n\t\t\t&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;\n\t\t)\n\t),\n\t(int) 1 =&gt; array(\n\t\t&#039;OoscDiseCode&#039; =&gt; array(\n\t\t\t&#039;odc_id&#039; =&gt; &#039;23577&#039;,\n\t\t\t&#039;odc_dise_code&#039; =&gt; &#039;01060100102&#039;,\n\t\t\t&#039;odc_school_name&#039; =&gt; &#039;GMS DONIPAWA&#039;,\n\t\t\t&#039;odc_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;odc_assembly_id&#039; =&gt; &#039;0106001&#039;,\n\t\t\t&#039;odc_cdblock_id&#039; =&gt; null,\n\t\t\t&#039;odc_block_id&#039; =&gt; &#039;010601&#039;,\n\t\t\t&#039;odc_cluster_id&#039; =&gt; &#039;0106010001&#039;,\n\t\t\t&#039;odc_panchayat_id&#039; =&gt; &#039;010601001&#039;,\n\t\t\t&#039;odc_village_id&#039; =&gt; &#039;010601001&#039;,\n\t\t\t&#039;odc_rural_urban_status&#039; =&gt; &#039;1&#039;,\n\t\t\t&#039;odc_school_special_training_center&#039; =&gt; &#039;241&#039;,\n\t\t\t&#039;odc_status&#039; =&gt; true,\n\t\t\t&#039;odc_date_added&#039; =&gt; &#039;2021-10-12 16:00:49&#039;,\n\t\t\t&#039;odc_date_updated&#039; =&gt; &#039;2021-10-12 16:00:49&#039;\n\t\t),\n\t\t&#039;OoscBlock&#039; =&gt; array(\n\t\t\t&#039;ob_id&#039; =&gt; &#039;010601&#039;,\n\t\t\t&#039;ob_district_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;ob_assembly_id&#039; =&gt; null,\n\t\t\t&#039;ob_block_name&#039; =&gt; &#039;ACHABAL&#039;,\n\t\t\t&#039;ob_status&#039; =&gt; true,\n\t\t\t&#039;ob_date_added&#039; =&gt; &#039;2021-10-12 11:30:01&#039;,\n\t\t\t&#039;ob_date_updated&#039; =&gt; &#039;2021-10-12 11:30:01&#039;\n\t\t),\n\t\t&#039;OoscDistrict&#039; =&gt; array(\n\t\t\t&#039;od_id&#039; =&gt; &#039;0106&#039;,\n\t\t\t&#039;od_district_name&#039; =&gt; &#039;Anantnag&#039;,\n\t\t\t&#039;od_status&#039; =&gt; true,\n\t\t\t&#039;od_date_added&#039; =&gt; &#039;2021-10-12 11:05:01&#039;,\n\t\t\t&#039;od_date_updated&#039; =&gt; &#039;2021-10-12 11:05:01&#039;\n\t\t)\n\t)\n)<\/pre><pre class=\"stack-trace\">OoscHouseholdTempDetail::insertDetails() - APP\/Model\/OoscHouseholdTempDetail.php, line 583\nApiController::postSurveyDetails() - APP\/Controller\/ApiController.php, line 3554\nReflectionMethod::invokeArgs() - [internal], line ??\nController::invokeAction() - CORE\/Cake\/Controller\/Controller.php, line 491\nDispatcher::_invoke() - CORE\/Cake\/Routing\/Dispatcher.php, line 193\nDispatcher::dispatch() - CORE\/Cake\/Routing\/Dispatcher.php, line 167\n[main] - APP\/webroot\/index.php, line 110<\/pre><\/div><\/pre>{\"response\":{\"status\":\"success\",\"message\":\"Data Submitted successfully.\",\"message_code\":\"1123\",\"timestamp\":\"2021-12-21 11:23:30\",\"survey_id\":29,\"children_ids\":[{\"child_id\":\"25\",\"sno\":\"100\"},{\"child_id\":\"26\",\"sno\":\"101\"}]}}"}	org.json.JSONException: Value <pre of type java.lang.String cannot be converted to JSONObject
+2021-12-21 11:26:46	API: getUserAreas; RESPONSE: {"response":{"status":"success","message":"User Areas fetched successfully.","message_code":"1118","timestamp":"2021-12-21 11:26:46","user_id":29145,"areas":{}}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for district","received_response":"API: getUserAreas; RESPONSE: {\"response\":{\"status\":\"success\",\"message\":\"User Areas fetched successfully.\",\"message_code\":\"1118\",\"timestamp\":\"2021-12-21 11:26:46\",\"user_id\":29145,\"areas\":{}}}"}	org.json.JSONException: No value for district
+2021-12-21 11:27:05	API: getSurveyDetails; RESPONSE: {"response":{"status":"failure","message":"","message_code":""}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: Value  at message_code of type java.lang.String cannot be converted to int","received_response":"API: getSurveyDetails; RESPONSE: {\"response\":{\"status\":\"failure\",\"message\":\"\",\"message_code\":\"\"}}"}	org.json.JSONException: Value  at message_code of type java.lang.String cannot be converted to int
+2021-12-21 11:27:05	API: getSchoolDetails; RESPONSE: {"response":{"status":"success","message":"School Details Fetched Successfully.","message_code":"1133","timestamp":"2021-12-21 11:27:05","school_details":{}}}	157.35.49.248	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: No value for district","received_response":"API: getSchoolDetails; RESPONSE: {\"response\":{\"status\":\"success\",\"message\":\"School Details Fetched Successfully.\",\"message_code\":\"1133\",\"timestamp\":\"2021-12-21 11:27:05\",\"school_details\":{}}}"}	org.json.JSONException: No value for district

@@ -82,11 +82,14 @@
                         'class'=>'form-control select',
                         'id' => 'block',
                         'disabled' => $disable_block_id_array,
-                        'label' => 'Block',
+                        'label' => 'Zone',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($household_search_details['OoscHouseholdTempDetail']['block']) ? $household_search_details['OoscHouseholdTempDetail']['block'] : 0,
                         //Made changes to load the clusters values in dropdown, if admin change the block filter. By Akash Roshan On 05-November-2020 PM ID: 119819
-                        'onchange' =>'get_clusters(\''.$this->Html->url(array("controller" => "systems", "action" => "getClusters")).'\', this.value, \'cluster\', false, true, \'\', 0)',
+                        'onchange' =>'get_clusters_by_block_through_disecodes(\''.$this->Html->url(array("controller" => "systems", "action" => "getClustersByBlockThroughDisecodes")).'\', this.value, \'cluster\', false, true, \'\', 0);
+                            get_panchayats_by_block_through_disecodes(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByBlockThroughDisecodes")).'\', this.value, \'panchayat\', false, true, \'\', 0);
+                            get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\', false, true, \'\', 0);
+                        ',
                     )
                 );
                 ?>
@@ -121,7 +124,6 @@
                         'disabled' => $disable_cluster_id_array,
                         'label' => 'Cluster',
                         'div' => array('class' => 'form-group'),
-                        'onchange' =>'get_panchayats_by_cluster(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByCluster")).'\', this.value, \'panchayat\', false, false, \'\', 0)',
                         'value' => isset($household_search_details['OoscHouseholdTempDetail']['cluster']) ? $household_search_details['OoscHouseholdTempDetail']['cluster'] : 0,
                     )
                 );
@@ -159,9 +161,8 @@
                         'class'=>'form-control select',
                         'id' => 'panchayat',
                         'disabled' => $disable_panchayat_id_array,
-                        'label' => 'Panchayat',
+                        'label' => 'Panchayat/Municipal',
                         'div' => array('class' => 'form-group'),
-                        'onchange' =>'get_villages_by_panchayat(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByPanchayat", $user_mapped_village_string)).'\', this.value, \'village\', false, false, \'\', 0)',
                         'value' => isset($household_search_details['OoscHouseholdTempDetail']['panchayat']) ? $household_search_details['OoscHouseholdTempDetail']['panchayat'] : 0
                     )
                 );
@@ -176,14 +177,27 @@
                         $village_options[$village['OoscVillage']['ov_id']] = $village['OoscVillage']['ov_village_name'];
                     }
                 }
+                    //Village Disable attribute for all except the planning and surveyor user
+                    $disable_village_id_array = array();
+                    if (isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                        //Enabling the village except for the admin, state, district, block and monitoring level users.
+                        if (in_array($user_type_id, array( '7', '8'))) {
+                            foreach ($village_options as $id => $value) {
+                                if ($id != $userAreaDetails[0]['OoscUserArea']['oua_village_id']) {
+                                    $disable_village_id_array[] = $id;
+                                }
+                            }
+                        }
+                    }
                 echo $this->Form->input('village', array(
                         'options' => $village_options,
                         'class'=>'form-control select',
                         'id' => 'village',
-                        'label' => 'Village',
+                        'disabled' => $disable_village_id_array,
+                        'label' => 'Village/Ward',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($household_search_details['OoscHouseholdTempDetail']['village']) ? $household_search_details['OoscHouseholdTempDetail']['village'] : 0,
-                        'onchange' =>'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,false,\'\')',
+                        'onchange' =>'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,true,\'\')',
                     )
                 );
                 ?>
@@ -201,12 +215,42 @@
                         'options' => $habitation_options,
                         'class'=>'form-control select',
                         'id' => 'habitation',
-                        'label' => 'Tola',
+                        'label' => 'Habitation',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($household_search_details['OoscHouseholdTempDetail']['habitation']) ? $household_search_details['OoscHouseholdTempDetail']['habitation'] : 0
                     )
                 );
                 ?>
+            </div>
+            <!--added the survey year filter. By Saurav Choudhary on 24-Jan-2022. Task #127325--> 
+            <div class="col-md-2">
+                <?php
+                    // Year Filter
+                    $year_options = array('0'=>'All');
+                    $current_year = date("Y");
+                    //added changes to start the survey year dropdown from the least available survey year instead of hardcoded value. By Saurav Choudhary on 21-Jan-2022. Task #127326
+                    for ($i = $minimum_survey_year; $i <= $current_year; $i++) {
+                            $year_options[$i] = $i;
+                    }
+                    echo $this->Form->input('survey_year', array(
+                                    'options' => $year_options,
+                                    'class'=>'form-control select',
+                                    'id' => 'survey_year',
+                                    'label' => 'Survey Year',
+                                    'div' => array('class' => 'form-group'),
+                                    'value' => isset($household_search_details['OoscHouseholdTempDetail']['survey_year']) ? $household_search_details['OoscHouseholdTempDetail']['survey_year'] : 0,
+                            )
+                    );
+                    ?>
+            </div>
+            <!--added the date range filter. By Saurav Choudhray on 22-Jan-2022. Task #127326--> 
+            <div class="col-md-4">
+                    <label for="date_range">Date Range</label>
+                    <div class="input-daterange input-group" id="pickDate">
+                        <input type="text" class="form-control" id= "pickadate-format-startdate" name="date_rangestart" value="<?php echo isset($household_search_details['OoscHouseholdTempDetail']['datestart']) ? $household_search_details['OoscHouseholdTempDetail']['datestart']: '' ; ?>"/>
+                        <span class="input-group-addon x-primary">to</span>
+                        <input type="text" class="form-control" name="date_rangeend" id= "pickadate-format-enddate" value="<?php echo isset($household_search_details['OoscHouseholdTempDetail']['dateend']) ? $household_search_details['OoscHouseholdTempDetail']['dateend']: '' ; ?>"/>
+                    </div>
             </div>
             <div class="col-md-2">
                 <?php
@@ -244,30 +288,34 @@
                                 <th>S.No.</th>
                                 <th>Household Code</th>
                                 <th>Household Head</th>
-                                <th>District</th>
-                                <th>Block</th>
+                                <!--columns commented to optimize the household listing page. By Saurav Choudahry on 09-Mar-2022. Task #128889-->
+<!--                                <th>District</th>
+                                <th>Zone</th>
                                 <th>Cluster</th>
                                 <?php //BOC: Move the Panchayat just after the Cluster for the correct hierarchy. By Akash Roshan On 04-November-2020 PM ID: 119819?>
-                                <th>Panchayat</th>
+                                <th>Panchayat/Municipal</th>
                                 <?php //EOC: Move the Panchayat just after the Cluster for the correct hierarchy. By Akash Roshan On 04-November-2020 PM ID: 119819?>
-                                <th>Village</th>
-                                <th>Tola</th>
+                                <th>Village/Ward</th>
+                                <th>Habitation</th>
                                 <th>Household Gender</th>
                                 <th>Marital Status</th>
                                 <th>Religion</th>
                                 <th>Social Group</th>
                                 <th>Main Occupation</th>
                                 <th>Is in BPL?</th>
-								<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020-->
+								Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020
                                 <th>Total Members</th>
                                 <th>Male Members</th>
                                 <th>Female Members</th>
-                                <?php //BOC: Made changes to add the 0-2 years header and details on the listing page. By Akash Roshan On 04-November-2020 PM ID: ?>
-                                <th>0-2 Years Members</th>
-                                <?php //EOC: Made changes to add the 0-2 years header and details on the listing page. By Akash Roshan On 04-November-2020 PM ID: ?>
-                                <th>3-5 Years Members</th>
-                                <th>6-13 Years Members</th>
-                                <th>14-18 Years Members</th>
+                                <th>Transgender Members</th>
+                                <?php //Made changes by Arihant Jain on 23-September-2021 for new age group (PMS ID: 124805) ?>
+                                <th>Age: 3-5+ Members</th>
+                                <th>Age: 6-10+ Members</th>
+                                <th>Age: 11-13+ Members</th>
+                                <th>Age: 14-15+ Members</th>
+                                <th>Age: 16-17+ Members</th>
+                                <th>Age: 18+ Members</th> -->
+                                
                                 <th>Surveyor</th>
                                 <th>Survey Date</th>
                                 <th>Survey Year</th>
@@ -288,35 +336,38 @@
                                         <td><?php echo !empty($record_counter) ? $record_counter : 'NA'; ?></td>
                                         <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_household_code']) ? $result['OoscHouseholdTempDetail']['ohd_household_code'] : 'NA'; ?></td>
                                         <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_household_head']) ? $result['OoscHouseholdTempDetail']['ohd_household_head'] : 'NA'; ?></td>
-                                        <td><?php echo !empty($result['OoscDistrict']['od_district_name']) ? $result['OoscDistrict']['od_district_name'] . ' ('.$result['OoscDistrict']['od_id'] . ')' : 'NA'; ?></td>
-                                        <td><?php echo !empty($result['OoscBlock']['ob_block_name']) ? $result['OoscBlock']['ob_block_name'] . ' ('.$result['OoscBlock']['ob_id'] . ')' : 'NA'; ?></td>
-                                        <td><?php echo !empty($result['OoscCluster']['oc_cluster_name']) ? $result['OoscCluster']['oc_cluster_name'] . ' ('.$result['OoscCluster']['oc_id'] . ')' : 'NA'; ?></td>
+                                        <!--columns commented to optimize the household listing page. By Saurav Choudahry on 09-Mar-2022. Task #128889-->
+<!--                                        
+                                        <td><?php //echo !empty($result['OoscDistrict']['od_district_name']) ? $result['OoscDistrict']['od_district_name'] . ' ('.$result['OoscDistrict']['od_id'] . ')' : 'NA'; ?></td>
+                                        <td><?php //echo !empty($result['OoscBlock']['ob_block_name']) ? $result['OoscBlock']['ob_block_name'] . ' ('.$result['OoscBlock']['ob_id'] . ')' : 'NA'; ?></td>
+                                        <td><?php //echo !empty($result['OoscCluster']['oc_cluster_name']) ? $result['OoscCluster']['oc_cluster_name'] . ' ('.$result['OoscCluster']['oc_id'] . ')' : 'NA'; ?></td>
                                         <td><?php
                                             //BOC: Made changes to list the panchayat of the survey on the household listing page. By Akash Roshan On 05-November-2020 PM ID: 119819
-                                            echo !empty($result['OoscPanchayat']['op_panchayat_name']) ? $result['OoscPanchayat']['op_panchayat_name'] . ' ('.$result['OoscPanchayat']['op_id'] . ')' : 'NA'; 
+                                            //echo !empty($result['OoscPanchayat']['op_panchayat_name']) ? $result['OoscPanchayat']['op_panchayat_name'] . ' ('.$result['OoscPanchayat']['op_id'] . ')' : 'NA'; 
                                             //EOC: Made changes to list the panchayat of the survey on the household listing page. By Akash Roshan On 05-November-2020 PM ID: 119819
                                             ?></td>
-                                        <td><?php echo !empty($result['OoscVillage']['ov_village_name']) ? $result['OoscVillage']['ov_village_name'] . ' ('.$result['OoscVillage']['ov_id'] . ')' : 'NA'; ?></td>
-                                        <td><?php echo !empty($result['OoscHabitation']['oh_habitation_name']) ? $result['OoscHabitation']['oh_habitation_name'] . ' ('.$result['OoscHabitation']['oh_id'] . ')' : 'NA'; ?></td>
-                                        <td><?php echo (($result['OoscHouseholdTempDetail']['ohd_household_gender'] == '1') ? 'Male' : (($result['OoscHouseholdTempDetail']['ohd_household_gender'] == '2') ? 'Female' : 'Other')); ?></td>
-                                        <td><?php echo !empty($dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_marital_status']]) ? $dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_marital_status']] : 'NA'; ?></td>
-                                        <td><?php echo !empty($dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_religion']]) ? $dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_religion']] : 'NA'; ?></td>
-                                        <td><?php echo !empty($dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_social_group']]) ? $dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_social_group']] : 'NA'; ?></td>
-                                        <td><?php echo !empty($dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_main_occupation']]) ? $dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_main_occupation']] : 'NA'; ?></td>
-                                        <td><?php echo ($result['OoscHouseholdTempDetail']['ohd_is_in_bpl'] == '2') ? 'Yes' : 'No'; ?></td>
-										<!--Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020-->
-                                        <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_total_members']) ? $result['OoscHouseholdTempDetail']['ohd_total_members'] : 0; ?></td>
-                                        <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_male_members']) ? $result['OoscHouseholdTempDetail']['ohd_male_members'] : 0; ?></td>
-                                        <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_female_members']) ? $result['OoscHouseholdTempDetail']['ohd_female_members'] : 0; ?></td>
-                                        <td><?php
-                                            //BOC: Made changes to add the 0-2 years header and details on the listing page. By Akash Roshan On 04-November-2020 PM ID:
-                                            echo !empty($result['OoscHouseholdTempDetail']['ohd_0_2_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_0_2_yr_members'] : 0;
-                                            //EOC: Made changes to add the 0-2 years header and details on the listing page. By Akash Roshan On 04-November-2020 PM ID:
-                                            ?></td>
-                                        <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_3_5_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_3_5_yr_members'] : 0; ?></td>
-                                        <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_6_13_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_6_13_yr_members'] : 0; ?></td>
-                                        <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_14_18_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_14_18_yr_members'] : 0; ?></td>
-                                        <!--<td><?php 
+                                        <td><?php //echo !empty($result['OoscVillage']['ov_village_name']) ? $result['OoscVillage']['ov_village_name'] . ' ('.$result['OoscVillage']['ov_id'] . ')' : 'NA'; ?></td>
+                                        <td><?php //echo !empty($result['OoscHabitation']['oh_habitation_name']) ? $result['OoscHabitation']['oh_habitation_name'] . ' ('.$result['OoscHabitation']['oh_id'] . ')' : 'NA'; ?></td>
+                                        <td><?php //echo (($result['OoscHouseholdTempDetail']['ohd_household_gender'] == '1') ? 'Male' : (($result['OoscHouseholdTempDetail']['ohd_household_gender'] == '2') ? 'Female' : 'Transgender')); ?></td>
+                                        <td><?php //echo !empty($dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_marital_status']]) ? $dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_marital_status']] : 'NA'; ?></td>
+                                        <td><?php //echo !empty($dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_religion']]) ? $dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_religion']] : 'NA'; ?></td>
+                                        <td><?php //echo !empty($dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_social_group']]) ? $dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_social_group']] : 'NA'; ?></td>
+                                        <td><?php //echo !empty($dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_main_occupation']]) ? $dropdownContentList[$result['OoscHouseholdTempDetail']['ohd_main_occupation']] : 'NA'; ?></td>
+                                        <td><?php //echo ($result['OoscHouseholdTempDetail']['ohd_is_in_bpl'] == '2') ? 'Yes' : 'No'; ?></td>
+										Code commented by Harsh Agarwal as not needed in OOSC Jharkhand - on 23-Nov-2020
+                                        <td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_total_members']) ? $result['OoscHouseholdTempDetail']['ohd_total_members'] : 0; ?></td>
+                                        <td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_male_members']) ? $result['OoscHouseholdTempDetail']['ohd_male_members'] : 0; ?></td>
+                                        <td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_female_members']) ? $result['OoscHouseholdTempDetail']['ohd_female_members'] : 0; ?></td>
+                                        <td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_transgender_members']) ? $result['OoscHouseholdTempDetail']['ohd_transgender_members'] : 0; ?></td>
+                                        <?php //Made changes by Arihant Jain on 23-September-2021 for new age group (PMS ID: 124805) ?>
+                                        <td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_3_5_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_3_5_yr_members'] : 0; ?></td>
+                                        <td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_6_10_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_6_10_yr_members'] : 0; ?></td>
+                                        <td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_11_13_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_11_13_yr_members'] : 0; ?></td>
+                                        <td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_14_15_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_14_15_yr_members'] : 0; ?></td>
+                                        <td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_16_17_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_16_17_yr_members'] : 0; ?></td>
+                                        <td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_18_plus_yr_members']) ? $result['OoscHouseholdTempDetail']['ohd_18_plus_yr_members'] : 0; ?></td>
+                                        -->
+                                        <td><?php 
                                             //BOC: Made changes to show the surveryor details if found otherwise showing NA. By Akash Roshan On 11-November-2020 PM ID: 119819
                                             if( (!empty($result['OoscUser']['ou_user_first_name']) || !empty($result['OoscUser']['ou_user_first_name']) ) && !empty($result['OoscUser']['ou_user_name'])) {
                                                 echo $result['OoscUser']['ou_user_first_name'] . ' ' . $result['OoscUser']['ou_user_last_name'] . ' (' . $result['OoscUser']['ou_user_name'] . ')';
@@ -324,8 +375,8 @@
                                                 echo 'NA';
                                             }
                                             //EOC: Made changes to show the surveryor details if found otherwise showing NA. By Akash Roshan On 11-November-2020 PM ID: 119819
-                                            ?></td>-->
-                                        <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_surveyor_name']) ? $result['OoscHouseholdTempDetail']['ohd_surveyor_name'] : 'NA'; ?></td>
+                                            ?></td>
+                                        <!--<td><?php //echo !empty($result['OoscHouseholdTempDetail']['ohd_surveyor_name']) ? $result['OoscHouseholdTempDetail']['ohd_surveyor_name'] : 'NA'; ?></td>-->
                                         <td><?php echo date("d-M-Y", strtotime($result['OoscHouseholdTempDetail']['ohd_survey_date'])); ?></td>
                                         <td><?php echo !empty($result['OoscHouseholdTempDetail']['ohd_survey_year']) ? $result['OoscHouseholdTempDetail']['ohd_survey_year'] : 'NA'; ?></td>
 										<!--Approval Status Column added by Harsh Agarwal on 24-Nov-2020-->
@@ -359,6 +410,18 @@
                                                         }
                                                         //EOC: Made changes to show the dataApproval module button for each householder so that admin can approve and disapprove it. This button will not show to the surveryor type user. By Akash Roshan On 09-November-2020 PM ID: 119819
                                                         ?>
+                                                        
+                                                        <?php
+                                                        //BOC: check if disapprove after approved survey permission is granted to this user. Added by Arihant Jain on 30-Sep-2021 (PM ID: 124943)
+                                                        if(isset($disapprove_after_approve_daccess_permission) && $disapprove_after_approve_daccess_permission = true && $result['OoscHouseholdTempDetail']['ohd_approval_status'] == '2') {
+                                                        ?>
+                                                            <li><a href="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'dataApproval', $result['OoscHouseholdTempDetail']['ohd_id'])); ?>"><i class="icon-pencil"></i> Disapprove</a></li>
+                                                        <?php
+                                                        }
+                                                        //EOC: check if disapprove after approved survey permission is granted to this user. Added by Arihant Jain on 30-Sep-2021 (PM ID: 124943)
+                                                        ?>
+                                                            
+                                                            
                                                     </ul>
                                                 </li>
                                             </ul>

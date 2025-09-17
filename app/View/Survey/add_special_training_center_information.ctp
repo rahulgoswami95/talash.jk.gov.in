@@ -5,6 +5,7 @@
     }
 </style>
 <form name="form_special_training" id="form_special_training" class="validateJs" method="post" enctype="multipart/form-data">
+    <?php echo $this->MyForm->csrfField();?>
     <div class="panel panel-default add-campaign-panel">
         <div class="panel-body">
             <div class="default_layout">

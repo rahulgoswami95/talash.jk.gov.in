@@ -38,14 +38,14 @@ class OoscHabitation extends AppModel {
             'className'     => 'OoscVillage',
             'foreignKey'    => 'oh_village_id'
         ),
-        'OoscPanchayat' => array(
-            'className'     => 'OoscPanchayat',
-            'foreignKey'    => 'oh_panchayat_id'
-        ),
-        'OoscCluster' => array(
-            'className'     => 'OoscCluster',
-            'foreignKey'    => 'oh_cluster_id'
-        ),
+        //'OoscPanchayat' => array(
+        //    'className'     => 'OoscPanchayat',
+        //    'foreignKey'    => 'oh_panchayat_id'
+        //),
+        //'OoscCluster' => array(
+        //    'className'     => 'OoscCluster',
+        //    'foreignKey'    => 'oh_cluster_id'
+        //),
         'OoscBlock' => array(
             'className'     => 'OoscBlock',
             'foreignKey'    => 'oh_block_id'
@@ -65,10 +65,10 @@ class OoscHabitation extends AppModel {
                 if (isset($module) && !empty($module)) {
                     //Nothing to do
                 } else {
-                    return $this->find('all', array('conditions' => array('oh_status' => (int)$status, 'oh_village_id' => (int) $villageID),'order'=> array('oh_habitation_name ASC')));
+                    return $this->find('all', array('conditions' => array('oh_status' => (int)$status, 'oh_village_id' => $villageID),'order'=> array('oh_habitation_name ASC')));
                 }
             } else {
-                return $this->find('all', array('conditions' => array('oh_village_id' => (int) $villageID),'order'=> array('oh_habitation_name ASC')));
+                return $this->find('all', array('conditions' => array('oh_village_id' => $villageID),'order'=> array('oh_habitation_name ASC')));
             }
         } else {
             if(isset($status) && is_numeric($status) != '') {
@@ -92,7 +92,7 @@ class OoscHabitation extends AppModel {
             $conditions['oh_status'] = (int) $status;
         }
         if (isset($id) && !empty($id)) {
-            $conditions['oh_id'] = (int) $id;
+            $conditions['oh_id'] = $id;
         }
         return $this->find('first', array('conditions' => $conditions));
     }
@@ -191,7 +191,7 @@ class OoscHabitation extends AppModel {
             //Get All Habitations by block
             $habitations = $this->find("all", array(
                     'conditions' => array(
-                        'oh_block_id' => (int) $block_id,
+                        'oh_block_id' => $block_id,
                         'oh_status' => 1
                     ),
                     'joins' => array(
@@ -222,7 +222,7 @@ class OoscHabitation extends AppModel {
             //Get All Habitations by block
             $habitations = $this->find("all", array(
                     'conditions' => array(
-                        'oh_village_id' => (int) $village_id,
+                        'oh_village_id' => $village_id,
                         'oh_status' => 1
                     ),
                     'joins' => array(

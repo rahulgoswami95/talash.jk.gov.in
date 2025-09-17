@@ -85,7 +85,7 @@ pipeline {
         stage('Upload')
         {   
 			steps {
-				sshPublisher(publishers: [sshPublisherDesc(configName: 'StagingServer', transfers: [sshTransfer(cleanRemote: false, excludes: '', execCommand: '', execTimeout: 120000, flatten: false, makeEmptyDirs: true, noDefaultExcludes: false, patternSeparator: '[, ]+', remoteDirectory: '/var/www/html/demo/oosc-gujrat', remoteDirectorySDF: false, removePrefix: 'artifacts', sourceFiles: 'artifacts/**')], usePromotionTimestamp: false, useWorkspaceInPromotion: false, verbose: false)])
+				sshPublisher(publishers: [sshPublisherDesc(configName: 'StagingServer', transfers: [sshTransfer(cleanRemote: false, excludes: '', execCommand: '', execTimeout: 120000, flatten: false, makeEmptyDirs: true, noDefaultExcludes: false, patternSeparator: '[, ]+', remoteDirectory: '/var/www/html/demo/oosc-jammukashmir', remoteDirectorySDF: false, removePrefix: 'artifacts', sourceFiles: 'artifacts/**')], usePromotionTimestamp: false, useWorkspaceInPromotion: false, verbose: false)])
 			}
         }
 		stage('delete-workspace') {

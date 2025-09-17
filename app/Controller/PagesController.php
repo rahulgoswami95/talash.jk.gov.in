@@ -37,6 +37,9 @@ class PagesController extends AppController {
  */
 	public $uses = array();
 
+    //Added the Security Component to add the CSRF Token in the request (Added by Arihant Jain on 15-Sep-2021 PM ID: 124581)
+    public $components = array('Security');
+        
 /**
  * Displays a view
  *

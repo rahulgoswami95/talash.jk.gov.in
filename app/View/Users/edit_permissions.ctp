@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="col-sm-12 col-md-8 col-md-offset-2">
+    <div class="col-sm-12 col-md-8 col-md-offset-2 min-height-400">
         <div class="panel panel-flat">
             <div class="panel-body">
                 <?php

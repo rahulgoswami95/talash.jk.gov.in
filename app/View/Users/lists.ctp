@@ -79,11 +79,12 @@
                             </th>
                             <th>
                                 <?php echo $this->element('pagination_sort',array('field'=>'OoscUser.ou_user_name','title' => 'Username')); ?>
-                            <th>
-                                <?php echo $this->element('pagination_sort',array('field'=>'OoscUser.ou_email_id','title' => 'Email')); ?>
                             </th>
                             <th>
-                                <?php echo $this->element('pagination_sort',array('field'=>'OoscUser.ou_user_unique_code','title' => 'Unique Code')); ?>
+                                <?php echo $this->element('pagination_sort',array('field'=>'OoscUser.ou_user_unique_code','title' => 'Employee Id')); ?>
+                            </th>
+                            <th>
+                                <?php echo $this->element('pagination_sort',array('field'=>'OoscUser.ou_email_id','title' => 'Email')); ?>
                             </th>
                             <th>
                                 <?php echo $this->element('pagination_sort',array('field'=>'OoscUser.ou_contact_no','title' => 'Contact No.')); ?>
@@ -93,7 +94,7 @@
                                 <?php echo $this->element('pagination_sort',array('field'=>'OoscUser.ou_status','title' => 'Status')); ?>
                             </th>
                             <th>
-                                 <?php echo $this->element('pagination_sort',array('field'=>'OoscUser.ou_date_added','title' => 'Added On')); ?>
+                                 <?php echo $this->element('pagination_sort',array('field'=>'OoscUser.ou_date_added','title' => 'Added/Updated On')); ?>
                             </th>
                             <th class="text-center">Action</th>
                         </tr>
@@ -109,20 +110,20 @@
                                 $first_name = $result['OoscUser']['ou_user_first_name'];
                                 $last_name = $result['OoscUser']['ou_user_last_name'];
                                 $username = $result['OoscUser']['ou_user_name'];
-                                $email = (isset($result['OoscUser']['ou_email_id']) && !empty($result['OoscUser']['ou_email_id'])) ? $result['OoscUser']['ou_email_id'] : 'NA';
                                 $user_unique_code = (isset($result['OoscUser']['ou_user_unique_code']) && !empty($result['OoscUser']['ou_user_unique_code'])) ? $result['OoscUser']['ou_user_unique_code'] : 'NA';
+                                $email = (isset($result['OoscUser']['ou_email_id']) && !empty($result['OoscUser']['ou_email_id'])) ? $result['OoscUser']['ou_email_id'] : 'NA';
                                 $contact_no = (isset($result['OoscUser']['ou_user_contact_no']) && !empty($result['OoscUser']['ou_user_contact_no'])) ? $result['OoscUser']['ou_user_contact_no'] : 'NA';
                                 $user_type = $result['OoscUserType']['out_user_type'];
                                 $status = $result['OoscUser']['ou_status'];
                                 $status_value = ($status == true) ? 'Enabled' : 'Disabled';
-                                $added_date = date("d-M-Y", strtotime($result['OoscUser']['ou_date_added']));
+                                $added_date = date("d-M-Y", strtotime($result['OoscUser']['ou_date_updated']));
                                 ?>
                         <tr>
                             <td><?php echo $record_counter;?></td>                                                    
                             <td><?php echo $first_name . ' ' . $last_name;?></td>
                             <td><?php echo $username;?></td> 
-                            <td><?php echo $email;?></td>
                             <td><?php echo $user_unique_code;?></td>
+                            <td><?php echo $email;?></td>                            
                             <td><?php echo $contact_no; ?></td>
                             <td><?php echo $user_type;?> </td>
                             <td><span class="label<?php if($status == true) {echo ' bg-success';}else if($status == false){ echo ' bg-danger';}?>"><?php echo $status_value; ?></span></td>
@@ -146,7 +147,7 @@
 
                                         <ul class="dropdown-menu dropdown-menu-right">
                                             <li><a href="<?php echo $this->Html->Url(array('controller' => 'users', 'action' => 'addUser', 'edit', $id)); ?>"><i class="icon-pencil"></i> Edit</a></li>
-
+                                            
                                             <?php if ($status == true) {
                                                 ?>
                                                 <li><a href="<?php echo $this->Html->url(array('controller' => 'users', 'action' => 'status', 'user', $id, 0)); ?>"><i class="icon-cross2"></i>Disable</a></li>
@@ -156,6 +157,9 @@
                                                 <?php
                                             }
                                             ?>
+                                            <?php //Added the Reset Password functionality as asked by J&K Team. By Arihant Jain on 27-Sep-2021 (PM ID: 124804) ?>
+                                            <li><a href="<?php echo $this->Html->Url(array('controller' => 'users', 'action' => 'resetPasswordRequestByAdmin', 'resetByAdmin', $id)); ?>"><i class="icon-reset"></i> Reset Password</a></li>
+                                            
                                             <li><a href="<?php echo $this->Html->Url(array('controller' => 'users', 'action' => 'addUserArea', $id)); ?>"><i class="icon-pencil"></i> Map Area</a></li>
                                         </ul>
                                     </li>

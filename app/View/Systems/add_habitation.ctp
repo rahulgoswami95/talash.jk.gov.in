@@ -1,5 +1,5 @@
-<div class="row">
-    <div class="col-sm-12 col-md-8 col-md-offset-2">
+<div class="row"> 
+    <div class="col-sm-12 col-md-8 col-md-offset-2 min-height-400">
         <div class="panel panel-flat">
             <div class="panel-body">
                 <?php
@@ -38,54 +38,12 @@
                         'options' => $block_options,
                         'id' => 'block',
                         'class' => 'form-control select',
-                        'label' => 'Block<span class="text-danger"> *</span>',
+                        'label' => 'Zone<span class="text-danger"> *</span>',
                         'div' => array('class' => 'form-group col-md-6'),
                         'data-rule-mandatory' => 'true',
                         'value' => isset($habitation_details['OoscHabitation']['oh_block_id']) && !empty($habitation_details['OoscHabitation']['oh_block_id']) ? $habitation_details['OoscHabitation']['oh_block_id'] : '',
-                        'onchange' =>'get_clusters(\''.$this->Html->url(array("controller" => "systems", "action" => "getClusters")).'\', this.value, \'cluster\',false,false,\'\')',
-                        'empty' => 'Select Block'
-                    )
-                );
-                
-                //Clusters
-                $cluster_options = array();
-                if (isset($cluster_details) && !empty($cluster_details)) {
-                    foreach ($cluster_details as $cluster_detail) {
-                        $cluster_options[$cluster_detail['OoscCluster']['oc_id']] = $cluster_detail['OoscCluster']['oc_cluster_name'];
-                    }
-                }
-                echo $this->Form->input('cluster',
-                    array(
-                        'options' => $cluster_options,
-                        'id' => 'cluster',
-                        'class' => 'form-control select',
-                        'label' => 'Cluster',
-                        'div' => array('class' => 'form-group col-md-6'),
-                        'data-rule-mandatory' => 'true',
-                        'value' => isset($habitation_details['OoscHabitation']['oh_cluster_id']) && !empty($habitation_details['OoscHabitation']['oh_cluster_id']) ? $habitation_details['OoscHabitation']['oh_cluster_id'] : '',
-                        'onchange' => 'get_panchayats_by_cluster(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByCluster")).'\', this.value, \'panchayat\', false, true, \'\', 0)',
-                        'empty' => 'Select Cluster'
-                    )
-                );
-                
-                //Panchayats
-                $panchayat_options = array();
-                if (isset($panchayat_details) && !empty($panchayat_details)) {
-                    foreach ($panchayat_details as $panchayat_detail) {
-                        $panchayat_options[$panchayat_detail['OoscPanchayat']['op_id']] = $panchayat_detail['OoscPanchayat']['op_panchayat_name'];
-                    }
-                }
-                echo $this->Form->input('panchayat',
-                    array(
-                        'options' => $panchayat_options,
-                        'id' => 'panchayat',
-                        'class' => 'form-control select',
-                        'label' => 'Panchayat',
-                        'div' => array('class' => 'form-group col-md-6'),
-                        'data-rule-mandatory' => 'true',
-                        'value' => isset($habitation_details['OoscHabitation']['oh_panchayat_id']) && !empty($habitation_details['OoscHabitation']['oh_panchayat_id']) ? $habitation_details['OoscHabitation']['oh_panchayat_id'] : '',
-                        'onchange' => 'get_villages_by_panchayat(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByPanchayat")).'\', this.value, \'village\', false, true, \'\', 0)',
-                        'empty' => 'Select Panchayat'
+                        'onchange' =>'get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\',false,false,\'\')',
+                        'empty' => 'Select Zone'
                     )
                 );
                 
@@ -101,26 +59,25 @@
                         'options' => $village_options,
                         'id' => 'village',
                         'class' => 'form-control select',
-                        'label' => 'Village',
+                        'label' => 'Village/Ward',
                         'div' => array('class' => 'form-group col-md-6'),
                         'data-rule-mandatory' => 'true',
                         'value' => isset($habitation_details['OoscHabitation']['oh_village_id']) && !empty($habitation_details['OoscHabitation']['oh_village_id']) ? $habitation_details['OoscHabitation']['oh_village_id'] : '',
-                        'onchange' => 'generate_habitation_id(\''.$this->Html->url(array("controller" => "systems", "action" => "generateHabitationId")).'\', \'district\', \'block\')',
-                        'empty' => 'Select Village'
+                        'empty' => 'Select Village/Ward'
                     )
                 );
                 ?>
                 
                 <div class="form-group col-md-6">
                 <?php
-                // Cluster ID
+                // Habitation ID
                 if (isset($edit) && $edit) {
                     echo $this->Form->input("habitation_number", array('class' => 'form-control', 'type'=>'hidden', 'value'=> isset($habitation_details['OoscHabitation']['oh_id']) && !empty($habitation_details['OoscHabitation']['oh_id']) ? $habitation_details['OoscHabitation']['oh_id'] : '' ));
                     echo $this->Form->input("habitation_number", array('class' => 'form-control', 'id' => 'habitation_number', 'label' => 'Habitation ID<span class="text-danger"> *</span>', 'data-rule-requiredMin1Max15' => 'true', 'data-rule-digit' => 'true','value'=> isset($habitation_details['OoscHabitation']['oh_id']) && !empty($habitation_details['OoscHabitation']['oh_id']) ? $habitation_details['OoscHabitation']['oh_id'] : '', 'disabled' => true ));
                 } else {
                     echo $this->Form->input("habitation_number", array('class' => 'form-control', 'id' => 'habitation_number', 'label' => 'Habitation ID<span class="text-danger"> *</span>', 'data-rule-requiredMin1Max15' => 'true', 'data-rule-digit' => 'true','value'=> isset($habitation_details['OoscHabitation']['oh_id']) && !empty($habitation_details['OoscHabitation']['oh_id']) ? $habitation_details['OoscHabitation']['oh_id'] : '' ));
                 }
-                    ?>
+                ?>
                 <?php
                 if (isset($village_name_error) && !empty($village_name_error)) { ?>
                     <label id="village_name-error" class="validation-error-label" for="village_name"><?php echo $village_name_error; ?></label>

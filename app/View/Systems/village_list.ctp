@@ -1,5 +1,5 @@
-<?php
-    echo $this->element('export');
+<?php 
+   echo $this->element('export');
 ?>
 <form name="OoscVillage" id="search_village" action="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'villageList')); ?>" method="post">
 <div class="alert alert-success fade in" id="excel_export_msg">
@@ -11,7 +11,7 @@
     <span></span>
 </div>
 <input type="hidden" name="excel_export_status_url" id="excel_export_status_url" value="<?php echo $this->Html->Url(array('controller' => 'Users', 'action' => 'excelExportStatus', 'villages')); ?>" />
-
+<div class="row min-height-400">
 <div class="panel panel-flat">
     <div class="container-fluid mt-20">
         <div class="row">
@@ -57,51 +57,9 @@
                         'options' => $block_options,
                         'class'=>'form-control select',
                         'id' => 'block',
-                        'label' => 'Block',
+                        'label' => 'Zone',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($village_search_details['OoscVillage']['block']) ? $village_search_details['OoscVillage']['block'] : 0,
-                        'onchange' => 'get_clusters(\''.$this->Html->url(array("controller" => "systems", "action" => "getClusters")).'\', this.value, \'cluster\', false, true, \'\', 0)',
-                    )
-                );
-                ?>
-            </div>
-            <div class="col-md-2">
-                <?php
-                // Cluster
-                $cluster_options = array('0'=>'All');
-                if (isset($cluster_details)) {
-                    foreach ($cluster_details as $cluster) {
-                        $cluster_options[$cluster['OoscCluster']['oc_id']] = $cluster['OoscCluster']['oc_cluster_name'];
-                    }
-                }
-                echo $this->Form->input('cluster', array(
-                        'options' => $cluster_options,
-                        'class'=>'form-control select',
-                        'id' => 'cluster',
-                        'label' => 'Cluster',
-                        'div' => array('class' => 'form-group'),
-                        'value' => isset($village_search_details['OoscVillage']['cluster']) ? $village_search_details['OoscVillage']['cluster'] : 0,
-                        'onchange' => 'get_panchayats_by_cluster(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByCluster")).'\', this.value, \'panchayat\', false, true, \'\', 0)',
-                    )
-                );
-                ?>
-            </div>
-            <div class="col-md-2">
-                <?php
-                // Panchayat
-                $panchayat_options = array('0'=>'All');
-                if (isset($panchayat_details)) {
-                    foreach ($panchayat_details as $panchayat) {
-                        $panchayat_options[$panchayat['OoscPanchayat']['op_id']] = $panchayat['OoscPanchayat']['op_panchayat_name'];
-                    }
-                }
-                echo $this->Form->input('panchayat', array(
-                        'options' => $panchayat_options,
-                        'class'=>'form-control select',
-                        'id' => 'panchayat',
-                        'label' => 'Panchayat',
-                        'div' => array('class' => 'form-group'),
-                        'value' => isset($village_search_details['OoscVillage']['panchayat']) ? $village_search_details['OoscVillage']['panchayat'] : 0
                     )
                 );
                 ?>
@@ -139,14 +97,12 @@
                         <thead>
                             <tr>
                                 <th>S.No.</th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscVillage.ov_village_name','title' => 'Village Name')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscVillage.ov_id','title' => 'Village Id')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscPanchayat.op_panchayat_name','title' => 'Panchayat')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscCluster.op_cluster_name','title' => 'Cluster')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscBlock.ob_block_name','title' => 'Block')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscVillage.ov_village_name','title' => 'Village/Ward Name')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscVillage.ov_id','title' => 'Village/Ward Id')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscBlock.ob_block_name','title' => 'Zone')); ?></th>
                                 <th>District</th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscVillage.ov_status','title' => 'Status')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscVillage.ov_date_added','title' => 'Added On')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscVillage.ov_date_added','title' => 'Added/Updated On')); ?></th>
                                 <th class='text-center'>Action</th>
                             </tr>
                         </thead>
@@ -155,7 +111,7 @@
                             $status_value = '';
                             $record_counter = $startRecord - 1;
                             if (isset($results) && count($results) > 0) {
-                                foreach ($results as $result) {
+                                foreach ($results as $result) {                                    
                                     $record_counter++;
                                     $status = $result['OoscVillage']['ov_status'];
                                     $status_value = $status== true?'Enabled':'Disabled';
@@ -165,12 +121,10 @@
                                         <td><?php echo $record_counter; ?></td>
                                         <td><?php echo $result['OoscVillage']['ov_village_name']; ?></td>
                                         <td><?php echo $result['OoscVillage']['ov_id']; ?></td>
-                                        <td><?php echo $result['OoscPanchayat']['op_panchayat_name']; ?> </td>
-                                        <td><?php echo $result['OoscCluster']['oc_cluster_name']; ?> </td>
                                         <td><?php echo $result['OoscBlock']['ob_block_name']; ?> </td> 
                                         <td><?php echo $result['OoscDistrict']['od_district_name']; ?></td>
                                         <td><span class="label<?php if($status === true) {echo ' bg-success';}else if($status ===false){ echo ' bg-danger';}?>"><?php echo $status_value; ?></span></td>
-                                        <td><?php echo date("d-M-Y", strtotime($result['OoscVillage']['ov_date_added'])); ?></td>
+                                        <td><?php echo date("d-M-Y", strtotime($result['OoscVillage']['ov_date_updated'])); ?></td>
                                         <td class="text-center">
                                             <ul class="icons-list">
                                                 <?php 
@@ -220,6 +174,7 @@
         </div>
     <?php echo $this->element('table_paginator'); ?>
     </div>
+</div>
 </div>
 </form>
 

@@ -27,7 +27,7 @@
             <div class="col-md-5">
                 <?php
                 // Block
-                $block_options = array('0'=>'All Blocks');
+                $block_options = array('0'=>'All Zones');
                 if (isset($block_details)) {
                     foreach ($block_details as $block) {
                         $block_options[$block['OoscBlock']['ob_id']] = $block['OoscBlock']['ob_block_name'];
@@ -65,7 +65,7 @@
             <div class="media no-margin">
                 <div class="media-body">
                     <h3 class="no-margin"><?php echo number_format($tola_surveyed) . ' ' . $tola_percentage; ?></h3>
-                    <span class="text-uppercase text-size-mini">Number of Tolas Surveyed</span>
+                    <span class="text-uppercase text-size-mini">Number of Habitations Surveyed</span>
                 </div>
 
                 <div class="media-right media-middle">

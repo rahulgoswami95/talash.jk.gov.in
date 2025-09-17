@@ -93,7 +93,7 @@ class CookieComponent extends Component {
  *
  * @var bool
  */
-	public $secure = false;
+	public $secure = true;
 
 /**
  * Encryption key.

@@ -49,7 +49,7 @@
                                     'options' => $block_options,
                                     'class'=>'form-control select',
                                     'id' => 'block',
-                                    'label' => 'Block',
+                                    'label' => 'Zone',
                                     'div' => array('class' => 'form-group'),
                                     'value' => isset($children_search_details['OoscChildrenTempDetail']['block']) ? $children_search_details['OoscChildrenTempDetail']['block'] : 0,
                                     'onchange' =>'get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\',false,false,\'\')',

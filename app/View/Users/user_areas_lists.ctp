@@ -31,10 +31,23 @@
                         $district_options[$district['OoscDistrict']['od_id']] = $district['OoscDistrict']['od_district_name'];
                     }
                 }
+                //District Disable attribute.
+                $disable_district_id_array = array();
+                if(isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                    //Enabling the district except for the admin and state level users.
+                    if(in_array($user_type_id, array('3', '4', '5', '6', '7', '8'))) {
+                        foreach($district_options as $id => $value) {
+                            if($id != $userAreaDetails[0]['OoscUserArea']['oua_district_id']) {
+                                $disable_district_id_array[] =  $id;
+                            }
+                        }
+                    }
+                }
                 echo $this->Form->input('district', array(
                         'options' => $district_options,
                         'class'=>'form-control select',
                         'id' => 'district',
+                        'disabled' => $disable_district_id_array,
                         'label' => 'District',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($user_area_search_details['OoscUserArea']['district']) ? $user_area_search_details['OoscUserArea']['district'] : 0,
@@ -53,14 +66,30 @@
                         $block_options[$block['OoscBlock']['ob_id']] = $block['OoscBlock']['ob_block_name'];
                     }
                 }
+                //Block Disable attribute for all except the district officer.
+                $disable_block_id_array = array();
+                if(isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                    //Enabling the block except for the admin, state and District level users.
+                    if(in_array($user_type_id, array('4', '5', '6', '7', '8'))) {
+                        foreach($block_options as $id => $value) {
+                            if($id != $userAreaDetails[0]['OoscUserArea']['oua_block_id']) {
+                                $disable_block_id_array[] =  $id;
+                            }
+                        }
+                    }
+                }
                 echo $this->Form->input('block', array(
                         'options' => $block_options,
                         'class'=>'form-control select',
                         'id' => 'block',
-                        'label' => 'Block',
+                        'disabled' => $disable_block_id_array,
+                        'label' => 'Zone',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($user_area_search_details['OoscUserArea']['block']) ? $user_area_search_details['OoscUserArea']['block'] : 0,
-                        'onchange' =>'get_clusters(\''.$this->Html->url(array("controller" => "systems", "action" => "getClusters")).'\', this.value, \'cluster\',false,false,\'\')'
+                        'onchange' =>'get_clusters_by_block_through_disecodes(\''.$this->Html->url(array("controller" => "systems", "action" => "getClustersByBlockThroughDisecodes")).'\', this.value, \'cluster\', false, true, \'\', 0);
+                            get_panchayats_by_block_through_disecodes(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByBlockThroughDisecodes")).'\', this.value, \'panchayat\', false, true, \'\', 0);
+                            get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\', false, true, \'\', 0);
+                        ',
                     )
                 );
                 ?>
@@ -75,14 +104,26 @@
                         $cluster_options[$cluster['OoscCluster']['oc_id']] = $cluster['OoscCluster']['oc_cluster_name'];
                     }
                 }
+                //Cluster Disable attribute for all except the district and block officer.
+                $disable_cluster_id_array = array();
+                if(isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                    //Enabling the cluters except for the admin, state, District and block level users.
+                    if(in_array($user_type_id, array('5', '6', '7', '8'))) {
+                        foreach($cluster_options as $id => $value) {
+                            if($id != $userAreaDetails[0]['OoscUserArea']['oua_cluster_id']) {
+                                $disable_cluster_id_array[] =  $id;
+                            }
+                        }
+                    }
+                }
                 echo $this->Form->input('cluster', array(
                         'options' => $cluster_options,
                         'class'=>'form-control select',
                         'id' => 'cluster',
+                        'disabled' => $disable_cluster_id_array,
                         'label' => 'Cluster',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($user_area_search_details['OoscUserArea']['cluster']) ? $user_area_search_details['OoscUserArea']['cluster'] : 0,
-                        'onchange' =>'get_panchayats_by_cluster(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByCluster")).'\', this.value, \'panchayat\', false, false, \'\', 0)',
                     )
                 );
                 ?>
@@ -97,14 +138,26 @@
                         $panchayat_options[$panchayat['OoscPanchayat']['op_id']] = $panchayat['OoscPanchayat']['op_panchayat_name'];
                     }
                 }
+                //Enabling panchayat for all the planner and surveyor.
+                $disable_panchayat_id_array = array();
+                if(isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                    //Disabled all the district except the district of surveyor and planning officer.
+                    if(in_array($user_type_id, array('7', '8'))) {
+                        foreach($panchayat_options as $id => $value) {
+                            if($id != $userAreaDetails[0]['OoscUserArea']['oua_panchayat_id']) {
+                                $disable_panchayat_id_array[] =  $id;
+                            }
+                        }
+                    }
+                }
                 echo $this->Form->input('panchayat', array(
                         'options' => $panchayat_options,
                         'class'=>'form-control select',
                         'id' => 'panchayat',
-                        'label' => 'Panchayat',
+                        'disabled' => $disable_panchayat_id_array,
+                        'label' => 'Panchayat/Municipal',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($user_area_search_details['OoscUserArea']['panchayat']) ? $user_area_search_details['OoscUserArea']['panchayat'] : 0,
-                        'onchange' =>'get_villages_by_panchayat(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByPanchayat")).'\', this.value, \'village\', false, false, \'\', 0)',
                     )
                 );
                 ?>
@@ -119,35 +172,26 @@
                         $village_options[$village['OoscVillage']['ov_id']] = $village['OoscVillage']['ov_village_name'];
                     }
                 }
+                //Village Disable attribute for all except the planning and surveyor user
+                $disable_village_id_array = array();
+                if (isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                    //Enabling the village except for the admin, state, district, block and monitoring level users.
+                    if (in_array($user_type_id, array( '7', '8'))) {
+                        foreach ($village_options as $id => $value) {
+                            if ($id != $userAreaDetails[0]['OoscUserArea']['oua_village_id']) {
+                                $disable_village_id_array[] = $id;
+                            }
+                        }
+                    }
+                }
                 echo $this->Form->input('village', array(
                         'options' => $village_options,
                         'class'=>'form-control select',
                         'id' => 'village',
-                        'label' => 'Village',
+                        'disabled' => $disable_village_id_array,
+                        'label' => 'Village/Ward',
                         'div' => array('class' => 'form-group'),
-                        'value' => isset($user_area_search_details['OoscUserArea']['village']) ? $user_area_search_details['OoscUserArea']['village'] : 0,
-                        'onchange' =>'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,false,\'\')',
-                    )
-                );
-                ?>
-            </div>
-            
-            <div class="col-md-2">
-                <?php
-                // Habitation
-                $habitation_options = array('0'=>'All');
-                if (isset($habitation_details)) {
-                    foreach ($habitation_details as $habitation) {
-                        $habitation_options[$habitation['OoscHabitation']['oh_id']] = $habitation['OoscHabitation']['oh_habitation_name'];
-                    }
-                }
-                echo $this->Form->input('habitation', array(
-                        'options' => $habitation_options,
-                        'class'=>'form-control select',
-                        'id' => 'habitation',
-                        'label' => 'Tola',
-                        'div' => array('class' => 'form-group'),
-                        'value' => isset($user_area_search_details['OoscUserArea']['habitation']) ? $user_area_search_details['OoscUserArea']['habitation'] : 0
+                        'value' => isset($user_area_search_details['OoscUserArea']['village']) ? $user_area_search_details['OoscUserArea']['village'] : 0
                     )
                 );
                 ?>
@@ -178,23 +222,25 @@
                                 District
                             </th>
                             <th>
-                                Block
+                                Zone
                             </th>
                             <th>
                                 Cluster
                             </th>
                             <th>
-                                Panchayat
+                                Panchayat/Municipal
                             </th>
                             <th>
-                                Village
+                                Village/Ward
                             </th>
                             <th>
-                                Tola
+                                School
                             </th>
-                            <th>School</th>
                             <th>
-                                Date Added
+                                UDiseCode
+                            </th>
+                            <th>
+                                Date Added/Updated
                             </th>
                             <th class="text-center">Action</th>
                         </tr>
@@ -213,10 +259,10 @@
                                 $cluster = isset($result['OoscCluster']['oc_cluster_name']) && !empty($result['OoscCluster']['oc_cluster_name']) ? $result['OoscCluster']['oc_cluster_name'] : 'NA';
                                 $panchayat = isset($result['OoscPanchayat']['op_panchayat_name']) && !empty($result['OoscPanchayat']['op_panchayat_name']) ? $result['OoscPanchayat']['op_panchayat_name'] : 'NA';
                                 $village = isset($result['OoscVillage']['ov_village_name']) && !empty($result['OoscVillage']['ov_village_name']) ? $result['OoscVillage']['ov_village_name'] : 'NA';
-                                $habitation = isset($result['OoscHabitation']['oh_habitation_name']) && !empty($result['OoscHabitation']['oh_habitation_name']) ? $result['OoscHabitation']['oh_habitation_name'] : 'NA';
 				//Added school the listing of user area module.
                                 $school = isset($result['OoscDiseCode']['odc_school_name']) && !empty($result['OoscDiseCode']['odc_school_name']) ? $result['OoscDiseCode']['odc_school_name'] : 'NA';
-                                $added_date = date("d-M-Y", strtotime($result['OoscUserArea']['oua_date_added']));
+                                $udisecode = isset($result['OoscDiseCode']['odc_dise_code']) && !empty($result['OoscDiseCode']['odc_dise_code']) ? $result['OoscDiseCode']['odc_dise_code'] : 'NA';
+                                $added_date = date("d-M-Y", strtotime($result['OoscUserArea']['oua_date_updated']));
                                 ?>
                         <tr>
                             <td><?php echo $record_counter;?></td>                                                    
@@ -226,8 +272,8 @@
                             <td><?php echo $cluster;?></td>
                             <td><?php echo $panchayat; ?></td>
                             <td><?php echo $village;?> </td>
-                            <td><?php echo $habitation;?> </td>
                             <td><?php echo $school;//Added school the listing of user area module.?> </td>
+                            <td><?php echo $udisecode;?> </td>
                             <td><?php echo $added_date; ?></td>
                             <td class="text-center">
                                 <ul class="icons-list">       

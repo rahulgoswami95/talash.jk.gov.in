@@ -44,6 +44,43 @@ class OoscDiseCodeToVillage extends AppModel {
         )
     );
     
+    public function getVillagesByDiseCode($disecode) {
+        if (isset($disecode) && !empty($disecode)) {
+            
+            $villages = $this->find("all", array(
+                    'fields' => array(
+                        'OoscVillage.ov_id',
+                        'OoscVillage.ov_village_name'
+                    ),
+                    'conditions' => array(
+                        'odc_dise_code' => (int) $disecode,
+                        'ov_status' => 1
+                    ),
+                    'group' => array('ov_id'),
+                    'order'=> array('ov_village_name ASC')
+                )
+            );
+            return $villages;
+        }
+        return '';
+    }
     
+    //Added function to get the villages ids on basis of disecodes id
+    //Added by Arihant Jain on 07-Dec-2021 to optimize the code (PM ID: 126295)
+    public function getVillagesByDiseCodeId($disecodeId) {
+        $return_result = array();
+        if (isset($disecodeId) && !empty($disecodeId)) {
+            $return_result = $this->find("all", array(
+                    'fields' => array(
+                        'OoscDiseCodeToVillage.odctv_village_id'
+                    ),
+                    'conditions' => array(
+                        'OoscDiseCodeToVillage.odctv_dise_code_id' => $disecodeId,
+                    )
+                )
+            );
+        }
+        return $return_result;
+    }
     
 }

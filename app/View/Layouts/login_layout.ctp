@@ -33,14 +33,6 @@ echo $this->fetch('css');
 ?>
 </head>
     <body class="login-container">
-        <!-- Main navbar -->
-        <div class="navbar navbar-inverse">
-            <div class="navbar-header">
-                <a class="navbar-brand" href="index.php">Out - of School Children - Gujarat</a>
-            </div>
-        </div>
-        <!-- /main navbar -->
-
         <!-- Page container -->
         <div class="page-container">
 
@@ -52,11 +44,6 @@ echo $this->fetch('css');
                     <!-- Content area -->
                     <div class="content">
                         <?php echo $this->fetch('content'); ?>
-                        <!-- Footer -->
-                        <div class="footer text-muted text-center">
-                            Support Email: <a href="mailto:support@velsof.com">support@velsof.com</a>&nbsp;&nbsp;|&nbsp;&nbsp;Contact No.: 0140-123422
-                        </div>  
-                        <!-- /footer -->
 
                     <?php //echo $this->element('sql_dump');  ?>
 

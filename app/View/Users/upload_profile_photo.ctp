@@ -1,10 +1,13 @@
+<div style="font-size:30 px;color:red;">Page not available</div><?php die; ?>
+
 <div class="row">
-    <div class="col-sm-12 col-md-8 col-md-offset-2">
+    <div class="col-sm-12 col-md-8 col-md-offset-2 min-height-400">
         <div class="panel panel-flat">
             <div class="panel-body">
                 <div class="row">
                     <div class="col-md-12">
                         <form id="upload_profile_pic" method="post" action="" enctype="multipart/form-data">
+                            <?php echo $this->MyForm->csrfField();?>
                             <div class="col-md-12 col-sm-8">
                                 <div class="form-group">
                                     <label for="upload_profile_pic">Upload Profile Photo <span class="text-danger">*</span></label>

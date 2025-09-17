@@ -55,7 +55,7 @@
                         'options' => $block_options,
                         'class'=>'form-control select',
                         'id' => 'block',
-                        'label' => 'Block',
+                        'label' => 'Zone',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($children_monitoring_search_details['OoscChildrenMonitoringFormTempDetail']['block']) ? $children_monitoring_search_details['OoscChildrenMonitoringFormTempDetail']['block'] : 0,
                         'onchange' =>'get_clusters(\''.$this->Html->url(array("controller" => "systems", "action" => "getClusters")).'\', this.value, \'cluster\',false,false,\'\'), get_panchayats(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayats")).'\', this.value, \'panchayat\',false,false,\'\'), get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\',false,false,\'\')',
@@ -76,7 +76,7 @@
                         'options' => $panchayat_options,
                         'class'=>'form-control select',
                         'id' => 'panchayat',
-                        'label' => 'Panchayat',
+                        'label' => 'Panchayat/Municipal',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($children_monitoring_search_details['OoscChildrenMonitoringFormTempDetail']['panchayat']) ? $children_monitoring_search_details['OoscChildrenMonitoringFormTempDetail']['panchayat'] : 0
                     )
@@ -97,7 +97,7 @@
                         'options' => $village_options,
                         'class'=>'form-control select',
                         'id' => 'village',
-                        'label' => 'Village',
+                        'label' => 'Village/Ward',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($children_monitoring_search_details['OoscChildrenMonitoringFormTempDetail']['village']) ? $children_monitoring_search_details['OoscChildrenMonitoringFormTempDetail']['village'] : 0,
                         'onchange' =>'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,false,\'\')',
@@ -118,7 +118,7 @@
                         'options' => $habitation_options,
                         'class'=>'form-control select',
                         'id' => 'habitation',
-                        'label' => 'Tola',
+                        'label' => 'Habitation',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($children_monitoring_search_details['OoscChildrenMonitoringFormTempDetail']['habitation']) ? $children_monitoring_search_details['OoscChildrenMonitoringFormTempDetail']['habitation'] : 0
                     )
@@ -218,11 +218,11 @@
                                 <th>KRP Name</th>
                                 <!--BOC neeraj.kumar@velsof.com : 24-Feb-2020 , Added District and block-->
                                 <th>District Name</th> 
-                                <th>Block Name</th>                                                              
+                                <th>Zone Name</th>                                                              
                                 <th>School Name</th>
                                 <th>School Udise Code</th>
-                                <th>Panchayat Name</th>
-                                <th>Tola</th>
+                                <th>Panchayat/Municipal Name</th>
+                                <th>Habitation</th>
                                 <th>Coaching Center</th>
                                 <th>Monitoring Date</th>
                                 <th>Prayer Practice</th>

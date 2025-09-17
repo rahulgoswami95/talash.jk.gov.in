@@ -318,7 +318,7 @@ $(function () {
 					axisLabel: {
 						rotate: 15
 					},
-					data: ['Hindu', 'Islam', 'Christian', 'Jain']
+					data: ['Hindu', 'Islam', 'Christain', 'Jain', 'Sikh', 'Buddhism', 'Zoroastrianism', 'Others', 'Do not know']
                 }],
 
                 // Vertical axis
@@ -345,7 +345,7 @@ $(function () {
                                 }
                             }
                         },
-                        data:[320, 302, 130, 240]
+                        data:[320, 302, 50, 80, 100, 20, 10, 12, 22]
                     }
                 ]
                 

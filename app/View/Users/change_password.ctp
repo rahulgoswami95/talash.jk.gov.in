@@ -1,10 +1,12 @@
 <div class="row">
-    <div class="col-sm-12 col-md-8 col-md-offset-2">
+    <div class="col-sm-12 col-md-8 col-md-offset-2 min-height-400">
         <div class="panel panel-flat">
             <div class="panel-body">
                 <div class="row">
                     <div class="col-md-12">
                         <form id="change_password" method="post" action="" class="validateJs" enctype="multipart/form-data" novalidate="novalidate">
+                            <input type="hidden" name="_method" value="POST">
+                            <?php echo $this->MyForm->csrfField();?>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="row form-group">

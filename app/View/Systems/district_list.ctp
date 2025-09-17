@@ -1,4 +1,4 @@
-<?php
+<?php 
     echo $this->element('export');
 ?>
 <form name="OoscDistrict" id="search_district" action="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'districtList')); ?>" method="post">
@@ -11,7 +11,7 @@
     <span></span>
 </div>
 <input type="hidden" name="excel_export_status_url" id="excel_export_status_url" value="<?php echo $this->Html->Url(array('controller' => 'Users', 'action' => 'excelExportStatus', 'districts')); ?>" />
-
+<div class="row min-height-400">
 <div class="panel panel-flat">
     <div class="container-fluid mt-20">
         <div class="row">
@@ -57,7 +57,7 @@
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscDistrict.od_district_name','title' => 'District Name')); ?></th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscDistrict.od_id','title' => 'District Id')); ?></th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscDistrict.od_status','title' => 'Status')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscDistrict.od_date_added','title' => 'Added On')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscDistrict.od_date_added','title' => 'Added/Updated On')); ?></th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -76,7 +76,7 @@
                                 <td><?php echo $result['OoscDistrict']['od_district_name']; ?> </td>
                                 <td><?php echo $result['OoscDistrict']['od_id']; ?> </td>
                                 <td><span class="label<?php if($status === true) {echo ' bg-success';}else if($status ===false){ echo ' bg-danger';}?>"><?php echo $status_value; ?></span></td>
-                                <td><?php echo date("d-M-Y", strtotime($result['OoscDistrict']['od_date_added'])); ?></td>
+                                <td><?php echo date("d-M-Y", strtotime($result['OoscDistrict']['od_date_updated'])); ?></td>
                                 <td class="text-center">
                                     <ul class="icons-list">
                                         <?php 
@@ -129,4 +129,5 @@
     <?php echo $this->element('table_paginator'); ?>
     </div>
 </div> 
+</div>
 </form>

@@ -1,4 +1,4 @@
-<?php
+<?php 
     echo $this->element('export');
 ?>
 <form name="OoscCluster" id="search_cluster" action="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'clusterList')); ?>" method="post">
@@ -11,7 +11,7 @@
     <span></span>
 </div>
 <input type="hidden" name="excel_export_status_url" id="excel_export_status_url" value="<?php echo $this->Html->Url(array('controller' => 'Users', 'action' => 'excelExportStatus', 'clusters')); ?>" />
-
+<div class="row min-height-400">
 <div class="panel panel-flat">
     <div class="container-fluid mt-20">
         <div class="row">
@@ -19,49 +19,6 @@
                 <?php
                 //Search Term
                 echo $this->Form->input("search_term", array('class'=>'form-control','label' => 'Search','div' => array('class' => 'form-group'),'value' => isset($cluster_search_details['OoscCluster']['search_term']) ? $cluster_search_details['OoscCluster']['search_term'] : ''));
-                ?>
-            </div>
-            <?php if (isset($show_district_filter) && $show_district_filter) { ?>
-            <div class="col-md-2">
-                <?php
-                // District
-                $district_options = array('0'=>'All');
-                if (isset($district_details)) {
-                    foreach ($district_details as $district) {
-                        $district_options[$district['OoscDistrict']['od_id']] = $district['OoscDistrict']['od_district_name'];
-                    }
-                }
-                echo $this->Form->input('district', array(
-                        'options' => $district_options,
-                        'class'=>'form-control select',
-                        'id' => 'district',
-                        'label' => 'District',
-                        'div' => array('class' => 'form-group'),
-                        'value' => isset($cluster_search_details['OoscCluster']['district']) ? $cluster_search_details['OoscCluster']['district'] : 0,
-                        'onchange' => 'get_blocks(\''.$this->Html->url(array("controller" => "systems", "action" => "getBlocks")).'\', this.value, \'block\', false, true, \'\', 0)',
-                    )
-                );
-                ?>
-            </div>
-            <?php } ?>
-            <div class="col-md-2">
-                <?php
-                // Block
-                $block_options = array('0'=>'All');
-                if (isset($block_details)) {
-                    foreach ($block_details as $block) {
-                        $block_options[$block['OoscBlock']['ob_id']] = $block['OoscBlock']['ob_block_name'];
-                    }
-                }
-                echo $this->Form->input('block', array(
-                        'options' => $block_options,
-                        'class'=>'form-control select',
-                        'id' => 'block',
-                        'label' => 'Block',
-                        'div' => array('class' => 'form-group'),
-                        'value' => isset($cluster_search_details['OoscCluster']['block']) ? $cluster_search_details['OoscCluster']['block'] : 0
-                    )
-                );
                 ?>
             </div>
             <div class="col-md-2">
@@ -99,10 +56,8 @@
                                 <th>S.No.</th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscCluster.oc_cluster_name','title' => 'Cluster Name')); ?></th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscCluster.oc_id','title' => 'Cluster Id')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscBlock.ob_block_name','title' => 'Block')); ?></th>
-                                <th>District</th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscCluster.oc_status','title' => 'Status')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscCluster.oc_date_added','title' => 'Added On')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscCluster.oc_date_added','title' => 'Added/Updated On')); ?></th>
                                 <th class='text-center'>Action</th>
                             </tr>
                         </thead>
@@ -121,10 +76,8 @@
                                         <td><?php echo $record_counter; ?></td>
                                         <td><?php echo $result['OoscCluster']['oc_cluster_name']; ?></td>
                                         <td><?php echo $result['OoscCluster']['oc_id']; ?></td>
-                                        <td><?php echo $result['OoscBlock']['ob_block_name']; ?> </td>
-                                        <td><?php echo $result['OoscDistrict']['od_district_name']; ?></td>
                                         <td><span class="label<?php if($status === true) {echo ' bg-success';}else if($status ===false){ echo ' bg-danger';}?>"><?php echo $status_value; ?></span></td>
-                                        <td><?php echo date("d-M-Y", strtotime($result['OoscCluster']['oc_date_added'])); ?></td>
+                                        <td><?php echo date("d-M-Y", strtotime($result['OoscCluster']['oc_date_updated'])); ?></td>
                                         <td class="text-center">
                                             <ul class="icons-list">
                                                 <?php 
@@ -174,6 +127,7 @@
         </div>
     <?php echo $this->element('table_paginator'); ?>
     </div>
+</div>
 </div>
 </form>
 

@@ -1,0 +1,64 @@
+/*
+ * File - page_layout.css
+ * Purpose - This is a CSS file which holds CSS classes for Page Layout and Components
+ * Author - Harsh Agarwal
+ * Date - 13-Apr-21
+ */
+ 
+.panel .panel-header {
+    position: relative;
+    border-radius: 4px 4px 0px 0px;
+}
+
+.panel .panel-header, .panel .panel-footer {
+    padding: 20px 12px;
+}
+
+.panel .panel-header .panel-actions {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+}
+
+.panel .panel-header .panel-actions ul {
+    margin: 0;
+    list-style: none;
+    padding: 0;
+}
+
+.panel .panel-header .panel-actions ul li.action {
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    border-radius: 3px;
+    cursor: pointer;
+    color: #585858;
+    box-shadow: 1px 1px 2px;
+    margin-right: 2px;
+}
+
+.panel-body {
+    padding: 15px;
+}
+
+.layout-action {
+	color: #585858;
+    box-shadow: 1px 1px 2px;
+    padding: 8px 8px 5px 8px !important;
+    border-radius: 3px;
+}
+
+#stats_option, #stats_icon, #stats_color, #settings_options_xaxis_children, #settings_options_yaxis_children {
+	display: none;
+}
+
+.sp-button-container {
+	display: none;
+}
+
+
+.no_preview {
+	text-align: center;
+    padding-top: 25%;
+    font-size: 20px;
+}

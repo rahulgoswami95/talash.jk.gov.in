@@ -1,5 +1,5 @@
 <div class="row">
-<div class="col-md-12">
+<div class="col-md-12 min-height-400">
     <div class="tab-content-bordered content-group">
         <ul class="nav nav-tabs nav-tabs-highlight nav-lg nav-justified">
             <li class="<?php if (isset($tab) && $tab == '1') { echo 'active'; } else if (empty($tab)) { echo 'active'; } ?> text-bold navigation" style="padding: 0;"><a href="<?php echo $this->Html->Url(array("controller" => "systems", "action" => "notifications")); ?>/tab:1">Important Notifications <span class="badge badge-info"><?php echo $importantNotificationsCount; ?></span></a></li>

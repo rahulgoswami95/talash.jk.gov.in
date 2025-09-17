@@ -39,6 +39,9 @@ class OoscChildrenTempDetail extends AppModel {
             'foreignKey'    => 'ocd_household_id'
         )        
     );
+    //Memcached object and variable taken for reference in class - added by Harsh Agarwal on 09-Sep-2021
+    public $memcached = '';
+    public $memCachedRefreshTime = '';
     
     /**
      * Function to get All children details
@@ -171,8 +174,10 @@ class OoscChildrenTempDetail extends AppModel {
                             /*BOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
                             'ocd_school_distance' => $child['school_distance'],
                             /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
-                            'ocd_covid_reason' => $child['covid_reason'],
+                            'ocd_covid_status' => $child['covid_status'],
+                            'ocd_covid_impact_reason' => $child['covid_impact_reason'],
                             'ocd_enrol_plan' => (int) $child['enroll_plan'],
+                            'ocd_enrol_plan_duration' => (int) $child['enroll_plan_duration'],
                             'ocd_planning_status' => 1,
                             'ocd_child_status' => is_array($child['child_status'])?implode(',', $child['child_status']): $child['child_status'],
                             'ocd_first_reason' => (int) $child['reason1'],
@@ -182,14 +187,17 @@ class OoscChildrenTempDetail extends AppModel {
                         if($type == 2) {
                             if(isset($child['planning_details'])) {
                                 $updateData['OoscChildrenTempDetail']['ocd_enrol_plan'] = (int) $child['planning_details']['enroll_plan'];
+                                $updateData['OoscChildrenTempDetail']['ocd_enrol_plan_duration'] = (int) $child['planning_details']['enroll_plan_duration'];
                             }
                             if(isset($child['enrolment_details'])) {
                                 $updateData['OoscChildrenTempDetail']['ocd_where_enrol'] = (int) $child['planning_details']['where_enrol'];
+                                $updateData['OoscChildrenTempDetail']['ocd_where_enrol_duration'] = (int) $child['planning_details']['where_enrol_duration'];
                                 $updateData['OoscChildrenTempDetail']['ocd_enrolment_status'] = (int) $child['planning_details']['admission_status'];
                                 $updateData['OoscChildrenTempDetail']['ocd_dise_code'] = (int) $child['planning_details']['school_code'];
                                 $updateData['OoscChildrenTempDetail']['ocd_name_of_institute'] = $child['planning_details']['name_of_institute'];
                                 $updateData['OoscChildrenTempDetail']['ocd_enrolling_class'] = (int) $child['planning_details']['enrolling_class'];
                                 $updateData['OoscChildrenTempDetail']['ocd_admission_date'] = date_format(date_create($child['planning_details']['admission_date']),"Y-m-d H:i:s");
+                                $updateData['OoscChildrenTempDetail']['ocd_admission_number'] = $child['planning_details']['admission_number'];
                                 $updateData['OoscChildrenTempDetail']['ocd_no_admission_reason'] = (int) $child['planning_details']['no_admission_reason'];
                             }
                         } 
@@ -250,8 +258,10 @@ class OoscChildrenTempDetail extends AppModel {
                             'ocd_school_distance' => $child['school_distance'],
                             /*EOC: Code uncommented by Arihant Jain for OOSC Gujrat - on 21-Dec-2020*/
                             'ocd_dropout_class' => $child['dropout_class'],
-                            'ocd_covid_reason' => $child['covid_reason'],
+                            'ocd_covid_status' => $child['covid_status'],
+                            'ocd_covid_impact_reason' => $child['covid_impact_reason'],
                             'ocd_enrol_plan' => (int) $child['enroll_plan'],
+                            'ocd_enrol_plan_duration' => (int) $child['enroll_plan_duration'],
                             'ocd_planning_status' => 1,
                             'ocd_child_status' => is_array($child['child_status'])?implode(',', $child['child_status']): $child['child_status'],
                             'ocd_first_reason' => $child['reason1'],
@@ -262,14 +272,17 @@ class OoscChildrenTempDetail extends AppModel {
                         if($type == 2) {
                             if(isset($child['planning_details'])) {
                                 $updateData['OoscChildrenTempDetail']['ocd_enrol_plan'] = (int) $child['planning_details']['enroll_plan'];
+                                $updateData['OoscChildrenTempDetail']['ocd_enrol_plan_duration'] = (int) $child['planning_details']['enroll_plan_duration'];
                             }
                             if(isset($child['enrolment_details'])) {
                                 $updateData['OoscChildrenTempDetail']['ocd_where_enrol'] = (int) $child['planning_details']['where_enrol'];
+                                $updateData['OoscChildrenTempDetail']['ocd_where_enrol_duration'] = (int) $child['planning_details']['where_enrol_duration'];
                                 $updateData['OoscChildrenTempDetail']['ocd_enrolment_status'] = (int) $child['planning_details']['admission_status'];
                                 $updateData['OoscChildrenTempDetail']['ocd_dise_code'] = (int) $child['planning_details']['school_code'];
                                 $updateData['OoscChildrenTempDetail']['ocd_name_of_institute'] = $child['planning_details']['name_of_institute'];
                                 $updateData['OoscChildrenTempDetail']['ocd_enrolling_class'] = (int) $child['planning_details']['enrolling_class'];
                                 $updateData['OoscChildrenTempDetail']['ocd_admission_date'] = date_format(date_create($child['planning_details']['admission_date']),"Y-m-d H:i:s");
+                                $updateData['OoscChildrenTempDetail']['ocd_admission_number'] = $child['planning_details']['admission_number'];
                                 $updateData['OoscChildrenTempDetail']['ocd_no_admission_reason'] = (int) $child['planning_details']['no_admission_reason'];
                             }
                         } 
@@ -285,7 +298,7 @@ class OoscChildrenTempDetail extends AppModel {
                         if ($this->save($updateData)) {
                             $childCounter++;
                             $return_data[] = array(
-                                'child_id' => $child['id'],
+                                'child_id' => isset($child['id']) && $child['id'] != '' ? $child['id']: $this->id,
                                 'sno' => $child['s_no']
                             );
                         }
@@ -478,6 +491,20 @@ class OoscChildrenTempDetail extends AppModel {
                         'alias' => 'ob',
                         'conditions' => array('ob.ob_id = OoscHouseholdTempDetails.ohd_block_id'),
                         ),
+                        //BOC: Added mapping with cluster and Panchayat. By Saurav Choudhary on 11-May-2021
+                        array(
+                        'table' => 'oosc_clusters',
+                        'type' => 'left',
+                        'alias' => 'oc',
+                        'conditions' => array('oc.oc_id = OoscHouseholdTempDetails.ohd_cluster_id'),
+                        ),
+                        array(
+                        'table' => 'oosc_panchayats',
+                        'type' => 'left',
+                        'alias' => 'op',
+                        'conditions' => array('op.op_id = OoscHouseholdTempDetails.ohd_panchayat_id'),
+                        ),
+                        //EOC: Added mapping with cluster and Panchayat. By Saurav Choudhary on 11-May-2021
                         //BOC neeraj.kumar@velsof.com 18-Dec-2019 Changes added new field village , tola field in listing page
                         array(
                             'table' => 'oosc_villages',
@@ -498,7 +525,7 @@ class OoscChildrenTempDetail extends AppModel {
                            'conditions' => array('ou.ou_id = OoscChildrenTempDetail.ocd_user_id'),                        
                        )
                     ),
-                    'fields' => array('od.od_district_name','ob.ob_block_name','ou.ou_user_first_name','ou.ou_user_last_name',
+                    'fields' => array('od.od_district_name','ob.ob_block_name', 'oc.oc_cluster_name', 'op.op_panchayat_name', 'ou.ou_user_first_name', 'ou.ou_user_last_name',
                         'Habitation.oh_habitation_name','Village.ov_village_name','OoscHouseholdTempDetails.*','OoscChildrenTempDetail.*'),
                     //EOC
                     "conditions" => $filterOptions,
@@ -569,11 +596,14 @@ class OoscChildrenTempDetail extends AppModel {
                 case 'all':
                     //Nothing to do
                     break;
+                case 'oosc':
+                    $conditions['ocd_education_status'] = array('349','350','351','352', '353');
+                    break;
                 case 'never_enrolled':
-                    $conditions['ocd_education_status'] = '45';
+                    $conditions['ocd_education_status'] = '353';
                     break;
                 case 'dropped_out':
-                    $conditions['ocd_education_status !='] = '45';
+                    $conditions['ocd_education_status'] = array('349','350','351','352');
                     break;
             }
         }
@@ -614,7 +644,7 @@ class OoscChildrenTempDetail extends AppModel {
     }
     
     /**
-     * Function to get male/female children by Age Group
+     * Function to get male/female/transgender children by Age Group
      */
     public function getTotalChildrenByAgeGroup($district = '', $block = '') {
         //BOC #115012 neeraj.kumar@velsof.com 13-Sep-2019 remove previous join because it create aumbiguity
@@ -720,7 +750,7 @@ class OoscChildrenTempDetail extends AppModel {
     }
     
     /**
-     * Function to get male/female OOSC children by Age Group
+     * Function to get male/female/transgender OOSC children by Age Group
      */
     public function getTotalOoscChildrenByAgeGroup($district = '', $block = '', $filter_data = array()) {
         //BOC #115012 neeraj.kumar@velsof.com 13-Sep-2019 remove previous join because it create aumbiguity
@@ -1756,11 +1786,11 @@ class OoscChildrenTempDetail extends AppModel {
         
         //Condition for District
         if (isset($district) && !empty($district)) {
-            $conditions['OoscHouseholdTempDetail.ohd_district_id'] = (int)$district;
+            $conditions['OoscHouseholdTempDetail.ohd_district_id'] = $district;
         }
         //Condition for Block
         if (isset($block) && !empty($block)) {
-            $conditions['OoscHouseholdTempDetail.ohd_block_id'] = (int) $block;
+            $conditions['OoscHouseholdTempDetail.ohd_block_id'] = $block;
         }
         
         //Condition to get children of class 1 to 8
@@ -4545,10 +4575,12 @@ class OoscChildrenTempDetail extends AppModel {
             //Made changes to add all the string in double quotes as it is giving error if no value is passed.
             $return_result = $this->updateAll(array(
                         "ocd_where_enrol" => (int) $enrollment_details['where_enrol'],
+                        "ocd_where_enrol_duration" => (int) $enrollment_details['where_enrol_duration'],
                         "ocd_dise_code" => "'".$enrollment_details['enrolment_school_code']."'",
                         "ocd_name_of_institute" => "'".$enrollment_details['enrolment_school_name']."'",
                         "ocd_enrolling_class" => (int) $enrollment_details['enrolment_class'],
                         "ocd_admission_date" => "'".date_format(date_create($enrollment_details['admission_date']),"Y-m-d H:i:s")."'",
+                        "ocd_admission_number" => "'".$enrollment_details['admission_number']."'",
                         "ocd_no_admission_reason" => (int) $enrollment_details['no_admission_reason'],
                         "ocd_enrolment_status" => (int) $enrollment_details['enrolment_status'],
                     ), array(
@@ -4709,7 +4741,160 @@ class OoscChildrenTempDetail extends AppModel {
 			);
 		}
 	}
-	
+	/**
+	 * Function getAllforQuickVillageDashbaord() added to get village dashboards data for quick export
+	 * Added by Pulkit Dhaka 
+	 * Date: 06-Aug-2021
+	 */
+	 public function getAllforQuickVillageDashbaord($filterOptions=array(),$limit){
+		 //BOC: Now making entry in the oosc_children_monitoring_temp_details table.
+            App::import("model", "OoscVillage");
+            $this->OoscVillage = new OoscVillage();
+		if (isset($limit) && is_numeric($limit) != '') {
+			$query = $this->OoscVillage->find("all",array(
+				"fields"=> array('ov_id','ov_village_name'),
+				"conditions" => $filterOptions,
+                "order" => array("ov_village_name Asc"), "limit" => $limit
+				)
+			);
+			
+			if ($query) {
+				//Run loop to get Habitations and Children statistics for each village - added by Harsh Agarwal on 31-Dec-2020
+				foreach ($query as $key => $value) {
+					//Get Habitations Count
+					$villageCondition = array('oh_village_id' => $value['OoscVillage']['ov_id']);
+					
+					 App::import("model", "OoscHabitation");
+					$this->OoscHabitation = new OoscHabitation();
+					$habitationsCount = $this->OoscHabitation->getCount($villageCondition);
+					if (isset($habitationsCount)) {
+						$query[$key]['total_tola_count'] = $habitationsCount;
+					}
+					 App::import("model", "OoscHouseholdTempDetail");
+					$this->OoscHouseholdTempDetail = new OoscHouseholdTempDetail();
+					
+					//Get Habitations Surveyed
+					$habitationsSurveyed = $this->OoscHouseholdTempDetail->totalHabitationSurveyed('', '', $value['OoscVillage']['ov_id']);
+					
+					if (isset($habitationsSurveyed) && $habitationsSurveyed !='') {
+						$query[$key]['total_tola_surveyed'] = $habitationsSurveyed;
+					}else{
+						$query[$key]['total_tola_surveyed'] = 0;
+					}
+					
+					$habtationsSurveyPending = 0;
+					if (!empty($query[$key]['total_tola_surveyed']) && !empty($query[$key]['total_tola_count']) && $query[$key]['total_tola_count'] >= $query[$key]['total_tola_surveyed']) {
+						$habtationsSurveyPending = $query[$key]['total_tola_count'] - $query[$key]['total_tola_surveyed'];
+					}
+					$query[$key]['total_tola_survey_pending'] = $habtationsSurveyPending;
+					
+					//Get Children Stats
+					//Children Identified
+					$childrenIdentifiedConditions = array('OoscHouseholdTempDetail.ohd_approval_status' => '2', 'OoscHouseholdTempDetail.ohd_village_id' => $value['OoscVillage']['ov_id']);
+					
+					$childrenIdentified = $this->getChildrenStatsByArea($childrenIdentifiedConditions);
+					$query[$key]['total_children_identified'] = $childrenIdentified;
+					
+					//Children Planned
+					$childrenPlannedConditions = array('OoscHouseholdTempDetail.ohd_approval_status' => '2', 'OoscHouseholdTempDetail.ohd_village_id' => $value['OoscVillage']['ov_id'], 'ocd_planning_status' => 1);
+					
+					$childrenPlanned = $this->getChildrenStatsByArea($childrenPlannedConditions);
+					$query[$key]['total_children_planned'] = $childrenPlanned;
+					
+					//Children Enrolled
+					$childrenEnrolledConditions = array('OoscHouseholdTempDetail.ohd_approval_status' => '2', 'OoscHouseholdTempDetail.ohd_village_id' => $value['OoscVillage']['ov_id'], 'ocd_enrolment_status' => 1);
+					
+					$childrenEnrolled = $this->getChildrenStatsByArea($childrenEnrolledConditions);
+					$query[$key]['total_children_enrolled'] = $childrenEnrolled;
+					
+					//Children Monitored
+					$childrenMonitoredConditions = array('OoscHouseholdTempDetail.ohd_approval_status' => '2', 'OoscHouseholdTempDetail.ohd_village_id' => $value['OoscVillage']['ov_id'], 'ocd_last_followup_status >' => 0);
+					
+					$childrenMonitored = $this->getChildrenStatsByArea($childrenMonitoredConditions);
+					$query[$key]['total_children_monitored'] = $childrenMonitored;
+				}
+			}
+			return $query;
+		}
+	}
+	 /**
+	 * Function getAllforFullVillageDashbaord() added to get village dashboards data for quick export
+	 * Added by Pulkit Dhaka 
+	 * Date: 06-Aug-2021
+	 */
+	 public function getAllforFullVillageDashbaord($filterOptions=array(),$offset,$limit){
+		 //BOC: Now making entry in the oosc_children_monitoring_temp_details table.
+            App::import("model", "OoscVillage");
+            $this->OoscVillage = new OoscVillage();
+		if (isset($offset) && isset($limit) && is_numeric($offset) != '' && is_numeric($limit) != '') {
+			$query = $this->OoscVillage->find("all",array(
+				"fields"=> array('ov_id','ov_village_name'),
+				"conditions" => $filterOptions,
+                "order" => array("ov_village_name Asc"), 
+				"limit" => $limit,
+				"offset" => $offset
+				)
+			);
+			
+			if ($query) {
+				//Run loop to get Habitations and Children statistics for each village - added by Harsh Agarwal on 31-Dec-2020
+				foreach ($query as $key => $value) {
+					//Get Habitations Count
+					$villageCondition = array('oh_village_id' => $value['OoscVillage']['ov_id']);
+					
+					 App::import("model", "OoscHabitation");
+					$this->OoscHabitation = new OoscHabitation();
+					$habitationsCount = $this->OoscHabitation->getCount($villageCondition);
+					if (isset($habitationsCount)) {
+						$query[$key]['total_tola_count'] = $habitationsCount;
+					}
+					 App::import("model", "OoscHouseholdTempDetail");
+					$this->OoscHouseholdTempDetail = new OoscHouseholdTempDetail();
+					
+					//Get Habitations Surveyed
+					$habitationsSurveyed = $this->OoscHouseholdTempDetail->totalHabitationSurveyed('', '', $value['OoscVillage']['ov_id']);
+					
+					if (isset($habitationsSurveyed) && $habitationsSurveyed !='') {
+						$query[$key]['total_tola_surveyed'] = $habitationsSurveyed;
+					}else{
+						$query[$key]['total_tola_surveyed'] = 0;
+					}
+					
+					$habtationsSurveyPending = 0;
+					if (!empty($query[$key]['total_tola_surveyed']) && !empty($query[$key]['total_tola_count']) && $query[$key]['total_tola_count'] >= $query[$key]['total_tola_surveyed']) {
+						$habtationsSurveyPending = $query[$key]['total_tola_count'] - $query[$key]['total_tola_surveyed'];
+					}
+					$query[$key]['total_tola_survey_pending'] = $habtationsSurveyPending;
+					
+					//Get Children Stats
+					//Children Identified
+					$childrenIdentifiedConditions = array('OoscHouseholdTempDetail.ohd_approval_status' => '2', 'OoscHouseholdTempDetail.ohd_village_id' => $value['OoscVillage']['ov_id']);
+					
+					$childrenIdentified = $this->getChildrenStatsByArea($childrenIdentifiedConditions);
+					$query[$key]['total_children_identified'] = $childrenIdentified;
+					
+					//Children Planned
+					$childrenPlannedConditions = array('OoscHouseholdTempDetail.ohd_approval_status' => '2', 'OoscHouseholdTempDetail.ohd_village_id' => $value['OoscVillage']['ov_id'], 'ocd_planning_status' => 1);
+					
+					$childrenPlanned = $this->getChildrenStatsByArea($childrenPlannedConditions);
+					$query[$key]['total_children_planned'] = $childrenPlanned;
+					
+					//Children Enrolled
+					$childrenEnrolledConditions = array('OoscHouseholdTempDetail.ohd_approval_status' => '2', 'OoscHouseholdTempDetail.ohd_village_id' => $value['OoscVillage']['ov_id'], 'ocd_enrolment_status' => 1);
+					
+					$childrenEnrolled = $this->getChildrenStatsByArea($childrenEnrolledConditions);
+					$query[$key]['total_children_enrolled'] = $childrenEnrolled;
+					
+					//Children Monitored
+					$childrenMonitoredConditions = array('OoscHouseholdTempDetail.ohd_approval_status' => '2', 'OoscHouseholdTempDetail.ohd_village_id' => $value['OoscVillage']['ov_id'], 'ocd_last_followup_status >' => 0);
+					
+					$childrenMonitored = $this->getChildrenStatsByArea($childrenMonitoredConditions);
+					$query[$key]['total_children_monitored'] = $childrenMonitored;
+				}
+			}
+			return $query;
+		}
+	}
 	/**
 	 * Function getChildrenByFollowupStatus() added to get Children Stats by Area/Conditions
 	 * Added By: Harsh Agarwal
@@ -4724,7 +4909,10 @@ class OoscChildrenTempDetail extends AppModel {
             
             //Condition to get only approved
             $conditions['OoscHouseholdTempDetail.ohd_approval_status'] = '2';
-        
+            
+            //Condition for OOSC only
+            $conditions['ocd_education_status'] = array('349','350','351','352', '353');
+            
             //Condition for District
             if (isset($district) && !empty($district)) {
                 $conditions['OoscHouseholdTempDetail.ohd_district_id'] = $district;
@@ -4782,6 +4970,9 @@ class OoscChildrenTempDetail extends AppModel {
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
         
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
+        
         //Condition for District
         if (isset($district) && !empty($district)) {
             $conditions['ohd_district_id'] = $district;
@@ -4835,6 +5026,9 @@ class OoscChildrenTempDetail extends AppModel {
         
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
         
         //Condition for District
         if (isset($district) && !empty($district)) {
@@ -4890,6 +5084,9 @@ class OoscChildrenTempDetail extends AppModel {
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
         
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
+        
         //Condition for District
         if (isset($district) && !empty($district)) {
             $conditions['ohd_district_id'] = $district;
@@ -4943,6 +5140,9 @@ class OoscChildrenTempDetail extends AppModel {
         
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
         
         //Condition for District
         if (isset($district) && !empty($district)) {
@@ -4998,6 +5198,9 @@ class OoscChildrenTempDetail extends AppModel {
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
         
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
+        
         //Condition for District
         if (isset($district) && !empty($district)) {
             $conditions['ohd_district_id'] = $district;
@@ -5052,6 +5255,9 @@ class OoscChildrenTempDetail extends AppModel {
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
         
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
+        
         //Condition for District
         if (isset($district) && !empty($district)) {
             $conditions['ohd_district_id'] = $district;
@@ -5100,11 +5306,16 @@ class OoscChildrenTempDetail extends AppModel {
     public function getOoscByEducationStatus($district = '', $block = '', $agegroup = '') {
         $this->recursive = -1;
         $childrenData = array();
+        $childrenData['ne'] = 0;
+        $childrenData['do'] = 0;
         $childrenCount = 0;
         $conditions = array();
         
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
         
         //Condition for District
         if (isset($district) && !empty($district)) {
@@ -5139,11 +5350,13 @@ class OoscChildrenTempDetail extends AppModel {
         
         if ($ooscResult) {
             foreach ($ooscResult as $ooscRes) {
-                $childrenCount += $ooscRes[0]['education_status_count'];
-                if($ooscRes['OoscChildrenTempDetail']['ocd_education_status'] == '45'){
-                    $childrenData['ne'] = $ooscRes[0]['education_status_count'];
-                }else{
-                    $childrenData['do'] = $ooscRes[0]['education_status_count'];
+                if(in_array($ooscRes['OoscChildrenTempDetail']['ocd_education_status'], array('349','350','351','352','353'))){
+                    $childrenCount += $ooscRes[0]['education_status_count'];
+                }
+                if($ooscRes['OoscChildrenTempDetail']['ocd_education_status'] == '353'){
+                    $childrenData['ne'] += $ooscRes[0]['education_status_count'];
+                }else if(in_array($ooscRes['OoscChildrenTempDetail']['ocd_education_status'], array('349','350','351','352'))){
+                    $childrenData['do'] += $ooscRes[0]['education_status_count'];
                 }
             }
             $childrenData[0] = $childrenCount;
@@ -5158,11 +5371,16 @@ class OoscChildrenTempDetail extends AppModel {
     public function getOoscByCovid19($district = '', $block = '', $agegroup = '') {
         $this->recursive = -1;
         $childrenData = array();
+        $childrenData['1'] = 0;
+        $childrenData['2'] = 0;
         $childrenCount = 0;
         $conditions = array();
         
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
         
         //Condition for District
         if (isset($district) && !empty($district)) {
@@ -5190,19 +5408,24 @@ class OoscChildrenTempDetail extends AppModel {
                         'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
                     )
                 ),
-                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as covid_reason_count, ocd_covid_reason'),
-                'group' => array('OoscChildrenTempDetail.ocd_covid_reason')
+                'fields' => array('count(OoscChildrenTempDetail.ocd_id) as covid_status_count, ocd_covid_status'),
+                'group' => array('OoscChildrenTempDetail.ocd_covid_status')
             )
         );
         
         if ($ooscResult) {
             foreach ($ooscResult as $ooscRes) {
-                $childrenCount += $ooscRes[0]['covid_reason_count'];
-                $childrenData[$ooscRes['OoscChildrenTempDetail']['ocd_covid_reason']] = $ooscRes[0]['covid_reason_count'];
+                if(in_array($ooscRes['OoscChildrenTempDetail']['ocd_covid_status'], array('355','356'))){
+                    $childrenCount += $ooscRes[0]['covid_status_count'];
+                }
+                if($ooscRes['OoscChildrenTempDetail']['ocd_covid_status'] == '356'){
+                    $childrenData['1'] += $ooscRes[0]['covid_status_count'];
+                }else if($ooscRes['OoscChildrenTempDetail']['ocd_covid_status'] == '355'){
+                    $childrenData['2'] += $ooscRes[0]['covid_status_count'];
+                }
             }
             $childrenData[0] = $childrenCount;
         }
-        
         return $childrenData;
     }
     
@@ -5217,6 +5440,9 @@ class OoscChildrenTempDetail extends AppModel {
         
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
         
         //Condition for District
         if (isset($district) && !empty($district)) {
@@ -5271,6 +5497,9 @@ class OoscChildrenTempDetail extends AppModel {
         
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
         
         //Condition for District
         if (isset($district) && !empty($district)) {
@@ -5327,6 +5556,9 @@ class OoscChildrenTempDetail extends AppModel {
         
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
         
         //Condition for District
         if (isset($district) && !empty($district)) {
@@ -5386,6 +5618,9 @@ class OoscChildrenTempDetail extends AppModel {
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
         
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
+        
         //Condition for District
         if (isset($district) && !empty($district)) {
             $conditions['ohd_district_id'] = $district;
@@ -5442,6 +5677,9 @@ class OoscChildrenTempDetail extends AppModel {
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
         
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
+        
         //Condition for District
         if (isset($district) && !empty($district)) {
             $conditions['ohd_district_id'] = $district;
@@ -5495,6 +5733,9 @@ class OoscChildrenTempDetail extends AppModel {
         
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
+        
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
         
         //Condition for District
         if (isset($district) && !empty($district)) {
@@ -5550,6 +5791,9 @@ class OoscChildrenTempDetail extends AppModel {
         //Condition to get only approved
         $conditions['ohd_approval_status'] = '2';
         
+        //Condition for OOSC only
+        $conditions['ocd_education_status'] = array('349','350','351','352', '353');
+        
         //Condition for District
         if (isset($district) && !empty($district)) {
             $conditions['ohd_district_id'] = $district;
@@ -5590,6 +5834,704 @@ class OoscChildrenTempDetail extends AppModel {
         }
         
         return $childrenData;
+    }
+    
+    /*
+     * @use Function to check if child exists or not by using combination of parameters 
+     * @param type
+     * @param survey_year
+     * @param child_name
+     * @param f_name
+     * @param gender
+     * @param age
+     * @param district_id
+     * @param block_id
+     * @param village_id
+     * @param habitation_id
+     * @param habitation_name
+     * 
+     */
+    public function getChildByParams($type = 'count', $survey_year = '', $child_name = '', $f_name = '', $gender = '', $age = '', $district_id = '', $block_id = '', $village_id = '') {
+        if(!empty($type) && !empty($survey_year) && !empty($child_name) && !empty($district_id) && !empty($block_id) && !empty($village_id)){
+            //set the fixed params in $condition array
+            $conditions = array(
+                'OoscHouseholdTempDetail.ohd_survey_year' => $survey_year,
+                'OoscHouseholdTempDetail.ohd_district_id' => $district_id,
+                'OoscHouseholdTempDetail.ohd_block_id' => $block_id,
+                'OoscHouseholdTempDetail.ohd_village_id' => $village_id,
+                'ocd_child_name LIKE' => '%'.$child_name.'%',
+            );
+            //set optional params in $condition array
+            if(!empty($f_name)){
+                $conditions['ocd_father_name LIKE'] = '%'.$f_name.'%';
+            }
+            if(!empty($gender)){
+                $conditions['ocd_gender'] = $gender;
+            }
+            if(!empty($age)){
+                $conditions['ocd_age'] = $age;
+            }
+            //if type is count
+            if ($type == 'count') {
+                return $this->find('count', array(
+                            'conditions' => $conditions,
+                            'joins' => array(
+                                array(
+                                    'type' => 'INNER',
+                                    'table' => 'oosc_household_temp_details',
+                                    'alias' => 'OoscHouseholdTempDetail',
+                                    'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                                )
+                            )
+                                )
+                );
+            } else {
+                return $this->find('all', array(
+                            'conditions' => $conditions,
+                            'joins' => array(
+                                array(
+                                    'type' => 'INNER',
+                                    'table' => 'oosc_household_temp_details',
+                                    'alias' => 'OoscHouseholdTempDetail',
+                                    'conditions' => array('OoscHouseholdTempDetail.ohd_id = ocd_household_id')
+                                )
+                            )
+                                )
+                );
+            }
+        }
+    }
+    
+    //function to fetch the count of disabled childrens depending upon the location age group for the reports section Author @Pulkit Dhaka on 06-07-2021
+    //added new parameter $survey_year to fetch the reports based on survey year. By Saurav Choudhary on 24-Jan-2022. Task #127324
+    public function childCounts($indicator, $ageGroup, $location, $whereby, $groupby_1, $groupby_2, $date_range, $survey_year) {
+        //Memcached class object created - by Harsh Agarwal on 09-Sep-2021
+        $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+        if ($memCachedStatus == 'ON') {
+            $this->memcached = new Memcached();
+            $this->memcached->addServer("127.0.0.1", Configure::read('MEMCACHED_PORT'));
+            $this->memCachedRefreshTime = Configure::read('MEMCACHED_REFRESH_TIME');
+        }
+        $return = '';
+        $condition = array();
+        //Condition to get only approved
+        $condition['OoscHouseholdTempDetail.ohd_approval_status'] = '2';
+        if (isset($date_range) && !empty($date_range)) {
+            $dates = explode('to', $date_range);
+            $condition['ocd_date_added >='] = trim($dates[0]) . ' 00:00:00';
+            $condition['ocd_date_added <='] = trim($dates[1]) . ' 23:59:00';
+        }
+        if (isset($survey_year) && !empty($survey_year)) {
+            $condition['OoscHouseholdTempDetail.ohd_survey_year'] = $survey_year;
+        }
+        $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,' . $groupby_2);
+        //condition for not having no migration families when migration indicator is selected.
+        if ($groupby_2 == 'OoscHouseholdTempDetail.ohd_migration_category') {
+            $condition['OoscHouseholdTempDetail.ohd_migration_category !='] = 122;
+        }
+        //condition for the age group if age group is provided.
+        if (isset($ageGroup) && $ageGroup != '') {
+            $condition['ocd_age <='] = $ageGroup;
+            if ($ageGroup == 5) {
+                $condition['ocd_age >='] = 3;
+            } else if ($ageGroup == 10) {
+                $condition['ocd_age >='] = 6;
+            } else if ($ageGroup == 13) {
+                $condition['ocd_age >='] = 11;
+            } else if ($ageGroup == 15) {
+                $condition['ocd_age >='] = 14;
+            } else if ($ageGroup == 17) {
+                $condition['ocd_age >='] = 16;
+            }
+        }
+        //location condition if on district level not needed to pass whereby
+        if (isset($groupby_1) && $groupby_1 != 'OoscHouseholdTempDetail.ohd_district_id') {
+            $condition['OoscHouseholdTempDetail.ohd_' . $location . '_id'] = $whereby;
+        }
+
+        //condition for the indictaor selected.
+        if (isset($indicator) && $indicator != '') {
+
+            if (strpos($indicator, 'type of disability')) {
+
+                $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,ocd_disability_type,' . $groupby_2);
+                $condition['ocd_is_child_disabled'] = 2;
+                $condition['ocd_disability_type !='] = 0;
+                $condition[] = ['ocd_disability_type IS NOT NULL'];
+                $grouping = 'ocd_disability_type';
+                $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                    $memCachedKey = 'childCounts_type_of_disability_' . md5(serialize($indicator. $ageGroup. $location. $whereby. $groupby_1. $groupby_2. $date_range. $survey_year));
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                    $return = $this->memcached->get($memCachedKey);
+                } else {
+                    $return = $this->find('all', array(
+                        'fields' => $fields,
+                        'conditions' => $condition,
+                        'joins' => array(
+                            array(
+                                'type' => 'INNER',
+                                'table' => 'oosc_household_temp_details',
+                                'alias' => 'OoscHouseholdTempDetail',
+                                'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                            ),
+                            array(
+                                'table' => 'oosc_dise_codes',
+                                'alias' => 'OoscDiseCode',
+                                'type' => 'INNER',
+                                'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                            )
+                        ),
+                        'group' => array($groupby_1, $groupby_2, 'ocd_gender', $grouping),
+                            )
+                    );
+                    if ($memCachedStatus == 'ON') {
+                        $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                    }
+                }
+                return $return;
+            } elseif (strpos($indicator, 'child status')) {
+
+                $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,ocd_child_status,' . $groupby_2);
+                $condition['ocd_child_status !='] = 0;
+                $condition[] = ['ocd_child_status IS NOT NULL'];
+                $grouping = 'ocd_child_status';
+                $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                    $memCachedKey = 'childCounts_child_status_' . md5(serialize($indicator. $ageGroup. $location. $whereby. $groupby_1. $groupby_2. $date_range. $survey_year));
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                    $return = $this->memcached->get($memCachedKey);
+                } else {
+                    $return = $this->find('all', array(
+                        'fields' => $fields,
+                        'conditions' => $condition,
+                        'joins' => array(
+                            array(
+                                'type' => 'INNER',
+                                'table' => 'oosc_household_temp_details',
+                                'alias' => 'OoscHouseholdTempDetail',
+                                'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                            ),
+                            array(
+                                'table' => 'oosc_dise_codes',
+                                'alias' => 'OoscDiseCode',
+                                'type' => 'INNER',
+                                'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                            )
+                        ),
+                        'group' => array($groupby_1, $groupby_2, 'ocd_gender', $grouping),
+                            )
+                    );
+                    if ($memCachedStatus == 'ON') {
+                        $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                    }
+                }
+                
+                $array = array();
+                if ($groupby_2 == 'OoscDiseCode.odc_rural_urban_status') {
+                    $groupby_1 = explode('.', $groupby_1);
+                    // to store all status of child.
+                    foreach ($return as $key => $value) {
+                        $child_status = explode(',', $value['OoscChildrenTempDetail']['ocd_child_status']);
+                        if (isset($child_status) && count($child_status) > 1) {
+                            foreach ($child_status as $value_status) {
+
+                                if (array_key_exists($value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender'], $array)) {
+                                    if ($array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] == $value['OoscChildrenTempDetail']['ocd_gender']) {
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] += $value[0]['count'];
+                                    } else {
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_1[1]] = $value['OoscHouseholdTempDetail'][$groupby_1[1]];
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] = $value[0]['count'];
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] = $value['OoscChildrenTempDetail']['ocd_gender'];
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_child_status'] = $value_status;
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscDiseCode']['odc_rural_urban_status'] = $value['OoscDiseCode']['odc_rural_urban_status'];
+                                    }
+                                } else {
+                                    $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_1[1]] = $value['OoscHouseholdTempDetail'][$groupby_1[1]];
+                                    $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] = $value[0]['count'];
+                                    $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] = $value['OoscChildrenTempDetail']['ocd_gender'];
+                                    $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_child_status'] = $value_status;
+                                    $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscDiseCode']['odc_rural_urban_status'] = $value['OoscDiseCode']['odc_rural_urban_status'];
+                                }
+                            }
+                        } else {
+                            if (array_key_exists($child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender'], $array)) {
+                                if ($array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] == $value['OoscChildrenTempDetail']['ocd_gender']) {
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] += $value[0]['count'];
+                                } else {
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_1[1]] = $value['OoscHouseholdTempDetail'][$groupby_1[1]];
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] = $value[0]['count'];
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] = $value['OoscChildrenTempDetail']['ocd_gender'];
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_child_status'] = $value['OoscChildrenTempDetail']['ocd_child_status'];
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscDiseCode']['odc_rural_urban_status'] = $value['OoscDiseCode']['odc_rural_urban_status'];
+                                }
+                            } else {
+                                $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_1[1]] = $value['OoscHouseholdTempDetail'][$groupby_1[1]];
+                                $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] = $value[0]['count'];
+                                $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] = $value['OoscChildrenTempDetail']['ocd_gender'];
+                                $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_child_status'] = $value['OoscChildrenTempDetail']['ocd_child_status'];
+                                $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscDiseCode']['odc_rural_urban_status'] = $value['OoscDiseCode']['odc_rural_urban_status'];
+                            }
+                        }
+                    }
+                } else {
+                    $groupby_2 = explode('.', $groupby_2);
+                    $groupby_1 = explode('.', $groupby_1);
+                    foreach ($return as $key => $value) {
+                        $child_status = explode(',', $value['OoscChildrenTempDetail']['ocd_child_status']);
+                        if (isset($child_status) && count($child_status) > 1) {
+                            foreach ($child_status as $value_status) {
+
+                                if (array_key_exists($value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender'], $array)) {
+                                    if ($array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] == $value['OoscChildrenTempDetail']['ocd_gender']) {
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] += $value[0]['count'];
+                                    } else {
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_1[1]] = $value['OoscHouseholdTempDetail'][$groupby_1[1]];
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] = $value[0]['count'];
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] = $value['OoscChildrenTempDetail']['ocd_gender'];
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_child_status'] = $value_status;
+                                        $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_2[1]] = $value['OoscHouseholdTempDetail'][$groupby_2[1]];
+                                    }
+                                } else {
+                                    $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_1[1]] = $value['OoscHouseholdTempDetail'][$groupby_1[1]];
+                                    $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] = $value[0]['count'];
+                                    $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] = $value['OoscChildrenTempDetail']['ocd_gender'];
+                                    $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_child_status'] = $value_status;
+                                    $array[$value_status . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_2[1]] = $value['OoscHouseholdTempDetail'][$groupby_2[1]];
+                                }
+                            }
+                        } else {
+                            if (array_key_exists($child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender'], $array)) {
+                                if ($array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] == $value['OoscChildrenTempDetail']['ocd_gender']) {
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] += $value[0]['count'];
+                                } else {
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_1[1]] = $value['OoscHouseholdTempDetail'][$groupby_1[1]];
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] = $value[0]['count'];
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] = $value['OoscChildrenTempDetail']['ocd_gender'];
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_child_status'] = $value['OoscChildrenTempDetail']['ocd_child_status'];
+                                    $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_2[1]] = $value['OoscHouseholdTempDetail'][$groupby_2[1]];
+                                }
+                            } else {
+                                $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_1[1]] = $value['OoscHouseholdTempDetail'][$groupby_1[1]];
+                                $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']][0]['count'] = $value[0]['count'];
+                                $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_gender'] = $value['OoscChildrenTempDetail']['ocd_gender'];
+                                $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscChildrenTempDetail']['ocd_child_status'] = $value['OoscChildrenTempDetail']['ocd_child_status'];
+                                $array[$child_status[0] . '_' . $value['OoscChildrenTempDetail']['ocd_gender']]['OoscHouseholdTempDetail'][$groupby_2[1]] = $value['OoscHouseholdTempDetail'][$groupby_2[1]];
+                            }
+                        }
+                    }
+                }
+
+                return $array;
+            } elseif (strpos($indicator, 'education status')) {
+                $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,ocd_education_status');
+                $condition['ocd_education_status !='] = 0;
+                $condition[] = ['ocd_education_status IS NOT NULL'];
+                $grouping = 'ocd_education_status';
+                $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                    $memCachedKey = 'childCounts_education_status_' . md5(serialize($indicator. $ageGroup. $location. $whereby. $groupby_1. $groupby_2. $date_range. $survey_year));
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                    $return = $this->memcached->get($memCachedKey);
+                } else {
+                    $return = $this->find('all', array(
+                        'fields' => $fields,
+                        'conditions' => $condition,
+                        'joins' => array(
+                            array(
+                                'type' => 'INNER',
+                                'table' => 'oosc_household_temp_details',
+                                'alias' => 'OoscHouseholdTempDetail',
+                                'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                            ),
+                            array(
+                                'table' => 'oosc_dise_codes',
+                                'alias' => 'OoscDiseCode',
+                                'type' => 'INNER',
+                                'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                            )
+                        ),
+                        'group' => array($groupby_1, 'ocd_gender', $grouping),
+                            )
+                    );
+                    if ($memCachedStatus == 'ON') {
+                        $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                    }
+                }
+                return $return;
+            } elseif (strpos($indicator, 'OOSC by planning')) {
+                $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,ocd_enrol_plan');
+                $condition['ocd_enrol_plan !='] = 0;
+                $condition[] = ['ocd_enrol_plan IS NOT NULL'];
+                $grouping = 'ocd_enrol_plan';
+                $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                    $memCachedKey = 'childCounts_OOSC_by_planning_' . md5(serialize($indicator. $ageGroup. $location. $whereby. $groupby_1. $groupby_2. $date_range. $survey_year));
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                    $return = $this->memcached->get($memCachedKey);
+                } else {
+                    $return = $this->find('all', array(
+                        'fields' => $fields,
+                        'conditions' => $condition,
+                        'joins' => array(
+                            array(
+                                'type' => 'INNER',
+                                'table' => 'oosc_household_temp_details',
+                                'alias' => 'OoscHouseholdTempDetail',
+                                'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                            ),
+                            array(
+                                'table' => 'oosc_dise_codes',
+                                'alias' => 'OoscDiseCode',
+                                'type' => 'INNER',
+                                'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                            )
+                        ),
+                        'group' => array($groupby_1, 'ocd_gender', $grouping),
+                            )
+                    );
+                    if ($memCachedStatus == 'ON') {
+                        $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                    }
+                }
+                return $return;
+            } elseif (strpos($indicator, 'admission status')) {
+                $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,ocd_where_enrol');
+                $condition['ocd_where_enrol !='] = 0;
+                $condition[] = ['ocd_where_enrol IS NOT NULL'];
+                $grouping = 'ocd_where_enrol';
+                $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                    $memCachedKey = 'childCounts_admission_status_' . md5(serialize($indicator. $ageGroup. $location. $whereby. $groupby_1. $groupby_2. $date_range. $survey_year));
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                    $return = $this->memcached->get($memCachedKey);
+                } else {
+                    $return = $this->find('all', array(
+                        'fields' => $fields,
+                        'conditions' => $condition,
+                        'joins' => array(
+                            array(
+                                'type' => 'INNER',
+                                'table' => 'oosc_household_temp_details',
+                                'alias' => 'OoscHouseholdTempDetail',
+                                'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                            ),
+                            array(
+                                'table' => 'oosc_dise_codes',
+                                'alias' => 'OoscDiseCode',
+                                'type' => 'INNER',
+                                'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                            )
+                        ),
+                        'group' => array($groupby_1, 'ocd_gender', $grouping),
+                            )
+                    );
+                    if ($memCachedStatus == 'ON') {
+                        $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                    }
+                }
+                return $return;
+            } elseif (strpos($indicator, 'class of dropout')) {
+                $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,ocd_dropout_class');
+                $condition['ocd_dropout_class !='] = 0;
+                $condition[] = ['ocd_dropout_class IS NOT NULL'];
+                $grouping = 'ocd_dropout_class';
+                $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                    $memCachedKey = 'childCounts_class_of_dropout_' . md5(serialize($indicator. $ageGroup. $location. $whereby. $groupby_1. $groupby_2. $date_range. $survey_year));
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                    $return = $this->memcached->get($memCachedKey);
+                } else {
+                    $return = $this->find('all', array(
+                        'fields' => $fields,
+                        'conditions' => $condition,
+                        'joins' => array(
+                            array(
+                                'type' => 'INNER',
+                                'table' => 'oosc_household_temp_details',
+                                'alias' => 'OoscHouseholdTempDetail',
+                                'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                            ),
+                            array(
+                                'table' => 'oosc_dise_codes',
+                                'alias' => 'OoscDiseCode',
+                                'type' => 'INNER',
+                                'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                            )
+                        ),
+                        'group' => array($groupby_1, 'ocd_gender', $grouping),
+                            )
+                    );
+                    if ($memCachedStatus == 'ON') {
+                        $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                    }
+                }
+                return $return;
+            } elseif (strpos($indicator, 'children by reasons')) {
+
+                $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,ocd_first_reason');
+                $condition['ocd_first_reason !='] = 0;
+                $condition[] = ['ocd_first_reason IS NOT NULL'];
+                $grouping = 'ocd_first_reason';
+                $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                    $memCachedKey = 'childCounts_children_by_reasons_' . md5(serialize($indicator. $ageGroup. $location. $whereby. $groupby_1. $groupby_2. $date_range. $survey_year));
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                    $return = $this->memcached->get($memCachedKey);
+                } else {
+                    $return = $this->find('all', array(
+                        'fields' => $fields,
+                        'conditions' => $condition,
+                        'joins' => array(
+                            array(
+                                'type' => 'INNER',
+                                'table' => 'oosc_household_temp_details',
+                                'alias' => 'OoscHouseholdTempDetail',
+                                'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                            ),
+                            array(
+                                'table' => 'oosc_dise_codes',
+                                'alias' => 'OoscDiseCode',
+                                'type' => 'INNER',
+                                'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                            )
+                        ),
+                        'group' => array($groupby_1, 'ocd_gender', $grouping),
+                            )
+                    );
+                    if ($memCachedStatus == 'ON') {
+                        $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                    }
+                }
+                return $return;
+            } elseif (strpos($indicator, 'of CWSN in total OoSC')) {
+
+                $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,ocd_is_child_disabled,' . $groupby_2);
+                $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                    $memCachedKey = 'childCounts_of_CWSN_in_total_OoSC_' . md5(serialize($indicator. $ageGroup. $location. $whereby. $groupby_1. $groupby_2. $date_range. $survey_year));
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                    $return = $this->memcached->get($memCachedKey);
+                } else {
+                    $return = $this->find('all', array(
+                        'fields' => $fields,
+                        'conditions' => $condition,
+                        'joins' => array(
+                            array(
+                                'type' => 'INNER',
+                                'table' => 'oosc_household_temp_details',
+                                'alias' => 'OoscHouseholdTempDetail',
+                                'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                            ),
+                            array(
+                                'table' => 'oosc_dise_codes',
+                                'alias' => 'OoscDiseCode',
+                                'type' => 'INNER',
+                                'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                            )
+                        ),
+                        'group' => array($groupby_1, $groupby_2, 'ocd_gender,ocd_is_child_disabled'),
+                            )
+                    );
+                    if ($memCachedStatus == 'ON') {
+                        $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                    }
+                }
+                $total = 0;
+                foreach ($return as $values) {
+                    $total += $values[0]['count'];
+                }
+                //Adding percentage to the values..
+                foreach ($return as $key => $values) {
+                    if ($values['OoscChildrenTempDetail']['ocd_is_child_disabled'] == 2) {
+                        $return[$key]['0']['count'] = number_format(($values[0]['count'] * 100) / $total, 2);
+                    } else {
+                        unset($return[$key]);
+                    }
+                }
+
+                return $return;
+            } elseif (strpos($indicator, 'of married children in total OoSC')) {
+
+                $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,ocd_marital_status,' . $groupby_2);
+                $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                    $memCachedKey = 'childCounts_of_married_children_in_total_OoSC_' . md5(serialize($indicator. $ageGroup. $location. $whereby. $groupby_1. $groupby_2. $date_range. $survey_year));
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                    $return = $this->memcached->get($memCachedKey);
+                } else {
+                    $return = $this->find('all', array(
+                        'fields' => $fields,
+                        'conditions' => $condition,
+                        'joins' => array(
+                            array(
+                                'type' => 'INNER',
+                                'table' => 'oosc_household_temp_details',
+                                'alias' => 'OoscHouseholdTempDetail',
+                                'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                            ),
+                            array(
+                                'table' => 'oosc_dise_codes',
+                                'alias' => 'OoscDiseCode',
+                                'type' => 'INNER',
+                                'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                            )
+                        ),
+                        'group' => array($groupby_1, $groupby_2, 'ocd_gender,ocd_marital_status'),
+                            )
+                    );
+                    if ($memCachedStatus == 'ON') {
+                        $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                    }
+                }
+
+                $total = 0;
+                foreach ($return as $values) {
+                    $total += $values[0]['count'];
+                }
+                //Adding percentage to the values..
+                foreach ($return as $key => $values) {
+                    if ($values['OoscChildrenTempDetail']['ocd_marital_status'] == 37) {
+                        $return[$key]['0']['count'] = number_format(($values[0]['count'] * 100) / $total, 2);
+                    } else {
+                        unset($return[$key]);
+                    }
+                }
+
+                return $return;
+            } elseif (strpos($indicator, 'COVID-19')) {
+                $fields = array($groupby_1 . ',count(ocd_id) as count,ocd_gender,ocd_covid_status');
+                $condition['ocd_covid_status !='] = 0;
+                $condition[] = array('ocd_covid_status IS NOT NULL');
+                $grouping = 'ocd_covid_status';
+                $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                    $memCachedKey = 'childCounts_COVID-19_' . md5(serialize($indicator . $ageGroup . $location . $whereby . $groupby_1 . $groupby_2 . $date_range . $survey_year));
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                    $return = $this->memcached->get($memCachedKey);
+                } else {
+                    $return = $this->find('all', array(
+                        'fields' => $fields,
+                        'conditions' => $condition,
+                        'joins' => array(
+                            array(
+                                'type' => 'INNER',
+                                'table' => 'oosc_household_temp_details',
+                                'alias' => 'OoscHouseholdTempDetail',
+                                'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                            ),
+                            array(
+                                'table' => 'oosc_dise_codes',
+                                'alias' => 'OoscDiseCode',
+                                'type' => 'INNER',
+                                'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                            )
+                        ),
+                        'group' => array($groupby_1, 'ocd_gender', $grouping),
+                            )
+                    );
+                    if ($memCachedStatus == 'ON') {
+                        $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                    }
+                }
+
+                return $return;
+            } elseif (strpos($indicator, 'of OoSC- CWSN')) {
+                $condition['ocd_is_child_disabled'] = 2;
+            } elseif (strpos($indicator, 'available and shown')) {
+                $condition['ocd_aadhaar_status'] = 159;
+            } elseif (strpos($indicator, 'available but not ready to show')) {
+                $condition['ocd_aadhaar_status'] = 160;
+            } elseif (strpos($indicator, 'Aadhaar but card is not available')) {//<!--corrected the spelling of 'aadhaar' form 'aadhar'. By Saurav Choudhary on 08-Jan-2022. Bug #127042-->
+                $condition['ocd_aadhaar_status'] = 161;
+            } elseif (strpos($indicator, 'registered for Aadhaar')) {//<!--corrected the spelling of 'aadhaar' form 'aadhar'. By Saurav Choudhary on 08-Jan-2022. Bug #127042-->
+                $condition['ocd_aadhaar_status'] = 162;
+            } elseif (strpos($indicator, 'registered for Aadhaar')) {//<!--corrected the spelling of 'aadhaar' form 'aadhar'. By Saurav Choudhary on 08-Jan-2022. Bug #127042-->
+                $condition['ocd_aadhaar_status'] = 162;
+            } elseif (strpos($indicator, 'Married')) {
+                $condition['ocd_marital_status'] = 37;
+            } elseif (strpos($indicator, 'having disability certificate')) {
+                $condition['ocd_is_child_disabled_certificate'] = 2;
+            } elseif ($indicator == "Number of OoSC") {
+                $condition['ocd_education_status IN'] = array(352, 353);
+            }
+        }
+
+        $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+        $memCachedKey = '';
+        if ($memCachedStatus == 'ON') {
+            $memCachedKey = 'childCounts_' . md5(serialize($indicator . $ageGroup . $location . $whereby . $groupby_1 . $groupby_2 . $date_range . $survey_year));
+        }
+        if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+            $return = $this->memcached->get($memCachedKey);
+        } else {
+            $return = $this->find('all', array(
+                'fields' => $fields,
+                'conditions' => $condition,
+                'joins' => array(
+                    array(
+                        'type' => 'INNER',
+                        'table' => 'oosc_household_temp_details',
+                        'alias' => 'OoscHouseholdTempDetail',
+                        'conditions' => array('OoscChildrenTempDetail.ocd_household_id = OoscHouseholdTempDetail.ohd_id')
+                    ),
+                    array(
+                        'table' => 'oosc_dise_codes',
+                        'alias' => 'OoscDiseCode',
+                        'type' => 'INNER',
+                        'conditions' => array('OoscHouseholdTempDetail.ohd_dise_code_id = OoscDiseCode.odc_id'),
+                    )
+                ),
+                'group' => array($groupby_1, $groupby_2, 'ocd_gender'),
+                    )
+            );
+            if ($memCachedStatus == 'ON') {
+                $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+            }
+        }
+        return $return;
+    }
+
+    /**
+     * Function to get the data to show on Survey Progress Dashboard
+     * Author: Saurav Choudhary
+     * Date: 29-Jan-2022
+     * Task ID: 127532
+     */
+    public function getChildrenByDistrictBlockVillageAndDiseCode($entity = '', $conditions = array()) {
+        $children = array();
+        if (isset($entity) && !empty($entity)) {
+            //although in oosc jharkhad we capture all oosc children only, but the below condition is to facilitate the replication of this feature in other oosc also, where we capture enrolled students as well. By Saurav Choudahry on 03-Feb-2022
+            //$conditions['OoscChildrenTempDetail.ocd_education_status IN'] = array(352, 353);
+            $group_by = array('OoscHouseholdTempDetails.ohd_' . $entity . '_id');
+            $children = $this->find('all', array(
+                'fields' => array(' OoscChildrenTempDetail.ocd_education_status, OoscHouseholdTempDetails.ohd_' . $entity . '_id'),
+                'conditions' => $conditions,
+                //'group' => $group_by
+                    )
+            );
+        }
+        return $children;
     }
     
 }

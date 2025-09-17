@@ -26,7 +26,7 @@
             <div class="col-md-5">
                 <?php
                 // Block
-                $block_options = array('0'=>'All Blocks');
+                $block_options = array('0'=>'All Zones');
                 if (isset($block_details)) {
                     foreach ($block_details as $block) {
                         $block_options[$block['OoscBlock']['ob_id']] = $block['OoscBlock']['ob_block_name'];

@@ -1,4 +1,4 @@
-<?php
+<?php 
     echo $this->element('export');
 ?>
 <form name="OoscDiseCode" id="search_disecode" action="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'diseCodeList')); ?>" method="post">
@@ -11,7 +11,7 @@
     <span></span>
 </div>
 <input type="hidden" name="excel_export_status_url" id="excel_export_status_url" value="<?php echo $this->Html->Url(array('controller' => 'Users', 'action' => 'excelExportStatus', 'disecodes')); ?>" />
-
+<div class="row min-height-400">
 <div class="panel panel-flat">
     <div class="container-fluid mt-20">
         <div class="row">
@@ -38,7 +38,9 @@
                         'label' => 'District',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($disecode_search_details['OoscDiseCode']['district']) ? $disecode_search_details['OoscDiseCode']['district'] : 0,
-                        'onchange' => 'get_assembly(\''.$this->Html->url(array("controller" => "systems", "action" => "getAssembly")).'\', this.value, \'assembly\', false, true, \'\', 0)',
+                        'onchange' => 'get_assemblies_by_district_through_disecodes(\''.$this->Html->url(array("controller" => "systems", "action" => "getAssembliesByDistrictThroughDisecodes")).'\', this.value, \'assembly\', false, true, \'\', 0); 
+                            get_blocks(\''.$this->Html->url(array("controller" => "systems", "action" => "getBlocks")).'\', this.value, \'block\',false,true,\'\');
+                            get_cdblocks_by_district_through_disecodes(\''.$this->Html->url(array("controller" => "systems", "action" => "getCDBlocksByDistrictThroughDisecodes")).'\', this.value, \'cdblock\', false, true, \'\', 0); ',
                     )
                 );
                 ?>
@@ -48,7 +50,7 @@
                 <?php
                 // Assembly
                 $assembly_options = array('0'=>'All');
-                if (isset($assembly_details)) {
+                if (isset($assembly_details) && !empty($assembly_details)) {
                     foreach ($assembly_details as $assembly) {
                         $assembly_options[$assembly['OoscAssembly']['oa_id']] = $assembly['OoscAssembly']['oa_assembly_name'];
                     }
@@ -60,11 +62,32 @@
                         'label' => 'Assembly',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($disecode_search_details['OoscDiseCode']['assembly']) ? $disecode_search_details['OoscDiseCode']['assembly'] : 0,
-                        'onchange' => 'get_blocks_by_assembly(\''.$this->Html->url(array("controller" => "systems", "action" => "getBlocksByAssembly")).'\', this.value, \'block\', false, true, \'\', 0)',
                     )
                 );
                 ?>
             </div>
+            <div class="col-md-2">
+                <?php
+                // CDBlock
+                $cdblock_options = array('0'=>'All');
+                if (isset($cdblock_details)) {
+                    foreach ($cdblock_details as $cdblock) {
+                        $cdblock_options[$cdblock['OoscCdblock']['ocb_id']] = $cdblock['OoscCdblock']['ocb_cdblock_name'];
+                    }
+                }
+                echo $this->Form->input('cdblock', array(
+                        'options' => $cdblock_options,
+                        'class'=>'form-control select',
+                        'id' => 'cdblock',
+                        'label' => 'CDBlock',
+                        'div' => array('class' => 'form-group'),
+                        'value' => isset($disecode_search_details['OoscDiseCode']['cdblock']) ? $disecode_search_details['OoscDiseCode']['cdblock'] : 0,
+                    )
+                );
+                //print_r($cdblock_details);die;
+                ?>
+            </div>
+            
             <div class="col-md-2">
                 <?php
                 // Block
@@ -78,11 +101,13 @@
                         'options' => $block_options,
                         'class'=>'form-control select',
                         'id' => 'block',
-                        'label' => 'Block',
+                        'label' => 'Zone',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($disecode_search_details['OoscDiseCode']['block']) ? $disecode_search_details['OoscDiseCode']['block'] : 0,
-                        //Made changes to load the clusters values in dropdown, if admin change the block filter. By Akash Roshan On 05-November-2020 PM ID: 119819
-                        'onchange' =>'get_clusters(\''.$this->Html->url(array("controller" => "systems", "action" => "getClusters")).'\', this.value, \'cluster\', false, true, \'\', 0)',
+                        'onchange' =>'get_clusters_by_block_through_disecodes(\''.$this->Html->url(array("controller" => "systems", "action" => "getClustersByBlockThroughDisecodes")).'\', this.value, \'cluster\', false, true, \'\', 0);
+                            get_panchayats_by_block_through_disecodes(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByBlockThroughDisecodes")).'\', this.value, \'panchayat\', false, true, \'\', 0);
+                            get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\', false, true, \'\', 0);
+                        ',
                     )
                 );
                 ?>
@@ -102,7 +127,6 @@
                         'id' => 'cluster',
                         'label' => 'Cluster',
                         'div' => array('class' => 'form-group'),
-                        'onchange' =>'get_panchayats_by_cluster(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByCluster")).'\', this.value, \'panchayat\', false, false, \'\', 0)',
                         'value' => isset($disecode_search_details['OoscDiseCode']['cluster']) ? $disecode_search_details['OoscDiseCode']['cluster'] : 0,
                     )
                 );
@@ -121,18 +145,17 @@
                         'options' => $panchayat_options,
                         'class'=>'form-control select',
                         'id' => 'panchayat',
-                        'label' => 'Panchayat',
+                        'label' => 'Panchayat/Municipal',
                         'div' => array('class' => 'form-group'),
-                        'onchange' =>'get_villages_by_panchayat(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByPanchayat")).'\', this.value, \'village\', false, false, \'\', 0)',
                         'value' => isset($disecode_search_details['OoscDiseCode']['panchayat']) ? $disecode_search_details['OoscDiseCode']['panchayat'] : 0
                     )
                 );
                 ?>
             </div>
-            <div class="col-md-2">
+            <!--<div class="col-md-2">-->
                 <?php
                 // Village
-                $village_options = array('0'=>'All');
+                /*$village_options = array('0'=>'All');
                 if (isset($village_details)) {
                     foreach ($village_details as $village) {
                         $village_options[$village['OoscVillage']['ov_id']] = $village['OoscVillage']['ov_village_name'];
@@ -142,9 +165,24 @@
                         'options' => $village_options,
                         'class'=>'form-control select',
                         'id' => 'village',
-                        'label' => 'Village',
+                        'label' => 'Village/Ward',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($disecode_search_details['OoscDiseCode']['village']) ? $disecode_search_details['OoscDiseCode']['village'] : 0,
+                    )
+                );*/
+                ?>
+            <!--</div>-->
+            <div class="col-md-2">
+                <?php
+                //Urban and Rural Status
+                $rural_urban_status_options = array('0' => 'All', '1' => 'Rural', '2' => 'Urban');
+                echo $this->Form->input('rural_urban_status', array(
+                        'options' => $rural_urban_status_options,
+                        'class'=>'form-control select',
+                        'id' => 'rural_urban_status',
+                        'label' => 'Rural/Urban Status',
+                        'div' => array('class' => 'form-group'),
+                        'value' => isset($disecode_search_details['OoscDiseCode']['rural_urban_status']) ? $disecode_search_details['OoscDiseCode']['rural_urban_status'] : 0
                     )
                 );
                 ?>
@@ -184,15 +222,17 @@
                                 <th>S.No.</th>
                                 <th>DISE Code</th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscDiseCode.odc_school_name','title' => 'School Name')); ?></th>
-                                <th>Village</th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscPanchayat.op_panchayat_name','title' => 'Panchayat')); ?></th>
+                                <!--<th>Village/Ward</th>-->
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscPanchayat.op_panchayat_name','title' => 'Panchayat/Municipal')); ?></th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscCluster.oc_cluster_name','title' => 'Cluster')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscBlock.ob_block_name','title' => 'Block')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscBlock.ob_block_name','title' => 'Zone')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscCdblock.ocb_cdblock_name','title' => 'CDBlock')); ?></th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscAssembly.oa_assembly_name','title' => 'Assembly')); ?></th>
                                 <th>District</th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscDiseCode.odc_status','title' => 'Rural/Urban')); ?></th>
                                 <th>Is School a Special Training Center?</th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscDiseCode.odc_status','title' => 'Status')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscDiseCode.odc_date_added','title' => 'Added On')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscDiseCode.odc_date_added','title' => 'Added/Updated On')); ?></th>
                                 <th class='text-center'>Action</th>
                             </tr>
                         </thead>
@@ -205,22 +245,26 @@
                                     $record_counter++;
                                     $status = $result['OoscDiseCode']['odc_status'];
                                     $status_value = $status== true?'Enabled':'Disabled';
+                                    
+                                    $rural_urban_status = $result['OoscDiseCode']['odc_rural_urban_status'];
+                                    $rural_urban_status_value = $rural_urban_status == '2'?'Urban':'Rural';
                                     ?>
 
                                     <tr>
                                         <td><?php echo $record_counter; ?></td>
                                         <td><?php echo $result['OoscDiseCode']['odc_dise_code']; ?></td>
                                         <td><?php echo $result['OoscDiseCode']['odc_school_name']; ?></td>
-                                        <!--<td><?php echo $result['OoscVillage']['ov_village_name']; ?> </td>--> 
-                                        <td><?php echo $result[0]['all_villages']; ?> </td> 
-                                        <td><?php echo $result['OoscPanchayat']['op_panchayat_name']; ?> </td> 
-                                        <td><?php echo $result['OoscCluster']['oc_cluster_name']; ?> </td> 
-                                        <td><?php echo $result['OoscBlock']['ob_block_name']; ?> </td> 
-                                        <td><?php echo $result['OoscAssembly']['oa_assembly_name']; ?> </td> 
+                                        <!--<td><?php echo $result[0]['all_villages']; ?> </td>-->
+                                        <td><?php echo (isset($result['OoscPanchayat']['op_panchayat_name']) && $result['OoscPanchayat']['op_panchayat_name'] != '' ? $result['OoscPanchayat']['op_panchayat_name'] : 'N/A'); ?> </td>
+                                        <td><?php echo (isset($result['OoscCluster']['oc_cluster_name']) && $result['OoscCluster']['oc_cluster_name'] != '' ? $result['OoscCluster']['oc_cluster_name'] : 'N/A'); ?> </td>
+                                        <td><?php echo $result['OoscBlock']['ob_block_name']; ?> </td>
+                                        <td><?php echo isset($result['OoscCdblock']['ocb_cdblock_name']) && $result['OoscCdblock']['ocb_cdblock_name'] != '' ? $result['OoscCdblock']['ocb_cdblock_name'] : 'N/A'; ?> </td>
+                                        <td><?php echo (isset($result['OoscAssembly']['oa_assembly_name']) && $result['OoscAssembly']['oa_assembly_name'] != '' ? $result['OoscAssembly']['oa_assembly_name'] : 'N/A'); ?> </td>
                                         <td><?php echo $result['OoscDistrict']['od_district_name']; ?></td>
+                                        <td><?php echo $rural_urban_status_value; ?></td>
                                         <td><?php echo !empty($dropdownContentList[$result['OoscDiseCode']['odc_school_special_training_center']]) ? $dropdownContentList[$result['OoscDiseCode']['odc_school_special_training_center']] : 'NA'; ?></td>
                                         <td><span class="label<?php if($status === true) {echo ' bg-success';}else if($status ===false){ echo ' bg-danger';}?>"><?php echo $status_value; ?></span></td>
-                                        <td><?php echo date("d-M-Y", strtotime($result['OoscDiseCode']['odc_date_added'])); ?></td>
+                                        <td><?php echo date("d-M-Y", strtotime($result['OoscDiseCode']['odc_date_updated'])); ?></td>
                                         <td class="text-center">
                                             <ul class="icons-list">
                                                 <?php 
@@ -270,6 +314,7 @@
         </div>
     <?php echo $this->element('table_paginator'); ?>
     </div>
+</div>
 </div>
 </form>
 

@@ -1,5 +1,5 @@
-<div class="row">
-    <div class="col-sm-12 col-md-8 col-md-offset-2">
+<div class="row"> 
+    <div class="col-sm-12 col-md-8 col-md-offset-2 min-height-400">
         <div class="panel panel-flat">
             <div class="panel-body">
                 <?php
@@ -20,14 +20,15 @@
                             'data-rule-mandatory' => 'true',
                             'div' => array('class' => 'form-group col-md-6'), 
                             'value'=> isset($disecode_details['OoscDiseCode']['odc_district_id']) && !empty($disecode_details['OoscDiseCode']['odc_district_id']) ? $disecode_details['OoscDiseCode']['odc_district_id'] : '',
-                            'onchange' => 'get_assembly(\''.$this->Html->url(array("controller" => "systems", "action" => "getAssembly")).'\', this.value, \'assembly\', false, false, \'\', 0); get_blocks(\''.$this->Html->url(array("controller" => "systems", "action" => "getBlocks")).'\', this.value, \'block\',false,false,\'\')',
+                            'onchange' => 'get_blocks(\''.$this->Html->url(array("controller" => "systems", "action" => "getBlocks")).'\', this.value, \'block\',false,false,\'\')',
                             'empty' => 'Select District'
                         )
                     );
                 
-                ?>  
+                ?> 
+                <div class="row" style="margin-left: 0px!important;">
                 <div class="form-group col-md-6">
-                <?php
+                <?php                                    
                 // Assembly
                 $assembly_options = array();
                 if (isset($assembly_details)) {
@@ -39,9 +40,10 @@
                         'options' => $assembly_options,
                         'class'=>'form-control select',
                         'id' => 'assembly',
-                        'label' => 'Assembly<span class="text-danger"> *</span>',
+                        //'label' => 'Assembly<span class="text-danger"> *</span>',
+                        'label' => 'Assembly',
                         'div' => array('class' => 'form-group'),
-                        'data-rule-mandatory' => 'true', 
+                        //'data-rule-mandatory' => 'true', 
                         'value' => isset($disecode_details['OoscDiseCode']['odc_assembly_id']) ? $disecode_details['OoscDiseCode']['odc_assembly_id'] : 0,
                         'empty' => 'Select Assembly'
                     )
@@ -54,6 +56,38 @@
                 }
                 ?>
                 </div>
+                </div>
+                <div class="row" style="margin-left: 0px!important;">
+                <div class="form-group col-md-6">
+                <?php
+                // CDBlock
+                $cdblock_options = array();
+                if (isset($cdblock_details)) {
+                    foreach ($cdblock_details as $cdblock) {
+                        $cdblock_options[$cdblock['OoscCdblock']['ocb_id']] = $cdblock['OoscCdblock']['ocb_cdblock_name'];
+                    }
+                }
+                echo $this->Form->input('cdblock', array(
+                        'options' => $cdblock_options,
+                        'class'=>'form-control select',
+                        'id' => 'cdblock',
+                        //'label' => 'CDBlock<span class="text-danger"> *</span>',
+                        'label' => 'CDBlock',
+                        'div' => array('class' => 'form-group'),
+                        //'data-rule-mandatory' => 'true', 
+                        'value' => isset($disecode_details['OoscDiseCode']['odc_cdblock_id']) ? $disecode_details['OoscDiseCode']['odc_cdblock_id'] : 0,
+                        'empty' => 'Select CDBlock'
+                    )
+                );
+                ?>
+                <?php
+                if (isset($cdblock_name_error) && !empty($cdblock_name_error)) { ?>
+                    <label id="cdblock_name-error" class="validation-error-label" for="cdblock_name"><?php echo $cdblock_name_error; ?></label>
+                <?php
+                }
+                ?>
+                </div>
+                
                 <div class="form-group col-md-6">
                 <?php
                 // Blocks
@@ -68,13 +102,12 @@
                         'options' => $block_options, 
                         'id' => 'block', 
                         'class' => 'form-control select', 
-                        'label' => 'Block<span class="text-danger"> *</span>', 
+                        'label' => 'Zone<span class="text-danger"> *</span>', 
                         'div' => array('class' => 'form-group'), 
                         'data-rule-mandatory' => 'true', 
                         'value' => isset($disecode_details['OoscDiseCode']['odc_block_id']) && !empty($disecode_details['OoscDiseCode']['odc_block_id']) ? $disecode_details['OoscDiseCode']['odc_block_id'] : '',
-                        'empty' => 'Select Block',
-                        //Made changes to load the clusters values in dropdown, if admin change the block filter. By Akash Roshan On 05-November-2020 PM ID: 119819
-                        'onchange' =>'get_clusters(\''.$this->Html->url(array("controller" => "systems", "action" => "getClusters")).'\', this.value, \'cluster\', false, false, \'\', 0)',
+                        'empty' => 'Select Zone',
+                        'onchange' =>'get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\', false, \'no_default\', \'\', 0)',
                     )
                 );
                 ?>
@@ -85,6 +118,8 @@
                 }
                 ?>
                 </div>
+                </div>
+                <div class="row" style="margin-left: 0px!important;">
                 <div class="form-group col-md-6">
                 <?php
                 // Cluster
@@ -99,13 +134,12 @@
                         'options' => $cluster_options, 
                         'id' => 'cluster', 
                         'class' => 'form-control select', 
-                        'label' => 'Cluster<span class="text-danger"> *</span>', 
+                        //'label' => 'Cluster<span class="text-danger"> *</span>', 
+                        'label' => 'Cluster', 
                         'div' => array('class' => 'form-group'), 
-                        'data-rule-mandatory' => 'true', 
+                        //'data-rule-mandatory' => 'true', 
                         'value' => isset($disecode_details['OoscDiseCode']['odc_cluster_id']) && !empty($disecode_details['OoscDiseCode']['odc_cluster_id']) ? $disecode_details['OoscDiseCode']['odc_cluster_id'] : '',
-                        'empty' => 'Select Cluster',
-                        //Made changes to load the clusters values in dropdown, if admin change the cluster filter. By Akash Roshan On 05-November-2020 PM ID: 119819
-                        'onchange' =>'get_panchayats_by_cluster(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByCluster")).'\', this.value, \'panchayat\', false, false, \'\', 0)',
+                        'empty' => 'Select Cluster'
                     )
                 );
                 ?>
@@ -115,6 +149,28 @@
                 <?php  
                 }
                 ?>
+                </div>
+                
+                <div class="form-group col-md-6 mt-25">
+                    <?php
+                    $rural_urban_status_options = array(
+                        '1' => 'Rural',
+                        '2' => 'Urban'
+                    );
+                    if (isset($disecode_details['OoscDiseCode']['odc_rural_urban_status']) && $disecode_details['OoscDiseCode']['odc_rural_urban_status'] == '2') {
+                        $selected_rural_urban_status = '2';
+                    }else{
+                        $selected_rural_urban_status = '1';
+                    }
+                    $rural_urban_status_attributes = array(
+                        'legend' => false,
+                        'separator' => '&nbsp;&nbsp;&nbsp;&nbsp;',
+                        'between' => '&nbsp;&nbsp;',
+                        'value' => $selected_rural_urban_status
+                    );
+                    echo $this->Form->radio('rural_urban_status', $rural_urban_status_options, $rural_urban_status_attributes);
+                    ?>
+                </div>
                 </div>
                 <div class="form-group col-md-6">
                 <?php
@@ -130,13 +186,12 @@
                         'options' => $panchayat_options, 
                         'id' => 'panchayat', 
                         'class' => 'form-control select', 
-                        'label' => 'Panchayat<span class="text-danger"> *</span>', 
+                        //'label' => 'Panchayat/Municipal<span class="text-danger"> *</span>', 
+                        'label' => 'Panchayat/Municipal',
                         'div' => array('class' => 'form-group'), 
-                        'data-rule-mandatory' => 'true', 
+                        //'data-rule-mandatory' => 'true', 
                         'value' => isset($disecode_details['OoscDiseCode']['odc_panchayat_id']) && !empty($disecode_details['OoscDiseCode']['odc_panchayat_id']) ? $disecode_details['OoscDiseCode']['odc_panchayat_id'] : '',
-                        'empty' => 'Select Panchayat',
-                        //Made changes to load the panchayats values in dropdown, if admin change the panchayat filter. By Akash Roshan On 05-November-2020 PM ID: 119819
-                        'onchange' =>'get_villages_by_panchayat(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByPanchayat")).'\', this.value, \'village\', false, \'no_default\', \'\', 0)',
+                        'empty' => 'Select Panchayat/Municipal'
                     )
                 );
                 ?>
@@ -162,7 +217,7 @@
                         'id' => 'village', 
                         'class' => 'form-control select', 
                         'multiple' => 'multiple',
-                        'label' => 'Village<span class="text-danger"> *</span>', 
+                        'label' => 'Village/Ward<span class="text-danger"> *</span>', 
                         'div' => array('class' => 'form-group'), 
                         'data-rule-mandatory' => 'true', 
                         'value' => isset($disecode_details['OoscDiseCode']['odc_village_id']) && !empty($disecode_details['OoscDiseCode']['odc_village_id']) ? explode(',', $disecode_details['OoscDiseCode']['odc_village_id']) : '',
@@ -176,6 +231,7 @@
                 }
                 ?>
                 </div>
+                
                 <div class="form-group col-md-6">
                     <?php  
                     // DISE Code
@@ -202,7 +258,7 @@
                     <?php  
                     }
                     ?>
-                </div> 
+                </div>
                 <div class="form-group col-md-12">
                     <?php
                     // Is School a Special Training Center?

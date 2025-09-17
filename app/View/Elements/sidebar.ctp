@@ -4,12 +4,14 @@ if (isset($this->params['controller']) && isset($this->params['action'])) {
 }
 
 $user_pages_array = array('lists', 'addUser', 'userTypeList', 'addUserType', 'editPermissions', 'addUserArea', 'userAreasLists');
-$system_pages_array = array('districtList', 'addDistrict', 'blockList', 'addBlock', 'clusterList', 'addCluster', 'panchayatList', 'addPanchayat', 'villageList', 'addVillage', 'habitationList', 'addHabitation', 'diseCodeList', 'addDiseCode', 'languageList', 'addLanguage');
+$system_pages_array = array('districtList', 'addDistrict', 'assemblyList', 'addAssembly', 'cdblockList', 'addCdblock', 'zoneList', 'addZone', 'clusterList', 'addCluster', 'panchayatList', 'addPanchayat', 'villageList', 'addVillage', 'habitationList', 'addHabitation', 'diseCodeList', 'addDiseCode', 'languageList', 'addLanguage');
 $survey_pages_array = array('addHousehold', 'householdList', 'childrenList', 'importExcel', 'addChildrenInformation', 'dataApproval');
 //BOC #115166 neeraj.kumar@veslof.com 30-Sep-2019 Added one menu bar for displaying monitoring
 $monitoring_page_array = array('specialTrainingCenterList', 'addSpecialTrainingCenterInformation');//added the action of special monitoring
 $show_dashboard_menu = true; //By default it will be true;
-
+//Page Layout design module link - added by Harsh Agarwal on 02-Apr-2021
+$design_pages_array = array('layoutDesign', 'addNewLayout', 'components', 'addNewComponent');
+//$show_reporting_menu = true;
 $allowed = $this->Session->read('userPermissions');
 
 if (isset($allowed['permission_key'])) {
@@ -18,7 +20,7 @@ if (isset($allowed['permission_key'])) {
         $show_users_menu = true;
     }
     //System Menu Permission check
-    if (in_array('add_district', $allowed['permission_key']) || in_array('edit_district', $allowed['permission_key']) || in_array('list_district', $allowed['permission_key']) || in_array('add_block', $allowed['permission_key']) || in_array('edit_block', $allowed['permission_key']) || in_array('list_block', $allowed['permission_key']) || in_array('add_cluster', $allowed['permission_key']) || in_array('edit_cluster', $allowed['permission_key']) || in_array('list_cluster', $allowed['permission_key']) || in_array('list_dise_code', $allowed['permission_key'])) {
+    if (in_array('add_district', $allowed['permission_key']) || in_array('edit_district', $allowed['permission_key']) || in_array('list_district', $allowed['permission_key']) || in_array('add_assembly', $allowed['permission_key']) || in_array('edit_assembly', $allowed['permission_key']) || in_array('list_assembly', $allowed['permission_key']) || in_array('add_cdblock', $allowed['permission_key']) || in_array('edit_cdblock', $allowed['permission_key']) || in_array('list_cdblock', $allowed['permission_key']) || in_array('add_zone', $allowed['permission_key']) || in_array('edit_zone', $allowed['permission_key']) || in_array('list_zone', $allowed['permission_key']) || in_array('add_cluster', $allowed['permission_key']) || in_array('edit_cluster', $allowed['permission_key']) || in_array('list_cluster', $allowed['permission_key']) || in_array('list_dise_code', $allowed['permission_key']) || in_array('change_survey_year', $allowed['permission_key']) || in_array('api_version_upgrade', $allowed['permission_key']) || in_array('message_to_flash_on_app', $allowed['permission_key'])) {
         $show_system_menu = true;
     }
     //Survey Menu Permission check
@@ -30,6 +32,21 @@ if (isset($allowed['permission_key'])) {
     if (in_array('special_training_center_list', $allowed['permission_key']) || in_array('add_special_training_center_information', $allowed['permission_key'])){
         $show_monitoring_menu = true;
     }       
+	//Design Menu Permission check - added by Harsh Agarwal on 02-Apr-2021
+    if (in_array('view_layout', $allowed['permission_key'])) {
+        $show_design_menu = true;
+    }	
+    if(in_array('household_report',$allowed['permission_key'])){
+            //$show_reporting_menu = true;
+    }
+    //Permission for the reports view
+    if(in_array('view_report',$allowed['permission_key'])){
+            $show_reporting_menu = true;
+    }
+    //Permission for the export report
+    if(in_array('export_report',$allowed['permission_key'])){
+            $export_reporting_menu = true;
+    }
 }
 
 ?>                     
@@ -41,7 +58,8 @@ if (isset($allowed['permission_key'])) {
             <div class="category-content">
                 <div class="media">
                     <a href="#" class="media-left">
-                        <?php if (!empty($loggedUser['ou_profile_image'])) {
+                        <?php                         
+                        if (!empty($loggedUser['ou_profile_image'])) {
                             $userImage = WWW_ROOT . "files/profile_photo/" . $loggedUser['ou_profile_image'];
                             if (file_exists($userImage)) {
                             ?>
@@ -83,14 +101,40 @@ if (isset($allowed['permission_key'])) {
                     <li class="<?php if ($this->params['controller'] == 'dashboards') { echo 'active'; } ?>">
                          <a href="#" class="has-ul"><i class="icon-home4"></i> <span>Dashboard</span></a>
                          <ul>
-                            <li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('dashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'dashboard')); ?>">Households</a></li>
-                            <li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('ooscDashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'ooscDashboard')); ?>">Out - of School Children</a></li>
-							<li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('planningDashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'planningDashboard')); ?>">Planning and Enrolment</a></li>
-                            <li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('monitoringDashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'monitoringDashboard')); ?>">Monitoring and Follow Up</a></li>
-							<li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('villagesDashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'villagesDashboard')); ?>">Revenue Villages</a></li>
+                            <?php
+                            //Code added to list Page Layouts added into the database - added by Harsh Agarwal on 21-Apr-2021
+                            if (!empty($pageLayouts)) {
+                                    foreach ($pageLayouts as $pageLayout) {
+                                            ?>
+                            <li><a target="_blank" href="<?php echo $this->Html->url(array('controller' => 'page', 'action' => 'mainDashboard', $pageLayout['PageLayout']['pl_id'])); ?>"><?php echo $pageLayout['PageLayout']['pl_layout_name']; ?></a></li>
+                                            <?php
+                                    }
+                            }
+                            //End - Code added to list Page Layouts
+                            ?>
+<!--                            <li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('dashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'dashboard')); ?>">Households</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('planningDashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'planningDashboard')); ?>">Planning and Enrolment</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('monitoringDashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'monitoringDashboard')); ?>">Monitoring and Follow Up</a></li>-->
+                            <li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('villagesDashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'villagesDashboard')); ?>">Revenue Villages/Wards</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('reportedOoscDashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'reportedOoscDashboard')); ?>">Reported Out-of-School Children</a></li>
+                            <!--added link to new module surveyProgressDashboard. By Saurav Choudhary on 29-Jan-2022. Task #127532-->
+                            <li class="<?php if ($this->params['controller'] == 'dashboards' && in_array($current_page, array('surveyProgressDashboard'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'dashboards', 'action' => 'surveyProgressDashboard')); ?>">Survey Progress Dashboard</a></li>
                         </ul>
                     </li>  
                     <?php } ?>
+					<!-- Reports -->
+					<?php if (isset($show_reporting_menu) && $show_reporting_menu) { ?>
+					 <li class="<?php if ($this->params['controller'] == 'reports') { echo 'active'; } ?>">
+					 <a href="#" class="has-ul"><i class="icon-copy"></i> <span>Reports</span></a>
+						<ul>
+                            <li class="<?php if ($this->params['controller'] == 'reports' && in_array($current_page, array('householdIndicatorListing','householdIndicator'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'reports', 'action' => 'householdIndicatorListing')); ?>">Households Report</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'reports' && in_array($current_page, array('summary','summaryIndicator'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'reports', 'action' => 'summary')); ?>">Summary</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'reports' && in_array($current_page, array('number_percent_of_child','numberPercentChildrenIndicator'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'reports', 'action' => 'number_percent_of_child')); ?>">Number/Percentage of Children</a></li>
+                            
+                        </ul>
+					</li>  
+                    <?php } ?>
+                    
                     
 					<!-- Survey -->
                     <?php if (isset($show_survey_menu) && $show_survey_menu) { ?>
@@ -100,6 +144,7 @@ if (isset($allowed['permission_key'])) {
                             <li class="<?php if ($this->params['controller'] == 'survey' && in_array($current_page, array('householdList', 'addHousehold', 'dataApproval'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'householdList')); ?>">Household Information</a></li>
                             <li class="<?php if ($this->params['controller'] == 'survey' && in_array($current_page, array('childrenList','addChildrenInformation','addPlanningInformation','addEnrolmentInformation','addMonitoringInformation','addFinalMainstreamInformation'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'childrenList')); ?>">Children Information</a></li>
                             <!--<li class="<?php if ($this->params['controller'] == 'survey' && in_array($current_page, array('importExcel'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'importExcel')); ?>">Upload Data</a></li>-->
+							<li class="<?php if ($this->params['controller'] == 'survey' && in_array($current_page, array('reportedChildrenList'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'reportedChildrenList')); ?>">Children Reported by Others</a></li>
                         </ul>
                     </li>  
                     <?php } ?>
@@ -135,14 +180,29 @@ if (isset($allowed['permission_key'])) {
                         <ul>
                             <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('districtList', 'addDistrict'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'districtList')); ?>">Districts</a></li>
                             <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('assemblyList', 'addAssembly'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'assemblyList')); ?>">Assemblies</a></li>
-                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('blockList', 'addBlock'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'blockList')); ?>">Blocks</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('cdblockList', 'addCdblock'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'cdblockList')); ?>">CDBlocks</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('zoneList', 'addZone'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'zoneList')); ?>">Zones</a></li>
                             <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('clusterList', 'addCluster'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'clusterList')); ?>">Clusters</a></li>
-                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('panchayatList', 'addPanchayat'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'panchayatList')); ?>">Panchayats</a></li>
-                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('villageList', 'addVillage'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'villageList')); ?>">Villages</a></li>
-                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('habitationList', 'addHabitation'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'habitationList')); ?>">Tolas</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('panchayatList', 'addPanchayat'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'panchayatList')); ?>">Panchayats/Municipals</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('villageList', 'addVillage'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'villageList')); ?>">Villages/Wards</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('habitationList', 'addHabitation'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'habitationList')); ?>">Habitations</a></li>
                             <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('diseCodeList', 'addDiseCode'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'diseCodeList')); ?>">Schools</a></li>
-                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('languageList', 'addLanguage'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'languageList')); ?>">Languages</a></li>
+                            <!--<li class="<?php //if ($this->params['controller'] == 'systems' && in_array($current_page, array('languageList', 'addLanguage'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'languageList')); ?>">Languages</a></li>-->
                             <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('SurveyYear'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'SurveyYear')); ?>">Survey Year</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('apiVersionUpgrade'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'apiVersionUpgrade')); ?>">API Version Upgrade</a></li>
+                            <li class="<?php if ($this->params['controller'] == 'systems' && in_array($current_page, array('flashMessageOnMobileApp'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'flashMessageOnMobileApp')); ?>">Flash Message on Mobile App</a></li>
+                            <!--removed the 'disecodeLog' module from the sidebar. By Saurav Choudhary on 21-Jan-2022. -->
+                            <!--<li class="<?php //if ($this->params['controller'] == 'systems' && in_array($current_page, array('disecodeLog'))) { echo 'active'; } ?>"><a href="<?php //echo $this->Html->url(array('controller' => 'systems', 'action' => 'disecodeLog')); ?>">Disecode API Log</a></li>-->
+                        </ul>
+                    </li>  
+					<?php } ?>
+					<!--Design - menu added by Harsh Agarwal on 02-Apr-2021-->
+					<?php if (isset($show_design_menu) && $show_design_menu) { ?>
+                    <li class="<?php if ($this->params['controller'] == 'design' && in_array($current_page, $design_pages_array)) { echo 'active'; } ?>">
+                        <a href="#" class="has-ul"><i class="icon-stack2"></i> <span>Design</span></a>
+                        <ul>
+                            <li class="<?php if ($this->params['controller'] == 'design' && in_array($current_page, array('layoutDesign', 'addNewLayout'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'design', 'action' => 'layoutDesign')); ?>">Page Layouts</a></li>
+							<li class="<?php if ($this->params['controller'] == 'design' && in_array($current_page, array('components', 'addNewComponent'))) { echo 'active'; } ?>"><a href="<?php echo $this->Html->url(array('controller' => 'design', 'action' => 'components')); ?>">Components</a></li>
                         </ul>
                     </li>  
 					<?php } ?>

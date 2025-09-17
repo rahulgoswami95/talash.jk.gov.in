@@ -7,8 +7,8 @@ $(function() {
         'mandatory': 'This field is required.',
         'price': 'This field is required. Maximum length allowed - 16 digits. Expected format: 350.74.',
         'email': 'This field is required & must be a valid email address.',
-        'passwd': 'This field is required. Minimum 5 characters with at least one Capital letter, one Special character and one Number.',
-        'notRequiredPasswd': 'Minimum 5 characters with at least one Capital letter, one Special character and one Number.',
+        'passwd': 'This field is required. Minimum 10 characters with at least one Capital letter, one Special character and one Number.',
+        'notRequiredPasswd': 'Minimum 10 characters with at least one Capital letter, one Special character and one Number.',
         'mobile': 'This field is required & must be having 10 digits only.',
         'udise': 'This field is required & must be having 11 digits only.',
         'addressLine1': 'This field is required. Maximum length allowed - 255 characters.',
@@ -19,6 +19,8 @@ $(function() {
         'lastname': 'This field is required. Maximum length allowed - 60 characters.',
         'middlename': 'Maximum length allowed - 60 characters.',
         'requiredMin2Max60NoSpecial': 'This field is required & length should be between 2 to 60 with no special character.',
+        'requiredMin2Max60NoSpecialNoDigit': 'This field is required & length should be between 2 to 60 with no special character and no digit.',
+        'requiredMin2Max60NoSpecialNoDigitSpaceAllowed': 'This field is required & length should be between 2 to 60 with no special character (only space allowed) and no digit.',
         'requiredip': 'Required field with expected IP format: XXX.XXX.XXX.XXX.',
         'optionalip': 'Invalid IP Format. Expected format: XXX.XXX.XXX.XXX.',
         'requiredimage': 'Required Field with allowed image types - gif, png, jpeg, jpg. Maximum size 2 MB.',
@@ -79,7 +81,7 @@ $(function() {
         'notRequiredGSTIN' : 'This field should contain 15 alphanumeric characters.',
         'panNo' : 'This field is required & must contain 10 alphanumeric characters.',
         'confirmPasswd' : 'Password and Confirm Password do not match.',
-        'notRequiredMobile' : 'This field is required & must be having 10 digits only.',
+        'notRequiredMobile' : 'This field is optional but must be having 10 digits only.',
         'multipleContact' : 'This field is required and allow comma separated contact numbers with only +, -.',
         'notRequiredMultipleContact' : 'This field allows comma separated contact numbers with only +, -.',
         'singleContact' : 'This field is required and allow single contact number with only - and +.',
@@ -87,6 +89,7 @@ $(function() {
         'optionaldocsMax5MB' : 'Document type should be docx, pdf, xlsx, png, jpeg or jpg & should not exceed 5 MB in size.',
         'requiredExcel' : 'This field is required and document type should be xls or xlsx.',
         'requiredMin1Max3' : 'This field is required & length should be between 1 to 3.',
+        'requiredMin3Max3' : 'This field is required & only 3 Digits allowed.',
         'notRequiredEmail' : 'Input must be a valid email address.',
         'multipleEmail' : 'This field is required & must be comma-separated email address(es).',
         'notRequiredMultipleEmail' : 'Input must be comma-separated email address(es).',
@@ -104,6 +107,7 @@ $(function() {
         'notRequiredMin10Max1500' : 'Length should be between 10 to 1500.',
         'requiredMin1Max4' : 'This field is required & length should be between 1 to 4.',
         'requiredMin1Max6' : 'This field is required & length should be between 1 to 6.',
+        'requiredMin1Max7' : 'This field is required & length should be between 1 to 7.',
         'requiredMin1Max9' : 'This field is required & length should be between 1 to 9.',
         'requiredMin1Max15' : 'This field is required & length should be between 1 to 15.',
         'requiredMin1Max20' : 'This field is required & length should be between 1 to 20.',
@@ -185,9 +189,9 @@ $(function() {
         }
     }, messages.email);
 
-    //Add New Method for - Password - Mandatory + Minimum Length 5 + Maximum Length 50 + At least one Capital Letter + At least one Special Character + At least one Number
+    //Add New Method for - Password - Mandatory + Minimum Length 10 + Maximum Length 20 + At least one Capital Letter + At least one Special Character + At least one Number
     jQuery.validator.addMethod("passwd", function (value, element) {
-        if ($.trim(value) == "" || $.trim(value).length < 5 || $.trim(value).length > 50 || !/^(?=.*[a-zA-Z])(?=.*\d)(?=.*[!@#$%^&*()_+])[A-Za-z\d!@#$%^&*()_+]{5,50}/.test(value)) {
+        if ($.trim(value) == "" || $.trim(value).length < 10 || $.trim(value).length > 20 || !/^(?=.*[a-zA-Z])(?=.*\d)(?=.*[!@#$%^&*()_+])[A-Za-z\d!@#$%^&*()_+]{10,20}/.test(value)) {
             return false;
         } else {
             if (/[A-Z]/.test(value) == true) {
@@ -198,11 +202,11 @@ $(function() {
         }
     }, messages.passwd);
 
-    //Add New Method for - Password Edit - Optional + Minimum Length 5 + Maximum Length 50 + At least one Capital Letter + At least one Special Character + At least one Number
+    //Add New Method for - Password Edit - Optional + Minimum Length 10 + Maximum Length 20 + At least one Capital Letter + At least one Special Character + At least one Number
     jQuery.validator.addMethod("notRequiredPasswd", function (value, element) {
         if ($.trim(value) == "") {
             return true;
-        } else if ($.trim(value) != "" && ($.trim(value).length < 5 || $.trim(value).length > 50 || !/^(?=.*[a-zA-Z])(?=.*\d)(?=.*[!@#$%^&*()_+])[A-Za-z\d!@#$%^&*()_+]{5,50}/.test(value))) {
+        } else if ($.trim(value) != "" && ($.trim(value).length < 10 || $.trim(value).length > 20 || !/^(?=.*[a-zA-Z])(?=.*\d)(?=.*[!@#$%^&*()_+])[A-Za-z\d!@#$%^&*()_+]{10,20}/.test(value))) {
             return false;
         } else {
             if (/[A-Z]/.test(value) == true) {
@@ -215,7 +219,7 @@ $(function() {
 
     //Add New Method for - Mobile No. - Mandatory + Number + Total Length 10
     jQuery.validator.addMethod("mobile", function (value, element) {
-        if ($.trim(value) == "" || $.trim(value).length != 10 || !/^\d{10}?$/.test(value)) {
+        if ($.trim(value) == "" || $.trim(value).length != 10 || !/^([1-9][0-9]{9})*$/.test(value)) {
             return false;
         } else {
             return true;
@@ -319,6 +323,24 @@ $(function() {
             return true;
         }
     }, messages.requiredMin2Max60NoSpecial);
+    
+    //Add New Method for - Mandatory + Minimum Length 2 + Maximum Length 60 + No Special Character + No Digit
+    jQuery.validator.addMethod("requiredMin2Max60NoSpecialNoDigit", function (value, element) {
+        if ($.trim(value) == "" || $.trim(value).length < 2 || $.trim(value).length > 60 || !/^[a-zA-Z]+$/.test(value)) {
+            return false;
+        } else {
+            return true;
+        }
+    }, messages.requiredMin2Max60NoSpecialNoDigit);
+
+    //Add New Method for - Mandatory + Minimum Length 2 + Maximum Length 60 + No Special Character (only space allowed) + No Digit
+    jQuery.validator.addMethod("requiredMin2Max60NoSpecialNoDigitSpaceAllowed", function (value, element) {
+        if ($.trim(value) == "" || $.trim(value).length < 2 || $.trim(value).length > 60 || !/^[ a-zA-Z]+$/.test(value)) {
+            return false;
+        } else {
+            return true;
+        }
+    }, messages.requiredMin2Max60NoSpecialNoDigitSpaceAllowed);
 
     //Add New Method for - Mandatory + IP
     jQuery.validator.addMethod("requiredip", function (value, element) {
@@ -1303,7 +1325,7 @@ $(function() {
     jQuery.validator.addMethod("notRequiredMobile", function(value, element) {
         if ($.trim(value) == "") {
             return true;
-        } else if ($.trim(value).length != 10 || !/^\d{10}?$/.test(value)) {
+        } else if ($.trim(value).length != 10 || !/^([1-9][0-9]{9})*$/.test(value)) {
             return false;
         } else {
             return true;
@@ -1394,6 +1416,16 @@ $(function() {
         }
     }, messages.requiredMin1Max3);
     
+    //Custom Validation Rules
+    //Add New Method for - Mandatory + Minimum Length 3 + Maximum Length 3
+    jQuery.validator.addMethod("requiredMin3Max3", function(value, element) {
+        if ($.trim(value) == "" || $.trim(value).length != 3) {
+            return false;
+        } else {
+            return true;
+        }
+    }, messages.requiredMin3Max3);
+    
     //Add New Method for - Mandatory + Minimum Length 1 + Maximum Length 4
     jQuery.validator.addMethod("requiredMin1Max4", function(value, element) {
         if ($.trim(value) == "" || $.trim(value).length < 1 || $.trim(value).length > 4) {
@@ -1411,6 +1443,15 @@ $(function() {
             return true;
         }
     }, messages.requiredMin1Max6);
+    
+    //Add New Method for - Mandatory + Minimum Length 1 + Maximum Length 7
+    jQuery.validator.addMethod("requiredMin1Max7", function(value, element) {
+        if ($.trim(value) == "" || $.trim(value).length < 1 || $.trim(value).length > 7) {
+            return false;
+        } else {
+            return true;
+        }
+    }, messages.requiredMin1Max7);
     
     //Add New Method for - Mandatory + Minimum Length 1 + Maximum Length 9
     jQuery.validator.addMethod("requiredMin1Max9", function(value, element) {
@@ -1521,7 +1562,7 @@ $(function() {
     }, messages.notRequiredMin10Max1500);
     
     //INLINE VALIDATION
-    $("#add_district, #add_block, #add_cluster, #add_panchayat, #add_village, #add_habitation, #add_dise_code, #add_language, #add_user, #add_user_area, #add_children_coaching_center, #add_women_coaching_center, #add_household").validate({
+    $("#add_district, #add_assembly, #add_cdblock, #add_zone, #add_block, #add_cluster, #add_panchayat, #add_village, #add_habitation, #add_dise_code, #add_language, #add_user, #add_user_area, #add_children_coaching_center, #add_women_coaching_center, #add_household, #api_version_upgrade, #message_to_flash_on_app, #add_new_component, #add_new_layout, #change_password, #reset_password, #forgot_password").validate({
         errorClass: 'validation-error-label',
         successClass: 'validation-valid-label',
         highlight: function(label) {

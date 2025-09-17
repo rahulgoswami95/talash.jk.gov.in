@@ -35,16 +35,17 @@ class OoscCluster extends AppModel {
     public $primaryKey = 'oc_id';    
     
     public $validate = array();
-    public $belongsTo = array(
-        'OoscBlock' => array(
-            'className'     => 'OoscBlock',
-            'foreignKey'    => 'oc_block_id'
-        ), 
-        'OoscDistrict' => array(
-            'className'     => 'OoscDistrict',
-            'foreignKey'    => 'oc_district_id'
-        )
-    );
+    
+    //public $belongsTo = array(
+    //    'OoscBlock' => array(
+    //        'className'     => 'OoscBlock',
+    //        'foreignKey'    => 'oc_block_id'
+    //    ), 
+    //    'OoscDistrict' => array(
+    //        'className'     => 'OoscDistrict',
+    //        'foreignKey'    => 'oc_district_id'
+    //    )
+    //);
     
     /*
      * Function to get all Clusters based on Block ID
@@ -63,13 +64,13 @@ class OoscCluster extends AppModel {
                                     'fields'     => array('op_cluster_id'),
                                     'table'      => $db->fullTableName($this->OoscPanchayat),
                                     'alias'      => 'OoscPanchayat',
-                                    'conditions' => array('op_id' => (int) $module_id)
+                                    'conditions' => array('op_id' => $module_id)
                                 ),
                                 $this->OoscPanchayat
                             );
                             $subQuery = 'oc_id IN (' . $subQuery . ') ';
                             $subQueryExpression = $db->expression($subQuery);
-                            return $this->find('all', array('conditions' => array('oc_block_id' => (int) $blockID, 'OR' => array('oc_status' => (int)$status, $subQueryExpression)),'order'=> array('oc_cluster_name ASC')));
+                            return $this->find('all', array('conditions' => array('oc_block_id' => $blockID, 'OR' => array('oc_status' => (int)$status, $subQueryExpression)),'order'=> array('oc_cluster_name ASC')));
                             break;
                         case 'village': 
                             App::import('model', 'OoscVillage');
@@ -80,13 +81,13 @@ class OoscCluster extends AppModel {
                                     'fields'     => array('ov_cluster_id'),
                                     'table'      => $db->fullTableName($this->OoscVillage),
                                     'alias'      => 'OoscVillage',
-                                    'conditions' => array('ov_id' => (int) $module_id)
+                                    'conditions' => array('ov_id' => $module_id)
                                 ),
                                 $this->OoscVillage
                             );
                             $subQuery = 'oc_id IN (' . $subQuery . ') ';
                             $subQueryExpression = $db->expression($subQuery);
-                            return $this->find('all', array('conditions' => array('oc_block_id' => (int) $blockID, 'OR' => array('oc_status' => (int)$status, $subQueryExpression)),'order'=> array('oc_cluster_name ASC')));
+                            return $this->find('all', array('conditions' => array('oc_block_id' => $blockID, 'OR' => array('oc_status' => (int)$status, $subQueryExpression)),'order'=> array('oc_cluster_name ASC')));
                             break;
                         case 'habitation': 
                             App::import('model', 'OoscHabitation');
@@ -97,20 +98,20 @@ class OoscCluster extends AppModel {
                                     'fields'     => array('oh_cluster_id'),
                                     'table'      => $db->fullTableName($this->OoscHabitation),
                                     'alias'      => 'OoscHabitation',
-                                    'conditions' => array('oh_id' => (int) $module_id)
+                                    'conditions' => array('oh_id' => $module_id)
                                 ),
                                 $this->OoscHabitation
                             );
                             $subQuery = 'oc_id IN (' . $subQuery . ') ';
                             $subQueryExpression = $db->expression($subQuery);
-                            return $this->find('all', array('conditions' => array('oc_block_id' => (int) $blockID, 'OR' => array('oc_status' => (int)$status, $subQueryExpression)),'order'=> array('oc_cluster_name ASC')));
+                            return $this->find('all', array('conditions' => array('oc_block_id' => $blockID, 'OR' => array('oc_status' => (int)$status, $subQueryExpression)),'order'=> array('oc_cluster_name ASC')));
                             break;
                     }
                 } else {
-                    return $this->find('all', array('conditions' => array('oc_status' => (int)$status, 'oc_block_id' => (int) $blockID),'order'=> array('oc_cluster_name ASC')));
+                    return $this->find('all', array('conditions' => array('oc_status' => (int)$status, 'oc_block_id' => $blockID),'order'=> array('oc_cluster_name ASC')));
                 }
             } else {
-                return $this->find('all', array('conditions' => array('oc_block_id' => (int) $blockID),'order'=> array('oc_cluster_name ASC')));
+                return $this->find('all', array('conditions' => array('oc_block_id' => $blockID),'order'=> array('oc_cluster_name ASC')));
             }
         } else {
             if(isset($status) && is_numeric($status) != '') {
@@ -125,7 +126,7 @@ class OoscCluster extends AppModel {
                                     'fields'     => array('ov_block_id'),
                                     'table'      => $db->fullTableName($this->OoscVillage),
                                     'alias'      => 'OoscVillage',
-                                    'conditions' => array('ov_id' => (int) $module_id)
+                                    'conditions' => array('ov_id' => $module_id)
                                 ),
                                 $this->OoscVillage
                             );
@@ -142,7 +143,7 @@ class OoscCluster extends AppModel {
                                     'fields'     => array('oh_cluster_id'),
                                     'table'      => $db->fullTableName($this->OoscHabitation),
                                     'alias'      => 'OoscHabitation',
-                                    'conditions' => array('oh_id' => (int) $module_id)
+                                    'conditions' => array('oh_id' => $module_id)
                                 ),
                                 $this->OoscHabitation
                             );
@@ -169,7 +170,7 @@ class OoscCluster extends AppModel {
             $conditions['oc_status'] = (int) $status;
         }
         if (isset($id) && !empty($id)) {
-            $conditions['oc_id'] = (int) $id;
+            $conditions['oc_id'] = $id;
         }
         return $this->find('first', array('conditions' => $conditions));
     }
@@ -224,7 +225,7 @@ class OoscCluster extends AppModel {
             //Get All Cluster by block
             $clusters = $this->find("all", array(
                     'conditions' => array(
-                        'oc_block_id' => (int) $block_id,
+                        'oc_block_id' => $block_id,
                         'oc_status' => 1,
                         $extra_condition,
                     )

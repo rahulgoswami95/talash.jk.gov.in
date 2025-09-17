@@ -7,12 +7,29 @@
             </div>
             <div class="modal-body">
                 <div class="row">
+                    <?php if(isset($controller) && isset($params) && !in_array($controller, ['survey']) && !in_array($params, ['households', 'children'])){?>
                     <div class="col-md-6 form-group">
                         <div id="quickExportBtn" class="bg-primary p-10 text-center" style="cursor: pointer;" onclick="switch_export_modal_class('quickExportBtn')">
                             Quick Export<br>(1000 Rows)
                         </div>
                     </div>
-                    
+                    <script>
+                        $(document).ready(function () {
+                            $("#scheduleExport").hide();
+                        });
+                    </script>
+                    <?php } else { ?>
+                    <script>
+                        $(document).ready(function () {
+                            $("#scheduleExportBtn").addClass('bg-primary');
+                            $("#scheduleExportBtn").removeClass('bg-scale-1');
+                            $("#quickExportBtn").addClass('bg-scale-1');
+                            $("#quickExportBtn").removeClass('bg-primary');
+                            $("#scheduleExport").show();
+                            $("#quickExport").hide();
+                        });
+                    </script>
+                    <?php } ?>
                     <div class="col-md-6 form-group">
                         <div id="scheduleExportBtn" class="bg-scale-1 p-10 text-center" style="cursor: pointer;" onclick="switch_export_modal_class('scheduleExportBtn')">
                             Full Export<br>(All Rows)

@@ -43,7 +43,7 @@
                                  <?php echo $this->element('pagination_sort',array('field'=>'OoscUserType.out_user_type','title' => 'User Type')); ?>
                                 </th>
                                 <th>
-                                 <?php echo $this->element('pagination_sort',array('field'=>'OoscUserType.out_date_added','title' => 'Added On')); ?>
+                                 <?php echo $this->element('pagination_sort',array('field'=>'OoscUserType.out_date_added','title' => 'Added/Updated On')); ?>
                                 </th>
                                 <th class="text-center">Action</th>
                             </tr>
@@ -58,7 +58,7 @@
                                     $id = $result['OoscUserType']['out_id'];
 
                                     $user_type = $result['OoscUserType']['out_user_type'];
-                                    $added_date = date("d-M-Y", strtotime($result['OoscUserType']['out_date_added']));
+                                    $added_date = date("d-M-Y", strtotime($result['OoscUserType']['out_date_updated']));
                                     ?>
                             <tr>
                                 <td><?php echo $record_counter; ?></td>                                                    

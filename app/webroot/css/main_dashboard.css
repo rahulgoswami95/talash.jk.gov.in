@@ -1,0 +1,141 @@
+/*
+ * File - main_dashboard.css
+ * Purpose - This is a CSS file which holds CSS classes for Main Dashboard
+ * Author - Harsh Agarwal
+ * Date - 17-Apr-21
+ */
+ 
+.ooscCount {
+    text-align: center;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+.ooscText {
+    font-size: 12px;
+    text-align: center;
+	font-weight: 600;
+}
+.distributionContent .text-muted {
+    color: #fff;
+    margin-left: 5px;
+}
+.ooscStats .panel-body {
+    text-align: center;
+}
+
+.distributionContent [class*="col-"] {
+    border-left: 1px solid #a9a9a9;
+    text-align: center;
+}
+.ooscIcons {    
+    width: 80px;
+    height: 80px;
+    display: inline-block;
+    vertical-align: top; 
+	background-image: url(../img/dashboard-icons.png);	
+	position: absolute;
+    left: 10px;
+}
+
+.survey{
+	background-position: 718px -10px;
+}
+.gender{
+	background-position: 482px -10px;
+}
+.economic{
+	background-position: 100px -10px;
+}
+.toilet{
+	background-position: 594px -10px;
+}
+.water{
+	background-position: 347px -10px;
+}
+.migration{
+	background-position: 219px -10px;
+}
+.dropout{
+	background-position: 995px -10px;
+}
+.barrier{
+	background-position: 856px -10px;
+}
+.topbox{
+    margin: 10px 0;
+    width: 50px;
+    height: 4px;
+    margin: 20px auto 10px;
+    text-align: center;
+    border-radius: 50px;
+	display:none;
+}
+.bg-secondary-400 {
+    background: #b18abd;
+    color: #fff;
+}
+.text-secondary{
+    color: #b18abd;
+}
+.ooscStats h5 {
+    text-transform: uppercase;
+}
+h5.graphTitle {
+    margin: 0;
+}
+.panel-heading.graphHeader {
+    background: #f7f7f7;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+.ooscStats .panel:hover {
+    box-shadow: 0 0 12px #ccc;
+    cursor: pointer;
+    transition: 0.75s ease;
+}
+.ooscStats .panel-footer {
+	padding-left: 0px !important;
+	padding-right: 0px !important;
+	padding-top: 10px !important;
+	padding-bottom: 10px !important;
+}
+
+.topFilters [class*=col-md-2] {
+    width: 20%;
+	float: left;
+}
+.ooscStats h5 {
+    text-transform: capitalize;
+    /*padding-left: 100px;*/
+    text-align: left;
+	min-height: 53px;
+}
+.topFilters {
+    display: inline-block;
+    width: 100%;
+}
+
+@media(max-width:992px){
+	.topFilters [class*=col-md-2] {
+		width: 50%;
+	}
+}
+
+@media(max-width:480px){
+	.topFilters [class*=col-md-2] {
+		width: 100%;
+	}
+}
+ 
+.back_portal_btn {
+	padding: 5px 10px 5px 5px !important;
+    margin-top: 5px !important;
+    margin-right: 20px !important;
+}
+
+.back_portal_btn:hover {
+	background-color: #FFFFFF !important;
+	color: #000000 !important;
+	border-color: #FFFFFF !important;
+}

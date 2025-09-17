@@ -1,5 +1,5 @@
-<div class="row">
-    <div class="col-sm-12 col-md-8 col-md-offset-2">
+<div class="row"> 
+    <div class="col-sm-12 col-md-8 col-md-offset-2 min-height-400">
         <div class="panel panel-flat">
             <div class="panel-body">
                 <?php
@@ -26,7 +26,7 @@
                     'class' => 'form-control select',
                     'label' => 'Survey Year <span class="text-danger"> *</span>',
                     'data-rule-mandatory' => 'true',
-                    'div' => array('class' => 'form-group col-md-6'),
+                    'div' => array('class' => 'form-group col-md-12'),
                     'value' => isset($survey_year_detail) && !empty($survey_year_detail) ? $survey_year_detail : ''
                     )
                 );

@@ -1,11 +1,11 @@
 /*
 Custom CSS
-*/
+*/ 
 body {
     word-wrap: break-word;
 }
 .navbar-inverse {
-    background-color: #004E90 !important;
+    background-color: #0187D2 !important;
 }
 .table tr td {
     white-space: nowrap;
@@ -62,7 +62,16 @@ body {
     background-color: #00bcd4;
     color: #fff;
 }
-
+.stepy-header li.reported-validated div {
+    border-color: #4caf50;
+    background-color: #4caf50;
+    color: #fff;
+}
+.stepy-header li.invalid div {
+    border-color: #FF5722;
+    background-color: #FF5722;
+    color: #fff;
+}
 .stepy-header li.validated_tat_warning div {
     border-color: #FF5722 !important;
     background-color: #FF5722 !important;
@@ -76,6 +85,14 @@ body {
 }
 .stepy-header li.active:before, .stepy-header li.validated:before, .stepy-header li.validated:after {
     background-color: #00bcd4 !important;
+    top: 39px;
+}
+.stepy-header li.active:before, .stepy-header li.reported-validated:before, .stepy-header li.reported-validated:after {
+    background-color: #4caf50 !important;
+    top: 39px;
+}
+.stepy-header li.active:before, .stepy-header li.invalid:before, .stepy-header li.invalid:after {
+    background-color: #FF5722 !important;
     top: 39px;
 }
 
@@ -496,4 +513,121 @@ ul.dropdown-menu.dropdown-menu-right.fixed-padding li a {
 
 .case-details-menu {
     max-height: none !important;
+}
+
+.fix_height{
+    min-height: 70px;
+}
+
+.mt-25 {
+    margin-top: 25px!important;
+}
+
+.footer.text-muted.text-center�{
+    display: inline-block;
+    width: 100%;
+    padding: 5px 0;
+}
+
+.custom-tooltip {
+    position: relative;
+    display: inline-block;
+    border-bottom: 1px dotted black;
+}
+
+.custom-tooltip .custom-tooltiptext {
+    visibility: hidden;
+    width: 300px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    font-family: arial;
+    line-height: 1.4;
+    font-size: 13px;
+    border-radius: 6px;
+    padding: 10px 10px;
+
+    /* Position the tooltip */
+    position: absolute;
+    z-index: 1;
+}
+
+.custom-tooltip:hover .custom-tooltiptext {
+    visibility: visible;
+}
+
+.m-0 {
+    margin: 0px !important;
+}
+
+.development-partner{
+    float: left;
+}
+.support-email{
+    padding: 15px;
+}
+.powered-by{
+    float: right;
+    text-align: end;
+}
+.min-height-400{
+    min-height: 400px
+}
+
+.row-border-bottom{
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.row-border-bottom-dark{
+    border-bottom: 1px solid #ddd;
+}
+
+.support-email-reporter {
+    /*color : white;*/
+    padding: 0px 0px 10px;
+}
+.powered-by-reporter {
+    /*color: white;*/
+}
+
+.home-panel-container {
+    background-size: cover;
+    height: auto;
+    width: auto;
+    display: inline-block;
+    padding: 5px 0px 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+}
+
+.home-panel-container .title {
+  position: relative;
+}
+
+.home-panel-container .title h1 {
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  font-size: 3rem;
+  white-space: nowrap;
+  border-left: 3px solid #4a97d4;
+  padding-left: 10px;
+}
+
+#dashboardbanner {
+  width: 100%;
+  background-image: url(../img/about_us_new.jpg);
+  height: 205px;
+  /*background-color: #FFF;*/
+  background-position: top;
+}
+
+/*added separate definition of stat cards on survey progress report. By Saurav Choudhary on 04-Feb-2022*/
+.media-right-survey-progress {
+    padding-left: 7px!important;
+    position: relative;
+    display: table-cell;
+}
+
+.survey-progress-stat-card {
+    min-height: 10.5rem;
 }

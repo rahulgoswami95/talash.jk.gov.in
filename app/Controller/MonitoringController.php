@@ -5,6 +5,9 @@ class MonitoringController extends AppController {
     // Models uses
     public $uses = array('OoscChildrenMonitoringFormTempDetail', 'OoscWomenMonitoringFormTempDetail', 'OoscDistrict', 'OoscBlock','OoscChildrenTempDetail','OoscWomenTempDetail','OoscDropdownContent','OoscPanchayat','OoscVillage','OoscHabitation');
 
+    //Added the Security Component to add the CSRF Token in the request (Added by Arihant Jain on 15-Sep-2021 PM ID: 124581)
+    public $components = array('Security');
+    
     public function beforeFilter() {
         parent::beforeFilter();
     }

@@ -43,7 +43,7 @@ $(function () {
             // Initialize charts
             // ------------------------------
             var planned_oosc = ec.init(document.getElementById('planned_oosc'), limitless);
-			var planning_oosc_comparison = ec.init(document.getElementById('planning_oosc_comparison'), limitless);
+			//var planning_oosc_comparison = ec.init(document.getElementById('planning_oosc_comparison'), limitless);
 			var enrolment_oosc_comparison = ec.init(document.getElementById('enrolment_oosc_comparison'), limitless);
 			var oosc_by_enrolment = ec.init(document.getElementById('oosc_by_enrolment'), limitless);
 			var oosc_by_enrolment_class = ec.init(document.getElementById('oosc_by_enrolment_class'), limitless);
@@ -120,7 +120,7 @@ $(function () {
 
                 // Add legend
                 legend: {
-                    data:['Out of School Children']
+                    data:['Out-of-School Children']
                 },
 
                 // Enable drag recalculate
@@ -132,7 +132,7 @@ $(function () {
 					axisLabel: {
 						rotate: 45
 					},
-					data: ['Enrolment in \nAnganwari/Shishu Sadan', 'Enrolment in Govt./Govt. \nAided School', 'Enrolment in KGBV', 'Enrolment in JBAB', 'Enrolment in Smarth \nResidential School', 'Enrolment in Govt./Govt. Aided \nSchool and covered by Gyansetu', 'Enrolment in any recognised\n/affiliated pvt. schools', 'CWSN children enrolled in \nHome based education', 'Non-Residential Special \nTraining Center', 'Residential Special \nTraining Center', 'Open Schooling', 'Other Institution', 'Enrolment in Govt. aided \nschools in pre-primary schools', 'Enrolment in private schools \nin pre-primary schools']
+					data: ['Admission in AWCs', 'Admission in \npre-primary school', 'Enrolment in formal \nschool', 'Seasonal / Migratory Hostel', 'KGBV', 'Other residential schools', 'Open Schooling', 'CWSN children enrolled in \nHome based education', 'STP- Residential course', 'Non STP- Residential course', 'Any Techinal Institute / ITI ', 'College for higher education', 'Any other']
                 }],
 
                 // Vertical axis
@@ -143,7 +143,7 @@ $(function () {
                 // Add series
                 series: [
                     {
-                        name: 'Out of School Children',
+                        name: 'Out-of-School Children',
                         type: 'bar',
                         stack: 'Total',
                         itemStyle: {
@@ -159,14 +159,14 @@ $(function () {
                                 }
                             }
                         },
-                        data:[320, 302, 130, 240, 120, 130, 190, 200, 150, 320, 302, 130, 240, 120]
+                        data:[320, 302, 130, 240, 120, 130, 190, 200, 150, 320, 302, 130, 240]
                     }
                 ]
                 
             };
 			
 			
-			planning_oosc_comparison_options = {
+			/*planning_oosc_comparison_options = {
 
 				// Add tooltip
 				tooltip: {
@@ -255,7 +255,7 @@ $(function () {
 						{value: 210, name: 'Unplanned'}
 					]
 				}]
-			};
+			};*/
 			
 			enrolment_oosc_comparison_options = {
 
@@ -419,7 +419,7 @@ $(function () {
 
                 // Add legend
                 legend: {
-                    data:['Out of School Children']
+                    data:['Out-of-School Children']
                 },
 
                 // Enable drag recalculate
@@ -431,7 +431,7 @@ $(function () {
 					axisLabel: {
 						rotate: 45
 					},
-					data: ['Enrolment in \nAnganwari/Shishu Sadan', 'Enrolment in Govt./Govt. \nAided School', 'Enrolment in KGBV', 'Enrolment in JBAB', 'Enrolment in Smarth \nResidential School', 'Enrolment in Govt./Govt. Aided \nSchool and covered by Gyansetu', 'Enrolment in any recognised\n/affiliated pvt. schools', 'CWSN children enrolled in \nHome based education', 'Non-Residential Special \nTraining Center', 'Residential Special \nTraining Center', 'Open Schooling', 'Other Institution', 'Enrolment in Govt. aided \nschools in pre-primary schools', 'Enrolment in private schools \nin pre-primary schools', 'Child could not take \nadmission']
+					data: ['Admission in AWCs', 'Admission in \npre-primary school', 'Enrolment in formal \nschool', 'Seasonal / Migratory Hostel', 'KGBV', 'Other residential schools', 'Open Schooling', 'CWSN children enrolled in \nHome based education', 'STP- Residential course', 'Non STP- Residential course', 'Any Techinal Institute / ITI ', 'College for higher education', 'Any other']
                 }],
 
                 // Vertical axis
@@ -442,7 +442,7 @@ $(function () {
                 // Add series
                 series: [
                     {
-                        name: 'Out of School Children',
+                        name: 'Out-of-School Children',
                         type: 'bar',
                         stack: 'Total',
                         itemStyle: {
@@ -458,7 +458,7 @@ $(function () {
                                 }
                             }
                         },
-                        data:[320, 302, 130, 240, 120, 130, 190, 200, 150, 320, 302, 130, 240, 120, 50]
+                        data:[320, 302, 130, 240, 120, 130, 190, 200, 150, 320, 302, 130, 240, 120]
                     }
                 ]
                 
@@ -534,7 +534,7 @@ $(function () {
 
                 // Add legend
                 legend: {
-                    data:['Out of School Children']
+                    data:['Out-of-School Children']
                 },
 
                 // Enable drag recalculate
@@ -557,7 +557,7 @@ $(function () {
                 // Add series
                 series: [
                     {
-                        name: 'Out of School Children',
+                        name: 'Out-of-School Children',
                         type: 'bar',
                         stack: 'Total',
                         itemStyle: {
@@ -649,7 +649,7 @@ $(function () {
 
                 // Add legend
                 legend: {
-                    data:['Out of School Children']
+                    data:['Out-of-School Children']
                 },
 
                 // Enable drag recalculate
@@ -672,7 +672,7 @@ $(function () {
                 // Add series
                 series: [
                     {
-                        name: 'Out of School Children',
+                        name: 'Out-of-School Children',
                         type: 'bar',
                         stack: 'Total',
                         itemStyle: {
@@ -698,7 +698,7 @@ $(function () {
             // Apply options
             // ------------------------------
             planned_oosc.setOption(planned_oosc_options);
-			planning_oosc_comparison.setOption(planning_oosc_comparison_options);
+			//planning_oosc_comparison.setOption(planning_oosc_comparison_options);
 			enrolment_oosc_comparison.setOption(enrolment_oosc_comparison_options);
 			oosc_by_enrolment.setOption(oosc_by_enrolment_options);
 			oosc_by_enrolment_class.setOption(oosc_by_enrolment_class_options);
@@ -710,7 +710,7 @@ $(function () {
             window.onresize = function () {
                 setTimeout(function () {
                     planned_oosc.resize();
-					planning_oosc_comparison.resize();
+					//planning_oosc_comparison.resize();
 					enrolment_oosc_comparison.resize();
 					oosc_by_enrolment.resize();
 					oosc_by_enrolment_class.resize();

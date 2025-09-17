@@ -33,14 +33,36 @@ class OoscMessage extends AppModel {
     
     public $name = 'OoscMessage';
     public $primaryKey = 'om_id';    
+    //Memcached object and variable taken for reference in class - added by Harsh Agarwal on 09-Sep-2021
+    public $memcached = '';
+    public $memCachedRefreshTime = '';
     
     
     /**
      * Function to get Error/Success message by code and language ID
      */
     public function getMessage($msg_code, $language_id) {
+        //Memcached class object created - by Harsh Agarwal on 09-Sep-2021
+        $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+        if ($memCachedStatus == 'ON') {
+                $this->memcached = new Memcached();
+                $this->memcached->addServer("127.0.0.1", Configure::read('MEMCACHED_PORT')); 
+                $this->memCachedRefreshTime = Configure::read('MEMCACHED_REFRESH_TIME');
+        }
         if (isset($msg_code) && !empty($msg_code) && isset($language_id) && !empty($language_id)) {
-            $message = $this->find("first", array("conditions" => array("om_code" => $msg_code, "om_language_id" => (int) $language_id)));
+            $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+                $memCachedKey = '';
+                if ($memCachedStatus == 'ON') {
+                        $memCachedKey = 'get_message_' . md5(serialize($msg_code.$language_id)); 
+                }
+                if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                        $message = $this->memcached->get($memCachedKey);
+                } else {
+                        $message = $this->find("first", array("fields" => "om_message", "conditions" => array("om_code" => $msg_code, "om_language_id" => (int) $language_id)));
+                        if ($memCachedStatus == 'ON') {
+                                $this->memcached->set($memCachedKey, $message, $this->memCachedRefreshTime);
+                        }
+                }
             if (isset($message['OoscMessage']['om_message'])) {
                 return $message['OoscMessage']['om_message'];
             }

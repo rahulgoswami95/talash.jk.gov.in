@@ -34,7 +34,7 @@
  * In production mode, flash messages redirect after a time interval.
  * In development mode, you need to click the flash message to continue.
  */
-	Configure::write('debug', 2);
+	Configure::write('debug', 0);
 
 /**
  * Configure the Error handler used to handle errors for your application. By default
@@ -219,7 +219,9 @@
  * the cake shell command: cake schema create Sessions
  */
 	Configure::write('Session', array(
-		'defaults' => 'php'
+		'defaults' => 'database',
+                'timeout' => '20', //Added to destroy the session in 20 minutes (Added by Arihant Jain on 16-Sep-2021 PM ID: 124581)
+                'autoRegenerate' => true //Added to regenerate the session time of 20 minute if used refreshed page (Added by Arihant Jain on 16-Sep-2021 PM ID: 124581)
 	));
 
 /**
@@ -391,7 +393,8 @@ Cache::config('_cake_model_', array(
 /**
  * Custom Configuration Values defined by Velocity
  */
-Configure::write('ROOT_DIR', '/oosc-prototype/');
+//Configure::write('ROOT_DIR', '/');
+Configure::write('ROOT_DIR', '/oosc-jammukashmir-demo/');
 Configure::write('MOBILE_API_VERSION', '1.0');//Made changes to use only one version. By Akash Roshan On 30-Oct-2020  PM ID:119818
 Configure::write('SURVEY_YEAR', '2020');
 Configure::write('MONITORING_TIME_FRAME', '2'); //In Months
@@ -403,11 +406,129 @@ Configure::write('FULL_EXPORT_ITERATION_LIMIT', '1000');
 Configure::write('QUICK_EXPORT_ITERATION_LIMIT', '1000');
 
 Configure::write('EXPORT_EXCEL_PATH', WWW_ROOT . 'files/export_excel/');
+Configure::write('LOG_FILE_PATH', WWW_ROOT . 'files/api_logs/');
 Configure::write('ADMIN_USER_TYPE', '1');
 
 Configure::write('DASHBOARD_FILE_PATH', WWW_ROOT . 'files/dashboards/');
 
-Configure::write('SITE_URL', 'http://localhost/oosc-prototype/');
+//Configure::write('SITE_URL', 'http://portal.talaashjk.org/');
+Configure::write('SITE_URL', 'http://139.59.55.54/oosc-jammukashmir-demo/');
 Configure::write("TIMTHUMB_PATH", Configure::read('SITE_URL') . "files/timthumb.php");
 
 Configure::write('APP_SECRET_KEY', 'J3uUOj4ELnJQCJMNyI5/WfrOdDNiW4Y7XsEJRDhJZCo=');
+Configure::write('APP_SECRET_KEY_FOR_TOKEN', 'J3uUOj4ELnJQCJMN');
+Configure::write('ENCRYPT_DECRYPT_METHOD_FOR_TOKEN', 'AES-128-CBC');
+
+Configure::write('AGE_GROUP', '0-2,3-5,6-13,14-18');
+//Configure::write('SITE-URL', 'http://portal.talaashjk.org/');
+Configure::write('SITE-URL', 'http://139.59.55.54/oosc-jammukashmir-demo/');
+
+//BOC: Added by Arihant Jain on 16-Feb-2020 to automatically create the SNo for Child on Children info page. This value is start value of this serial number
+Configure::write('START_SRNO_OF_CHILD', '101');
+//EOC: Added by Arihant Jain on 16-Feb-2020 to automatically create the SNo for Child on Children info page. This value is start value of this serial number
+
+//BOC: Added by Arihant Jain on 22-Feb-2021 to add functionality for create habitation and tag habitation from mobile app on basis of premission
+Configure::write('USER_TYPE_HABITATION_CREATE_MOBILEAPP', '7');
+Configure::write('USER_TYPE_HABITATION_TAGGED_MOBILEAPP', '7');
+//EOC: Added by Arihant Jain on 22-Feb-2021 to add functionality for create habitation and tag habitation from mobile app on basis of premission
+
+//Added by Amit
+Configure::write('MAXIMUM_IMPORT_FILE_SIZE', 5);
+Configure::write('MAXIMUM_IMPORT_FILE_ROWS', 10000);
+
+//Full Export Type
+Configure::write('FULL_EXPORT_TYPE', '1');
+//FULL export limit
+Configure::write('FULL_EXPORT_ITERATION_LIMIT', '1000');
+
+//BOC: Added by Saurav Choudhary on 29-Apr-2021 to add config values for public interface
+Configure::write('RECAPTCHA_SITE_KEY', '6Lc-CsAaAAAAANze2xyH4mxRsPwgmoaDAg8ebQeO');   //google reCaptcha site key. 
+Configure::write('RECAPTCHA_SECRET_KEY', '6Lc-CsAaAAAAAOT_SZuPou-Gi6ueozu5l5Jnk9bb');   //google reCaptcha secret key. 
+
+Configure::write('CHILD_STATUS_0', 'Pending');  //child status string for page 'trackChildResponse' for status = 0. 
+Configure::write('CHILD_STATUS_1', 'Child is already indentified as Out-of-School');  //child status string for page 'trackChildResponse' for status = 1. 
+Configure::write('CHILD_STATUS_2', 'Child found Out-of-School and included in the database');  //child status string for page 'trackChildResponse' for status = 2. 
+Configure::write('CHILD_STATUS_3', 'Child is already enrolled in educational instituition');  //child status string for page 'trackChildResponse' for status = 3. 
+Configure::write('CHILD_STATUS_4', 'Child could not be traced / Information is not correct');  //child status string for page 'trackChildResponse' for status = 4.
+
+Configure::write('REPORTED_CHILD_PDF_PATH', WWW_ROOT . 'files/public_interface/reported_child_pdf/');    //Path for acknowledgement PDF of the reported child. 
+Configure::write('REPORTED_CHILD_EXPORT_PDF_PATH', WWW_ROOT . 'files/public_interface/export_child_pdf/');  //Path for exported PDF of all reported children as per the filters
+Configure::write('REPORTED_CHILD_EXPORT_EXCEL_PATH', WWW_ROOT . 'files/public_interface/export_child_excel/');  //Path for exported Excel of all reported children as per the filters
+//EOC: Added by Saurav Choudhary on 29-Apr-2021 to add config values for public interface
+
+//Configure values added for Page Layout components - by Harsh Agarwal on 13-Apr-2021
+Configure::write('PAGE_COMPONENT_TYPES', array(1 => "Chart", 2 => "Statistics"));
+Configure::write('PAGE_COMPONENT_STATS_OPTIONS', array(
+	'distribution_of_households_by_gender' => "Distribution of households by gender",
+	'distribution_of_households_by_migration_status' => "Distribution of households by migration status",
+	'distribution_of_households_by_economic_status' => "Distribution of households by economic status",
+	'distribution_of_oosc_by_gender' => "Distribution of OoSC by gender",
+	'distribution_of_oosc_normal_disabled' => "Distribution of OoSC - Normal vs Disabled",
+	'distribution_of_children_enrolled_not_enrolled' => "Distribution of Children - Enrolled vs Not Enrolled",
+));
+Configure::write('PAGE_COMPONENT_GROUPS', array(1 => "Household", 2 => "Children"));
+Configure::write('PAGE_COMPONENT_CHART_OPTIONS', array('bar' => "Bar", 'column' => "Column", 'line' => "Line", 'pie' => "Pie", 'pictorialBar' => 'Pictorial Bar (Only for Gender Bifurcation)'));
+Configure::write('PAGE_COMPONENT_CHART_COLUMNS', array(
+	'ohd_social_group' => 'Social Group', 
+	'ohd_marital_status' => 'Marital Status', 
+	'ohd_household_gender' => 'Gender', 
+	'ohd_main_occupation' => 'Main Occupation', 
+	'ohd_religion' => 'Religion',
+        'ohd_is_in_bpl' => 'Economic Status',
+        'ohd_migration_category' => 'Migration Status',
+));
+Configure::write('PAGE_COMPONENT_CHART_COLUMNS_CHILDREN', array(
+	'ocd_disability_type' => 'Disability Type', 
+	'ocd_marital_status' => 'Marital Status', 
+	'ocd_gender' => 'Gender', 
+	'ocd_work_status_last_30_days' => 'Work Status', 
+	'ocd_education_status' => 'Educational Status',
+        'ocd_enrol_plan' => 'Enroll Planning',
+        'ocd_where_enrol' => 'Where Enrolled',
+        'ocd_enrolling_class' => 'Enrolled Class',
+	'ocd_age' => 'Child Age',
+	'ocd_first_reason' => 'Dropout Reason', 
+	'ocmd_followup_status1' => 'Follow Up (First)',
+	'ocmd_followup_status2' => 'Follow Up (Second)',
+	'ocmd_followup_status3' => 'Follow Up (Third)',
+	'ocmd_followup_status4' => 'Follow Up (Fourth)',
+	'ocmd_learning_progress1' => 'Grade (First Follow up)',
+	'ocmd_learning_progress2' => 'Grade (Second Follow up)',
+	'ocmd_learning_progress3' => 'Grade (Third Follow up)',
+	'ocmd_learning_progress4' => 'Grade (Fourth Follow up)',
+));
+Configure::write('PAGE_COMPONENT_OPERATION_TYPES', array('count' => 'Count', 'sum' => 'Sum', 'avg' => 'Avg'));
+Configure::write('PAGE_COMPONENT_DEFAULT_COLOR', '#004E90');
+Configure::write('GENDER_LABEL', array('1' => 'Male', '2' => 'Female', '3' => 'Transgender'));
+Configure::write('MIGRATION_LABEL', array('120' => 'Out Migration', '121' => 'In Migration', '122' => 'No Migration'));
+Configure::write('DISABILITY_LABEL', array('1' => 'Normal', '2' => 'Disabled'));
+Configure::write('ENROLMENT_LABEL', array('1' => 'Enrolled', '2' => 'Not Enrolled'));
+Configure::write('ECONOMIC_LABEL', array('2' => 'BPL', '1' => 'APL'));
+Configure::write('AGE_GROUP_LABEL', array('0' => '0-2', '1' => '0-2', '2' => '0-2', '3' => '3-5', '4' => '3-5', '5' => '3-5', '6' => '6-13', '7' => '6-13', '8' => '6-13', '9' => '6-13', '10' => '6-13', '11' => '6-13', '12' => '6-13', '13' => '6-13', '14' => '14-18', '15' => '14-18', '16' => '14-18', '17' => '14-18', '18' => '14-18'));
+Configure::write('PAGE_COMPONENT_STATS_ICONS', array(
+	'gender' => 'Gender Icon', 
+	'migration' => 'Migration Icon',
+	'economic' => 'Economic Status Icon',
+	'barrier' => 'Barrier Icon',
+	'survey' => 'Survey Icon'
+));
+Configure::write('ECONOMIC_FILTER', array('0'=>'All Economic Status', '2' => 'BPL', '1' => 'APL'));
+Configure::write('AGE_FILTER', array('0'=>'All Age Groups', '3-5' => '3-5', '6-13' => '6-13', '14-18' => '14-18'));
+//BOC: Added by Arihant Jain on 16-August-2021 as Ganesh Sir asked to add the Social Group, Religion and Migration filters
+Configure::write('SOCIALGROUP_FILTER', array('0'=>'All Social Groups', '15' => '1-General', '16' => '2-SC', '17' => '3-ST', '18' => '4-OBC', '19' => '5-Do not know', '330' => '6-Other'));
+Configure::write('RELIGION_FILTER', array('0'=>'All Religions', '6' => '1-Hindu', '7' => '2-Islam', '8' => '3-Christian', '9' => '4-Sikh', '10' => '5-Jain', '11' => '6-Buddhism', '12' => '7-Zoroastrianism', '13' => '8-Other', '14' => '9-Do not know'));
+Configure::write('MIGRATION_FILTER', array('0'=>'All Migrated & Non-Migrated', '120' => 'Out Migration', '121' => 'In Migration', '122' => 'No Migration'));
+//EOC: by Arihant Jain on 16-August-2021 as Ganesh Sir asked to add the Social Group, Religion and Migration filters
+
+//added configurable keys to define the id of household dashboard and whether we want to hide age filter on household dashboard or not. By Saurav Choudhary on 19-Jul-2021
+Configure::write('HOUSEHOLD_DASHBOARD_ID', 1);
+Configure::write('HIDE_AGE_FILTER_ON_HOUSEHOLD_DASHBOARD', 1); //options - 0 and 1
+
+//Initial Survey year for Year dropdown for yearwise changes (PM ID: 123879)
+Configure::write('INITIAL_SURVEY_YEAR', '2020');
+
+
+//Memcached configuration - added by Harsh Agarwal on 09-Sep-2021
+Configure::write('MEMCACHED_STATUS', 'ON'); //Possible values - ON/OFF
+Configure::write('MEMCACHED_REFRESH_TIME', '21600'); //Refresh Time in seconds 21600 = 6 hours
+Configure::write('MEMCACHED_PORT', '11211'); //MemCached Port

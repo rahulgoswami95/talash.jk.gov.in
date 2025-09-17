@@ -1,4 +1,5 @@
 <form name="form_household" id="form_household" class="validateJs" enctype="multipart/form-data">
+        <?php echo $this->MyForm->csrfField();?>
 	<div class="panel panel-default add-campaign-panel">
 		<div class="panel-body">
 			<div class="default_layout">
@@ -22,9 +23,9 @@
 						
 						<div class="col-lg-4 col-md-4 col-sm-12">
 							<div class="form-group">
-								<label class="display-block" for="block">Block<span class="text-danger"> *</span></label>
+								<label class="display-block" for="block">Zone<span class="text-danger"> *</span></label>
 								<select type="text" class="form-control select" id="block" name="block" data-rule-mandatory="true">
-									<option value="">Select Block</option>
+									<option value="">Select Zone</option>
 									<option value="201614">Albert Ekka</option>
 									<option value="201012">Amrapara</option>
 									<option value="201724">Anandpur</option>
@@ -53,9 +54,9 @@
 					<div class="row">
 						<div class="col-lg-4 col-md-4 col-sm-12">
 							<div class="form-group">
-								<label class="display-block" for="panchayat">Gram Panchayat/Municipality<span class="text-danger"> *</span></label>
+								<label class="display-block" for="panchayat">Panchayat/Municipal<span class="text-danger"> *</span></label>
 								<select type="text" class="form-control select" id="panchayat" name="panchayat" data-rule-mandatory="true">
-									<option value="">Select Gram Panchayat</option>
+									<option value="">Select Panchayat/Municipal</option>
 									<option value="202413044">A.K.Dutto</option>
 									<option value="202413045">A.K.Coilery</option>
 									<option value="201807026">Aadang</option>
@@ -69,7 +70,7 @@
 							<div class="form-group">
 								<label class="display-block" for="village">Village/Ward<span class="text-danger"> *</span></label>
 								<select type="text" class="form-control select" id="village" name="village" data-rule-mandatory="true">
-									<option value="">Select Village</option>
+									<option value="">Select Village/Ward</option>
 									<option value="201719002">Aachu</option>
 									<option value="202206072">Aadhe</option>
 									<option value="200908043">Aagloei</option>
@@ -128,6 +129,10 @@
 								<label class="radio-inline">
 									<input type="radio" name="gender_head" checked="checked">
 									Male
+								</label>
+                                                                <label class="radio-inline">
+									<input type="radio" name="gender_head">
+									Transgender
 								</label>
 							</div>
 						</div>
@@ -225,11 +230,12 @@
 								<table id="household_table" class="table table-bordered table-responsive">
 									<thead>
 										<tr>
-											<th colspan="3" style="text-align:center">Number of family members</th>
+											<th colspan="4" style="text-align:center">Number of family members</th>
 										</tr>
 										<tr>
 											<th>Male</th>
 											<th>Female</th>
+                                                                                        <th>Transgender</th>
 											<th>Total</th>
 										</tr>
 									</thead>
@@ -240,6 +246,9 @@
 											</td>
 											<td>
 												<input type="text" class="form-control" id="family_female" name="family_female" value="" data-rule-digit="true" />
+											</td>
+                                                                                        <td>
+												<input type="text" class="form-control" id="family_transgender" name="family_transgender" value="" data-rule-digit="true" />
 											</td>
 											<td>
 												<input disabled="true" type="text" class="form-control" id="family_total" name="family_total" value="" data-rule-digit="true" />

@@ -62,7 +62,7 @@ class OoscDistrict extends AppModel {
                                 'fields'     => array('ob_district_id'),
                                 'table'      => $db->fullTableName($this->OoscBlock),
                                 'alias'      => 'OoscBlock',
-                                'conditions' => array('ob_id' => (int) $module_id)
+                                'conditions' => array('ob_id' => $module_id)
                             ),
                             $this->OoscBlock
                         );
@@ -80,9 +80,27 @@ class OoscDistrict extends AppModel {
                                 'fields'     => array('oa_district_id'),
                                 'table'      => $db->fullTableName($this->OoscAssembly),
                                 'alias'      => 'OoscAssembly',
-                                'conditions' => array('oa_id' => (int) $module_id)
+                                'conditions' => array('oa_id' => $module_id)
                             ),
                             $this->OoscAssembly
+                        );
+                        $subQuery = 'od_id IN (' . $subQuery . ') ';
+                        $subQueryExpression = $db->expression($subQuery);
+                        return $this->find('all', array('conditions' => array('OR' => array('od_status' => (int)$status, $subQueryExpression)), 'order' => array('od_district_name ASC')));
+                        break;
+                    
+                    case 'cdblock':
+                        App::import('model', 'OoscCdblock');
+                        $this->OoscCdblock = new OoscCdblock();
+                        $db = $this->OoscCdblock->getDataSource();
+                        $subQuery = $db->buildStatement(
+                            array(
+                                'fields'     => array('ocb_district_id'),
+                                'table'      => $db->fullTableName($this->OoscCdblock),
+                                'alias'      => 'OoscCdblock',
+                                'conditions' => array('ocb_id' => $module_id)
+                            ),
+                            $this->OoscCdblock
                         );
                         $subQuery = 'od_id IN (' . $subQuery . ') ';
                         $subQueryExpression = $db->expression($subQuery);
@@ -98,7 +116,7 @@ class OoscDistrict extends AppModel {
                                 'fields'     => array('oc_district_id'),
                                 'table'      => $db->fullTableName($this->OoscCluster),
                                 'alias'      => 'OoscCluster',
-                                'conditions' => array('oc_id' => (int) $module_id)
+                                'conditions' => array('oc_id' => $module_id)
                             ),
                             $this->OoscCluster
                         );
@@ -116,7 +134,7 @@ class OoscDistrict extends AppModel {
                                 'fields'     => array('op_district_id'),
                                 'table'      => $db->fullTableName($this->OoscPanchayat),
                                 'alias'      => 'OoscPanchayat',
-                                'conditions' => array('op_id' => (int) $module_id)
+                                'conditions' => array('op_id' => $module_id)
                             ),
                             $this->OoscPanchayat
                         );
@@ -152,7 +170,7 @@ class OoscDistrict extends AppModel {
                                 'fields'     => array('oh_district_id'),
                                 'table'      => $db->fullTableName($this->OoscHabitation),
                                 'alias'      => 'OoscHabitation',
-                                'conditions' => array('oh_id' => (int) $module_id)
+                                'conditions' => array('oh_id' => $module_id)
                             ),
                             $this->OoscHabitation
                         );
@@ -170,7 +188,7 @@ class OoscDistrict extends AppModel {
                                 'fields'     => array('odc_district_id'),
                                 'table'      => $db->fullTableName($this->OoscDiseCode),
                                 'alias'      => 'OoscDiseCode',
-                                'conditions' => array('odc_id' => (int) $module_id)
+                                'conditions' => array('odc_id' => $module_id)
                             ),
                             $this->OoscDiseCode
                         );
@@ -196,7 +214,7 @@ class OoscDistrict extends AppModel {
             $conditions['od_status'] = (int) $status;
         }
         if (isset($id) && !empty($id)) {
-            $conditions['od_id'] = (int) $id;
+            $conditions['od_id'] = $id;
         }
         return $this->find('first', array('conditions' => $conditions));
     }
@@ -209,7 +227,7 @@ class OoscDistrict extends AppModel {
             $conditions['od_status'] = (int) $status;
         }
         if (isset($id) && !empty($id)) {
-            $conditions['od_id'] = (int) $id;
+            $conditions['od_id'] = $id;
         }
         return $this->find('all', array('conditions' => $conditions));
     }
@@ -232,7 +250,7 @@ class OoscDistrict extends AppModel {
      */
     public function getAllforQuickExport($filterOptions = array(), $limit) {
         if (isset($limit) && is_numeric($limit) != '') {
-            return $this->find("all", array("conditions" => $filterOptions, "order" => array("od_id desc"), "limit" => $limit));
+            return $this->find("all", array("conditions" => $filterOptions, "order" => array("od_date_updated desc"), "limit" => $limit));
         }
     }
     
@@ -241,7 +259,7 @@ class OoscDistrict extends AppModel {
      */
     public function getAllforExport($filterOptions = array(), $offset, $limit) {
         if (isset($offset) && isset($limit) && is_numeric($offset) != '' && is_numeric($limit) != '') {
-            return $this->find("all", array("conditions" => $filterOptions, "order" => array("od_id desc"), "limit" => $limit, "offset" => $offset));
+            return $this->find("all", array("conditions" => $filterOptions, "order" => array("od_date_updated desc"), "limit" => $limit, "offset" => $offset));
         }
     }
     

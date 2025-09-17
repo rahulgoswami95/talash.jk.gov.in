@@ -33,9 +33,9 @@
                                     <button type="button" class="close" data-dismiss="alert"><span>×</span><span class="sr-only">Close</span></button>
                                     <?php
                                     echo 'Success! Data uploaded successfully. You can find summary below -<br>';
-                                    echo '- Total Panchayats Inserted: ' . $totalPanchayat . '<br>';
-                                    echo '- Total Villages Inserted: ' . $totalVillage . '<br>';
-                                    echo '- Total Tolas Inserted: ' . $totalHabitation . '<br>';
+                                    echo '- Total Panchayats/Municipals Inserted: ' . $totalPanchayat . '<br>';
+                                    echo '- Total Villages/Wards Inserted: ' . $totalVillage . '<br>';
+                                    echo '- Total Habitations Inserted: ' . $totalHabitation . '<br>';
                                     echo '- Total Children Coaching Centers Inserted: ' . $totalCoaching . '<br>';
                                     echo '- Total Women Saksharta Kendras Inserted: ' . $totalKendra . '<br>';
                                     echo '- Total Users Inserted: ' . $totalUser . '<br>';

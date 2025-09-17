@@ -12,11 +12,10 @@
     <?php //EOC: Made changes to override the select2 css, so that it will not hide the selected value in the dropdown. Because in this module user will not able to open dropdown.?>
 </style>
     <?php //Added top_div to show the success/error message just before this div. By Akash Roshan On 06-November-2020 PM ID: 119819?>
-    <div class="panel panel-default add-campaign-panel" id="top_div">
+    <!--<div class="panel panel-default add-campaign-panel" id="top_div">
         <div class="panel-body">
             <div class="default_layout">
                 <div class="default_step">
-                    <!--Surveyor Details-->
                     <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">1</span> Surveyor Details <small class="display-block">Fill up the fields given below</small></h5>
                     <div class="row">
                             <div class="col-lg-4 col-md-4 col-sm-12">
@@ -55,172 +54,74 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>-->
 
-    <div class="panel panel-default add-campaign-panel">
+    <div class="panel panel-default add-campaign-panel" id="top_div">
         <div class="panel-body">
             <div class="default_layout">
                 <div class="default_step">
                     <!--School Details-->
-                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">2</span> Area Details <small class="display-block">Fill up the fields given below</small></h5>
+                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">1</span> Area Details <small class="display-block">Fill up the fields given below</small></h5>
+                        
                     <div class="row">
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
-                                <?php
-                                //BOC: District
-                                $district_options = array(''=>'Select District');
-                                if (isset($district_details) && is_array($district_details)) {
-                                    foreach ($district_details as $district) {
-                                        if (isset($survey_details['OoscHouseholdTempDetail']['ohd_district_id'])) {
-                                            if ($district['OoscDistrict']['od_id'] == $survey_details['OoscHouseholdTempDetail']['ohd_district_id']) {
-                                                $district_options[$district['OoscDistrict']['od_id']] = $district['OoscDistrict']['od_district_name'];
-                                            }
-                                        } else {
-                                            $district_options[$district['OoscDistrict']['od_id']] = $district['OoscDistrict']['od_district_name'];
-                                        }
-                                    }
-                                }
-
-                                echo $this->Form->input('district', array(
-                                        'options' => $district_options,
-                                        'class'=>'form-control select',
-                                        'id' => 'district',
-                                        'label' => array(
-                                            'text' => 'District <span class="text-danger">*</span>',
-                                            'class' => 'display-block'
-                                        ),
-                                        'div' => array('class' => 'form-group'),
-                                        'data-rule-mandatory' => 'true',
-                                        'value' => isset($survey_details['OoscHouseholdTempDetail']['ohd_district_id']) ? $survey_details['OoscHouseholdTempDetail']['ohd_district_id'] : '',
-                                        'onchange' => !isset($survey_details['OoscHouseholdTempDetail']['ohd_district_id']) ? 'get_blocks(\''.$this->Html->url(array("controller" => "systems", "action" => "getBlocks")).'\', this.value, \'block\', false, false, \'\', 0)' : '',
-                                    )
-                                );
-                                //EOC: District
-                                ?>
+                                <label class="display-block" for="school_code">U-DISE code of school<span class="text-danger"> *</span></label>
+                                <input type="text" class="form-control" id="school_code" name="school_code" data-rule-mandatory="true" value="<?php echo isset($school_code) && !empty($school_code) ? $school_code : '';?>"/>
                             </div>
                         </div>
-
-                        <div class="col-lg-4 col-md-4 col-sm-12">
+                        <div class="col-lg-8 col-md-8 col-sm-12">
                             <div class="form-group">
-                                <?php
-                                //BOC: Block
-                                $block_options = array(''=>'Select Block');
-                                if (isset($block_details) && is_array($block_details)) {
-                                    foreach ($block_details as $block) {
-                                        if (isset($survey_details['OoscHouseholdTempDetail']['ohd_block_id'])) {
-                                            if ($block['OoscBlock']['ob_id'] == $survey_details['OoscHouseholdTempDetail']['ohd_block_id']) {
-                                                $block_options[$block['OoscBlock']['ob_id']] = $block['OoscBlock']['ob_block_name'];
-                                            }
-                                        } else {
-                                            $block_options[$block['OoscBlock']['ob_id']] = $block['OoscBlock']['ob_block_name'];
-                                        }
-                                    }
-                                }
-                                echo $this->Form->input('block', array(
-                                        'options' => $block_options,
-                                        'class'=>'form-control select',
-                                        'id' => 'block',
-                                        'label' => array(
-                                            'text' => 'Block <span class="text-danger">*</span>',
-                                            'class' => 'display-block'
-                                        ),
-                                        'div' => array('class' => 'form-group'),
-                                        'data-rule-mandatory' => 'true',
-                                        'value' => isset($survey_details['OoscHouseholdTempDetail']['ohd_block_id']) ? $survey_details['OoscHouseholdTempDetail']['ohd_block_id'] : '',
-                                        'onchange' => !isset($survey_details['OoscHouseholdTempDetail']['ohd_block_id']) ? 'get_clusters(\''.$this->Html->url(array("controller" => "systems", "action" => "getClusters")).'\', this.value, \'cluster\',false,false,\'\'), get_panchayats(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayats")).'\', this.value, \'panchayat\',false,false,\'\'), get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\',false,false,\'\')' : '',
-                                    )
-                                );
-                                //EOC: Block
-                                ?>
+                                <label class="display-block" for="school_name">Name of School<span class="text-danger"> *</span></label>
+                                <input type="text" class="form-control" readonly="true" id="school_name" name="school_name" data-rule-mandatory="true" value="<?php echo isset($school_name) && !empty($school_name) ? $school_name : '';?>"/>
                             </div>
                         </div>
-
-                        <div class="col-lg-4 col-md-4 col-sm-12">
-                            <div class="form-group">
-                                <?php
-                                // Cluster
-                                $cluster_options = array(''=>'Select Cluster');
-                                if (isset($cluster_details) && is_array($cluster_details)) {
-                                    foreach ($cluster_details as $cluster) {
-                                        if (isset($survey_details['OoscHouseholdTempDetail']['ohd_cluster_id'])) {
-                                            if ($cluster['OoscCluster']['oc_id'] == $survey_details['OoscHouseholdTempDetail']['ohd_cluster_id']) {
-                                                $cluster_options[$cluster['OoscCluster']['oc_id']] = $cluster['OoscCluster']['oc_cluster_name'];
-                                            }
-                                        } else {
-                                            $cluster_options[$cluster['OoscCluster']['oc_id']] = $cluster['OoscCluster']['oc_cluster_name'];
-                                        }
-                                    }
-                                }
-                                echo $this->Form->input('cluster', array(
-                                        'options' => $cluster_options,
-                                        'class'=>'form-control select',
-                                        'id' => 'cluster',
-                                        'label' => array(
-                                            'text' => 'Cluster <span class="text-danger">*</span>',
-                                            'class' => 'display-block'
-                                        ),
-                                        'div' => array('class' => 'form-group'),
-                                        'data-rule-mandatory' => 'true',
-                                        'onchange' => !isset($survey_details['OoscHouseholdTempDetail']['ohd_cluster_id']) ? 'get_panchayats_by_cluster(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByCluster")).'\', this.value, \'panchayat\', false, false, \'\', 0), get_villages(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillages")).'\', this.value, \'village\',false,false,\'\')' : '',
-                                        'value' => isset($survey_details['OoscHouseholdTempDetail']['ohd_cluster_id']) ? $survey_details['OoscHouseholdTempDetail']['ohd_cluster_id'] : '',
-                                    )
-                                );
-                                ?>
-                            </div>
-                        </div>
-
                     </div>
 
                     <div class="row">
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
-                                <?php
-                                // Panchayat
-                                $panchayat_options = array(''=>'Select Gram Panchayat');
-                                if (isset($panchayat_details) && is_array($panchayat_details)) {
-                                    foreach ($panchayat_details as $panchayat) {
-                                        if (isset($survey_details['OoscHouseholdTempDetail']['ohd_panchayat_id'])) {
-                                            if ($panchayat['OoscPanchayat']['op_id'] == $survey_details['OoscHouseholdTempDetail']['ohd_panchayat_id']) {
-                                                $panchayat_options[$panchayat['OoscPanchayat']['op_id']] = $panchayat['OoscPanchayat']['op_panchayat_name'];
-                                            }
-                                        } else {
-                                            $panchayat_options[$panchayat['OoscPanchayat']['op_id']] = $panchayat['OoscPanchayat']['op_panchayat_name'];
-                                        }
-                                    }
-                                }
-                                echo $this->Form->input('panchayat', array(
-                                        'options' => $panchayat_options,
-                                        'class'=>'form-control select',
-                                        'id' => 'panchayat',
-                                        'label' => array(
-                                            'text' => 'Gram Panchayat/Municipality <span class="text-danger">*</span>',
-                                            'class' => 'display-block'
-                                        ),
-                                        'div' => array('class' => 'form-group'),
-                                        'data-rule-mandatory' => 'true',
-                                        'value' => isset($survey_details['OoscHouseholdTempDetail']['ohd_panchayat_id']) ? $survey_details['OoscHouseholdTempDetail']['ohd_panchayat_id'] : 0,
-                                        'onchange' => !isset($survey_details['OoscHouseholdTempDetail']['ohd_panchayat_id']) ? 'get_villages_by_panchayat(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByPanchayat")).'\', this.value, \'village\', false, false, \'\', 0)' : '',
-                                    )
-                                );
-                                ?>
-                                
+                                <label class="display-block" for="district_name">District<span class="text-danger"> *</span></label>
+                                <input type="text" class="form-control" readonly="true" id="district_name" name="district_name" data-rule-mandatory="true" value="<?php echo isset($survey_details['OoscDistrict']['od_district_name']) && !empty($survey_details['OoscDistrict']['od_district_name']) ? $survey_details['OoscDistrict']['od_district_name'] : 'N/A';?>"/>
+                                <input type="hidden" class="form-control" id="district" name="district" value="<?php echo isset($survey_details['OoscHouseholdTempDetail']['ohd_district_id']) && !empty($survey_details['OoscHouseholdTempDetail']['ohd_district_id']) ? $survey_details['OoscHouseholdTempDetail']['ohd_district_id'] : '';?>"/>
                             </div>
                         </div>
 
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
+                                <label class="display-block" for="block_name">Block<span class="text-danger"> *</span></label>
+                                <input type="text" class="form-control" readonly="true" id="block_name" name="block_name" data-rule-mandatory="true" value="<?php echo isset($survey_details['OoscBlock']['ob_block_name']) && !empty($survey_details['OoscBlock']['ob_block_name']) ? $survey_details['OoscBlock']['ob_block_name'] : 'N/A';?>"/>
+                                <input type="hidden" class="form-control" id="block" name="block" value="<?php echo isset($survey_details['OoscHouseholdTempDetail']['ohd_block_id']) && !empty($survey_details['OoscHouseholdTempDetail']['ohd_block_id']) ? $survey_details['OoscHouseholdTempDetail']['ohd_block_id'] : '';?>"/>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="display-block" for="cluster_name">Cluster</label>
+                                <input type="text" class="form-control" readonly="true" id="cluster_name" name="cluster_name" data-rule-mandatory="true" value="<?php echo isset($survey_details['OoscCluster']['oc_cluster_name']) && !empty($survey_details['OoscCluster']['oc_cluster_name']) ? $survey_details['OoscCluster']['oc_cluster_name'] : 'N/A';?>"/>
+                                <input type="hidden" class="form-control" id="cluster" name="cluster" value="<?php echo isset($survey_details['OoscHouseholdTempDetail']['ohd_cluster_id']) && !empty($survey_details['OoscHouseholdTempDetail']['ohd_cluster_id']) ? $survey_details['OoscHouseholdTempDetail']['ohd_cluster_id'] : '';?>"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label class="display-block" for="panchayat_name">Panchayat</label>
+                                <input type="text" class="form-control" readonly="true" id="panchayat_name" name="panchayat_name" data-rule-mandatory="true" value="<?php echo isset($survey_details['OoscPanchayat']['op_panchayat_name']) && !empty($survey_details['OoscPanchayat']['op_panchayat_name']) ? $survey_details['OoscPanchayat']['op_panchayat_name'] : 'N/A';?>"/>
+                                <input type="hidden" class="form-control" id="panchayat" name="panchayat" value="<?php echo isset($survey_details['OoscHouseholdTempDetail']['ohd_panchayat_id']) && !empty($survey_details['OoscHouseholdTempDetail']['ohd_panchayat_id']) ? $survey_details['OoscHouseholdTempDetail']['ohd_panchayat_id'] : '';?>"/>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4 col-md-4 col-sm-12">
+                            <div class="form-group">
                                 <?php
                                 //BOC: Village
-                                $village_options = array(''=>'Select Village');
+                                $village_options = array(''=>'Select Village/Ward');
                                 if (isset($village_details) && is_array($village_details)) {
                                     foreach ($village_details as $village) {
-                                        if (isset($survey_details['OoscHouseholdTempDetail']['ohd_village_id'])) {
-                                            if ($village['OoscVillage']['ov_id'] == $survey_details['OoscHouseholdTempDetail']['ohd_village_id']) {
-                                                $village_options[$village['OoscVillage']['ov_id']] = $village['OoscVillage']['ov_village_name'];
-                                            }
-                                        } else {
-                                            $village_options[$village['OoscVillage']['ov_id']] = $village['OoscVillage']['ov_village_name'];
-                                        }
+                                        $village_options[$village['OoscVillage']['ov_id']] = $village['OoscVillage']['ov_village_name'];
                                     }
                                 }
                                 echo $this->Form->input('village', array(
@@ -234,7 +135,8 @@
                                         'div' => array('class' => 'form-group'),
                                         'data-rule-mandatory' => 'true',
                                         'value' => isset($survey_details['OoscHouseholdTempDetail']['ohd_village_id']) ? $survey_details['OoscHouseholdTempDetail']['ohd_village_id'] : '',
-                                        'onchange' => !isset($survey_details['OoscHouseholdTempDetail']['ohd_village_id']) ? 'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,false,\'\')' : '',
+                                        //'onchange' => !isset($survey_details['OoscHouseholdTempDetail']['ohd_village_id']) ? (isset($user_type_id) && in_array($user_type_id, array('7', '8')) ? 'get_habitations_on_basis_of_user(\''.$this->Html->url(array("controller" => "systems", "action" => "getTaggedHabitations")).'\', this.value, \'habitation\',false,false,\'\', '.$user_id.', '.$user_type_id.')' : 'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,false,\'\')') : '',
+                                        'onchange' => isset($user_type_id) && in_array($user_type_id, array('7', '8')) ? 'get_habitations_on_basis_of_user(\''.$this->Html->url(array("controller" => "systems", "action" => "getTaggedHabitations")).'\', this.value, \'habitation\',false,false,\'\', '.$user_id.', '.$user_type_id.')' : 'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,false,\'\')',
                                     )
                                 );
                                 //EOC: Village
@@ -275,22 +177,7 @@
                             </div>
                         </div>
                     </div>
-                    <?php //BOC: Added the school code to select while survey. By Akash On 26-Nov-2020?>
-                    <div class="row">
-                        <div class="col-lg-4 col-md-4 col-sm-12">
-                            <div class="form-group">
-                                <label class="display-block" for="school_code">U-DISE code of school<span class="text-danger"> *</span></label>
-                                <input type="text" class="form-control" id="school_code" name="school_code" data-rule-mandatory="true" value="<?php echo isset($school_code) && !empty($school_code) ? $school_code : '';?>"/>
-                            </div>
-                        </div>
-                        <div class="col-lg-8 col-md-8 col-sm-12">
-                            <div class="form-group">
-                                <label class="display-block" for="school_name">Name of School<span class="text-danger"> *</span></label>
-                                <input type="text" class="form-control" readonly="true" id="school_name" name="school_name" data-rule-mandatory="true" value="<?php echo isset($school_name) && !empty($school_name) ? $school_name : '';?>"/>
-                            </div>
-                        </div>
-                    </div>
-                    <?php //EOC: Added the school code to select while survey. By Akash On 26-Nov-2020?>
+                    
                 </div>
             </div>
         </div>
@@ -300,13 +187,13 @@
             <div class="default_layout">
                 <div class="default_step">					
                     <!--Household Details-->
-                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">3</span> Household Details <small class="display-block">Fill up the fields given below</small></h5>
+                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">2</span> Household Details <small class="display-block">Fill up the fields given below</small></h5>
                     <div class="row">
                         <div class="col-lg-2 col-md-2 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block" for="household_no">Household No.<span class="text-danger"> *</span></label>
+                                <label class="display-block" for="household_no">Household Code<span class="text-danger"> *</span></label>
                                 <!--household_no-->
-                                <input type="text" class="form-control semi_small_fields" name="main_household_code_1" data-rule-requiredMin1Max3="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_household_code'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_household_code']; } ?>"/>
+                                <input type="number" class="form-control semi_small_fields" name="main_household_code_1" data-rule-requiredMin3Max3="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_household_code'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_household_code']; } ?>"/>
                             </div>
                         </div>
 
@@ -320,14 +207,14 @@
                         
                         <div class="col-lg-2 col-md-2 col-sm-12">
                                 <div class="form-group">
-                                        <label class="display-block" for="household_mobile1_1">Household Mobile 1</label>
+                                        <label class="display-block" for="household_mobile1_1">Household Mobile</label>
                                         <input type="number" class="form-control" id="household_mobile1_1" name="household_mobile1_1" data-rule-notRequiredMobile="true" value="<?php echo isset($survey_details['OoscHouseholdTempDetail']['ohd_household_mobile1']) && !empty($survey_details['OoscHouseholdTempDetail']['ohd_household_mobile1']) ? $survey_details['OoscHouseholdTempDetail']['ohd_household_mobile1'] : '';?>"/>
                                 </div>
                         </div>
                         
                         <div class="col-lg-2 col-md-2 col-sm-12">
                                 <div class="form-group">
-                                        <label class="display-block" for="household_mobile2_1">Household Mobile 2</label>
+                                        <label class="display-block" for="household_mobile2_1">Alternate Mobile</label>
                                         <input type="number" class="form-control" id="household_mobile2_1" name="household_mobile2_1" data-rule-notRequiredMobile="true" value="<?php echo isset($survey_details['OoscHouseholdTempDetail']['ohd_household_mobile2']) && !empty($survey_details['OoscHouseholdTempDetail']['ohd_household_mobile2']) ? $survey_details['OoscHouseholdTempDetail']['ohd_household_mobile2'] : '';?>"/>
                                 </div>
                         </div>
@@ -462,18 +349,19 @@
             <div class="default_layout">
                 <div class="default_step">					
                     <!--Family Details-->
-                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">4</span> Family Details <small class="display-block">Fill up the fields given below</small></h5>
+                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">3</span> Family Details <small class="display-block">Fill up the fields given below</small></h5>
                     <div class="row">
                         <div class="table-responsive col-lg-12 col-md-12 col-sm-12">
                             <div class="form-group">
                                 <table id="household_table" class="table table-bordered table-responsive">
                                     <thead>
                                         <tr>
-                                            <th colspan="3" style="text-align:center">Number of family members <span class="text-danger">*</span></th>
+                                            <th colspan="4" style="text-align:center">Number of family members <span class="text-danger">*</span></th>
                                         </tr>
                                         <tr>
                                             <th>Male</th>
                                             <th>Female</th>
+                                            <th>Transgender</th>
                                             <th>Total</th>
                                         </tr>
                                     </thead>
@@ -484,6 +372,9 @@
                                             </td>
                                             <td>
                                                 <input type="text" class="form-control semi_small_fields" name="total_female_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_female_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_female_members']; } ?>"/>
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control semi_small_fields" name="total_transgender_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_transgender_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_transgender_members']; } ?>"/>
                                             </td>
                                             <td>
                                                 <input type="text" class="form-control semi_small_fields" readonly name="total_members_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_total_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_total_members']; } else { echo 0;} ?>"/>
@@ -501,47 +392,66 @@
                                 <table id="household_table" class="table table-bordered table-responsive">
                                     <thead>
                                         <tr>
-                                            <th colspan="5" style="text-align:center">Number of family members by age group</th>
+                                            <th colspan="7" style="text-align:center">Number of children by age group</th>
                                         </tr>
                                         <tr>
-                                            <th>0-2 years</th>
-                                            <th>3-5 years</th>
-                                            <th>6-13 years</th>
-                                            <th>14-18 years</th>
+                                            <th>Age: 3-5+</th>
+                                            <th>Age: 6-10+</th>
+                                            <th>Age: 11-13+</th>
+                                            <th>Age: 14-15+</th>
+                                            <th>Age: 16-17+</th>
+                                            <th>Age: 18-22+</th>
                                             <th>Total</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr id="clone">
                                             <td>
-                                                <input type="text" class="form-control semi_small_fields child_age" name="0_2_years_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_0_2_yr_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_0_2_yr_members']; } ?>"/>
-                                            </td>
-                                            <td>
                                                 <input type="text" class="form-control semi_small_fields child_age" name="3_5_years_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_3_5_yr_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_3_5_yr_members']; } ?>"/>
                                             </td>
                                             <td>
-                                                <input type="text" class="form-control semi_small_fields child_age" name="6_13_years_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_6_13_yr_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_6_13_yr_members']; } ?>"/>
+                                                <input type="text" class="form-control semi_small_fields child_age" name="6_10_years_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_6_10_yr_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_6_10_yr_members']; } ?>"/>
                                             </td>
                                             <td>
-                                                <input type="text" class="form-control semi_small_fields child_age" name="14_18_years_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_14_18_yr_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_14_18_yr_members']; } ?>"/>
+                                                <input type="text" class="form-control semi_small_fields child_age" name="11_13_years_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_11_13_yr_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_11_13_yr_members']; } ?>"/>
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control semi_small_fields child_age" name="14_15_years_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_14_15_yr_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_14_15_yr_members']; } ?>"/>
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control semi_small_fields child_age" name="16_17_years_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_16_17_yr_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_16_17_yr_members']; } ?>"/>
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control semi_small_fields child_age" name="18_plus_years_1" data-rule-digit="true" value="<?php if (isset($survey_details['OoscHouseholdTempDetail']['ohd_18_plus_yr_members'])) { echo $survey_details['OoscHouseholdTempDetail']['ohd_18_plus_yr_members']; } ?>"/>
                                             </td>
                                             <td>
                                                 <?php
                                                 //Calcualting total childrens.
-                                                $total_children = $zt = $tf = $st = $fe = 0;
-                                                if (isset($survey_details['OoscHouseholdTempDetail']['ohd_0_2_yr_members']) && (int)$survey_details['OoscHouseholdTempDetail']['ohd_0_2_yr_members'] > 0) {
-                                                    $zt = (int)$survey_details['OoscHouseholdTempDetail']['ohd_0_2_yr_members'];
-                                                }
+                                                $total_children = $tf = $st = $et = $ff = $ss = $ep = 0;
                                                 if (isset($survey_details['OoscHouseholdTempDetail']['ohd_3_5_yr_members']) && (int)$survey_details['OoscHouseholdTempDetail']['ohd_3_5_yr_members'] > 0) {
                                                     $tf = (int)$survey_details['OoscHouseholdTempDetail']['ohd_3_5_yr_members'];
                                                 }
-                                                if (isset($survey_details['OoscHouseholdTempDetail']['ohd_6_13_yr_members']) && (int)$survey_details['OoscHouseholdTempDetail']['ohd_6_13_yr_members'] > 0) {
-                                                    $st = (int)$survey_details['OoscHouseholdTempDetail']['ohd_6_13_yr_members'];
+                                                
+                                                if (isset($survey_details['OoscHouseholdTempDetail']['ohd_6_10_yr_members']) && (int)$survey_details['OoscHouseholdTempDetail']['ohd_6_10_yr_members'] > 0) {
+                                                    $st = (int)$survey_details['OoscHouseholdTempDetail']['ohd_6_10_yr_members'];
                                                 }
-                                                if (isset($survey_details['OoscHouseholdTempDetail']['ohd_14_18_yr_members']) && (int)$survey_details['OoscHouseholdTempDetail']['ohd_14_18_yr_members'] > 0) {
-                                                    $fe = (int)$survey_details['OoscHouseholdTempDetail']['ohd_14_18_yr_members'];
+
+                                                if (isset($survey_details['OoscHouseholdTempDetail']['ohd_11_13_yr_members']) && (int)$survey_details['OoscHouseholdTempDetail']['ohd_11_13_yr_members'] > 0) {
+                                                    $et = (int)$survey_details['OoscHouseholdTempDetail']['ohd_11_13_yr_members'];
                                                 }
-                                                $total_children = $zt + $tf + $st + $fe;
+
+                                                if (isset($survey_details['OoscHouseholdTempDetail']['ohd_14_15_yr_members']) && (int)$survey_details['OoscHouseholdTempDetail']['ohd_14_15_yr_members'] > 0) {
+                                                    $ff = (int)$survey_details['OoscHouseholdTempDetail']['ohd_14_15_yr_members'];
+                                                }
+
+                                                if (isset($survey_details['OoscHouseholdTempDetail']['ohd_16_17_yr_members']) && (int)$survey_details['OoscHouseholdTempDetail']['ohd_16_17_yr_members'] > 0) {
+                                                    $ss = (int)$survey_details['OoscHouseholdTempDetail']['ohd_16_17_yr_members'];
+                                                }                                                
+
+                                                if (isset($survey_details['OoscHouseholdTempDetail']['ohd_18_plus_yr_members']) && (int)$survey_details['OoscHouseholdTempDetail']['ohd_18_plus_yr_members'] > 0) {
+                                                    $ep = (int)$survey_details['OoscHouseholdTempDetail']['ohd_18_plus_yr_members'];
+                                                }
+                                                $total_children = $tf + $st + $et + $ff + $ss + $ep;
                                                 ?>
                                                 <input disabled="true" type="text" class="form-control" id="family_total_by_age" name="family_total_by_age" value="<?php echo $total_children;?>" data-rule-digit="true" />
                                             </td>
@@ -588,7 +498,7 @@
         <div class="panel-body">
             <div class="default_layout">
                 <div class="default_step parent-migration-category-block">
-                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">5</span> Migration Details <small class="display-block">Fill up the fields given below</small></h5>
+                    <h5 class="panel-title mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">4</span> Migration Details <small class="display-block">Fill up the fields given below</small></h5>
                     <div class="row">
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
@@ -834,7 +744,7 @@
                 if(count($survey_details) > 0)  {
                 ?>
                         <!--OOSC Details-->
-                        <h5 class="panel-title mt-20 mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">6</span>OOSC Details <small class="display-block">Age group of 3-18 Years</small></h5>
+                        <h5 class="panel-title mt-20 mb-20 form-wizard-title text-semibold"><span class="form-wizard-count">5</span>OOSC Details <small class="display-block">Age group of 3-18 Years</small></h5>
                         <div class="row">
                             <div class="table-responsive col-lg-12 col-md-12 col-sm-12">
                                 <div class="form-group">
@@ -842,15 +752,15 @@
                                             <thead>
                                                 <tr>
                                                     <th rowspan="2" class="text-center">Household Code<span class="text-danger">*</span></th>
-                                                    <th rowspan="2" class="text-center">S.No. of OOSC<span class="text-danger">*</span></th>
+                                                    <th rowspan="2" class="text-center">S.No. of Child<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Child Name<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Father's Name<span class="text-danger">*</span></th>
-                                                    <th rowspan="2" class="text-center">Mother's Name<span class="text-danger">*</span></th>
+                                                    <th rowspan="2" class="text-center">Mother's Name</th>
                                                     <th rowspan="2" class="text-center">Status of Aadhaar<span class="text-danger">*</span></th>
-                                                    <th rowspan="2" class="text-center">Aadhar Number<span class="text-danger">*</span></th>
+                                                    <!--<th rowspan="2" class="text-center">Aadhar Number<span class="text-danger">*</span></th>-->
                                                     <th rowspan="2" class="text-center">Date of Birth<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Source of Verification of Date of Birth<span class="text-danger">*</span></th>
-                                                    <th rowspan="2" class="text-center">Age in completed years (As on 31/03/2021)<span class="text-danger">*</span></th>
+                                                    <th rowspan="2" class="text-center">Age in completed years (As on 31/03/<?php if(isset($survey_year)){ echo $survey_year; }else{ echo "2021"; }?>)<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Gender<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Marital Status<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Does the child have a disability certificate?/ UDID card<span class="text-danger">*</span></th>
@@ -863,15 +773,17 @@
                                                     <!--Code Uncommented by Arihant Jain as needed in OOSC Gujarat - on 23-Dec-2020-->
                                                     <th rowspan="2" class="text-center">Currently Enrolled in Class<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Currently Enrolled in Institute<span class="text-danger">*</span></th>
-                                                    <th rowspan="2" class="text-center">Is commuting outside ?<span class="text-danger">*</span></th>
+                                                    <th rowspan="2" class="text-center">Does the child travel outside the village/locality to school?<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Mode of transport to commute<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Distance of the school from the village/city (in km)<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Dropout Class<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Whether child is dropout or not attending school due to impact of COVID-19<span class="text-danger">*</span></th>
+                                                    <th rowspan="2" class="text-center">Reason if child is dropout or not attending school due to impact of COVID-19<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Child Status<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">First Reason for not being in School<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Second Reason for not being in School<span class="text-danger">*</span></th>
                                                     <th rowspan="2" class="text-center">Strategy for Mainstreaming of OoSC<span class="text-danger">*</span></th>
+                                                    <th rowspan="2" class="text-center">Duration for Special Training Program<span class="text-danger">*</span></th>
                                                 </tr>
                                                 <tr>
                                                     <th class="text-center">Seeing<span class="text-danger">*</span></th>
@@ -912,7 +824,7 @@
                                                                     <input type="text" class="form-control" name="father_name_<?php echo $counter; ?>" data-rule-requiredMin2Max255="true" value="<?php echo $children_detail['OoscChildrenTempDetail']['ocd_father_name']; ?>" style="width:200px;" />
                                                                 </td>
                                                                 <td>
-                                                                    <input type="text" class="form-control" name="mother_name_<?php echo $counter; ?>" data-rule-requiredMin2Max255="true" value="<?php echo $children_detail['OoscChildrenTempDetail']['ocd_mother_name']; ?>" style="width:200px;" />
+                                                                    <input type="text" class="form-control" name="mother_name_<?php echo $counter; ?>" data-rule-requiredMin2Max255="true" value="<?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_mother_name']) && $children_detail['OoscChildrenTempDetail']['ocd_mother_name'] != ''){ echo $children_detail['OoscChildrenTempDetail']['ocd_mother_name']; }else{ echo "N/A"; }; ?>" style="width:200px;" />
                                                                 </td>
                                                                 <td>
                                                                     <select class="form-control select_tabular" onchange="aadhar_dependency(this)" name="aadhar_status_<?php echo $counter; ?>"  data-rule-mandatory="true">
@@ -930,15 +842,15 @@
                                                                         ?>
                                                                     </select>
                                                                 </td>
-                                                                <td>
+<!--                                                                <td>
                                                                     <?php
-                                                                    $aadhar_number_disable = 'disabled';
-                                                                    if (isset($children_detail['OoscChildrenTempDetail']['ocd_aadhaar_status']) && $children_detail['OoscChildrenTempDetail']['ocd_aadhaar_status'] == '159') {
-                                                                        $aadhar_number_disable = '';
-                                                                    }
+                                                                    //$aadhar_number_disable = 'disabled';
+                                                                    //if (isset($children_detail['OoscChildrenTempDetail']['ocd_aadhaar_status']) && $children_detail['OoscChildrenTempDetail']['ocd_aadhaar_status'] == '159') {
+                                                                    //    $aadhar_number_disable = '';
+                                                                    //}
                                                                     ?>
                                                                     <input type="text" class="form-control" name="aadhar_number_<?php echo $counter; ?>" value="<?php echo $children_detail['OoscChildrenTempDetail']['ocd_aadhaar_number']; ?>" style="width:200px;" data-rule-aadharNumber="true" <?php echo $aadhar_number_disable; ?>/>
-                                                                </td>
+                                                                </td>-->
                                                                 <td>
                                                                     <input type="text" class="form-control pickadate-accessibility" name="dob_<?php echo $counter; ?>" data-rule-mandatory="true" value="<?php echo date("d-M-Y", strtotime($children_detail['OoscChildrenTempDetail']['ocd_dob'])); ?>" style="width:200px; cursor: pointer;" />
                                                                 </td>
@@ -966,6 +878,7 @@
                                                                         <option value="">Select</option>
                                                                         <option value="1" <?php if (isset($children_detail['OoscChildrenTempDetail']['ocd_gender']) && $children_detail['OoscChildrenTempDetail']['ocd_gender'] == '1') echo 'selected'; ?>>Male</option>
                                                                         <option value="2" <?php if (isset($children_detail['OoscChildrenTempDetail']['ocd_gender']) && $children_detail['OoscChildrenTempDetail']['ocd_gender'] == '2') echo 'selected'; ?>>Female</option>
+                                                                        <option value="3" <?php if (isset($children_detail['OoscChildrenTempDetail']['ocd_gender']) && $children_detail['OoscChildrenTempDetail']['ocd_gender'] == '3') echo 'selected'; ?>>Transgender</option>
                                                                     </select>
                                                                 </td>
                                                                 <td>
@@ -1320,15 +1233,31 @@
                                                                     </select>
                                                                 </td>
                                                                 <td>
-                                                                    <select class="form-control select_tabular" name="is_child_dropout_covid_reason_<?php echo $counter; ?>" data-rule-mandatory="true" <?php echo $disabled; ?>>
+                                                                    <select class="form-control select_tabular" name="covid_status_<?php echo $counter; ?>" data-rule-mandatory="true" <?php echo $disabled; ?>>
                                                                         <option value="">Select</option>
                                                                         <?php
                                                                         if (isset($cc_covid_status) && !empty($cc_covid_status)) {
                                                                             foreach ($cc_covid_status as $covid_status) {
-                                                                                if (isset($children_detail['OoscChildrenTempDetail']['ocd_covid_reason']) && $children_detail['OoscChildrenTempDetail']['ocd_covid_reason'] == $covid_status['OoscDropdownContent']['odrc_id']) {
+                                                                                if (isset($children_detail['OoscChildrenTempDetail']['ocd_covid_status']) && $children_detail['OoscChildrenTempDetail']['ocd_covid_status'] == $covid_status['OoscDropdownContent']['odrc_id']) {
                                                                                     echo '<option selected value="'.$covid_status['OoscDropdownContent']['odrc_id'].'">'.$covid_status['OoscDropdownValue']['odv_value'].'</option>';
                                                                                 } else {
                                                                                     echo '<option value="'.$covid_status['OoscDropdownContent']['odrc_id'].'">'.$covid_status['OoscDropdownValue']['odv_value'].'</option>';
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        ?>
+                                                                    </select>
+                                                                </td>
+                                                                <td>
+                                                                    <select class="form-control select_tabular" name="covid_impact_reason_<?php echo $counter;?>" data-rule-mandatory="true" <?php echo $covid_status_dependent_disable; ?>>
+                                                                        <option value="">Select</option>
+                                                                        <?php
+                                                                        if (isset($cc_covid_impact_reason) && !empty($cc_covid_impact_reason)) {
+                                                                            foreach ($cc_covid_impact_reason as $covid_impact_reason) {
+                                                                                if (isset($children_detail['OoscChildrenTempDetail']['ocd_covid_impact_reason']) && $children_detail['OoscChildrenTempDetail']['ocd_covid_impact_reason'] == $covid_impact_reason['OoscDropdownContent']['odrc_id']) {
+                                                                                    echo '<option selected value="'.$covid_impact_reason['OoscDropdownContent']['odrc_id'].'">'.$covid_impact_reason['OoscDropdownValue']['odv_value'].'</option>';
+                                                                                } else {
+                                                                                    echo '<option value="'.$covid_impact_reason['OoscDropdownContent']['odrc_id'].'">'.$covid_impact_reason['OoscDropdownValue']['odv_value'].'</option>';
                                                                                 }
                                                                             }
                                                                         }
@@ -1406,6 +1335,23 @@
                                                                     </select>
                                                                 </td>
                                                                 
+                                                                <td>
+                                                                    <select class="form-control select_tabular" id="plan_enrolment_duration_<?php echo $counter;?>" name="plan_enrolment_duration_<?php echo $counter;?>" data-rule-mandatory="true">
+                                                                            <option value="">Select Duration</option>
+                                                                            <?php
+                                                                            if (isset($pi_enrol_plan_duration) && !empty($pi_enrol_plan_duration)) {
+                                                                                    foreach ($pi_enrol_plan_duration as $enrol_plan_duration) {
+                                                                                            if (isset($children_detail['OoscChildrenTempDetail']['ocd_enrol_plan_duration']) && $children_detail['OoscChildrenTempDetail']['ocd_enrol_plan_duration'] == $enrol_plan_duration['OoscDropdownContent']['odrc_id']) {
+                                                                                                    echo '<option selected value="' . $enrol_plan_duration['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan_duration['OoscDropdownValue']['odv_value'] . '</option>';
+                                                                                            } else {
+                                                                                                    echo '<option value="' . $enrol_plan_duration['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan_duration['OoscDropdownValue']['odv_value'] . '</option>';
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                            ?>
+                                                                    </select>
+                                                                </td>
+                                                                
                                                             </tr>
                                                             <?php
                                                             $counter++;
@@ -1441,12 +1387,12 @@
                                                                     ?>
                                                                 </select>
                                                             </td>
-                                                            <td>
+<!--                                                            <td>
                                                                 <?php
-                                                                $aadhar_number_disable = 'disabled';
+                                                                //$aadhar_number_disable = 'disabled';
                                                                 ?>
                                                                 <input type="text" class="form-control" name="aadhar_number_<?php echo $counter; ?>" value="" style="width:200px;" data-rule-aadharNumber="true" <?php echo $aadhar_number_disable; ?>/>
-                                                            </td>
+                                                            </td>-->
                                                             <td>
                                                                 <input type="text" class="form-control pickadate-accessibility" name="dob_<?php echo $counter; ?>" data-rule-mandatory="true" value="" style="width:200px;" />
                                                             </td>
@@ -1470,6 +1416,7 @@
                                                                     <option value="">Select</option>
                                                                     <option value="1">Male</option>
                                                                     <option value="2">Female</option>
+                                                                    <option value="3">Transgender</option>
                                                                 </select>
                                                             </td>
                                                             <td>
@@ -1729,12 +1676,24 @@
                                                                 </select>
                                                             </td>
                                                             <td>
-                                                                <select class="form-control select_tabular" name="is_child_dropout_covid_reason_<?php echo $counter; ?>" data-rule-mandatory="true" <?php echo $disabled; ?>>
+                                                                <select class="form-control select_tabular" name="covid_status_<?php echo $counter; ?>" data-rule-mandatory="true" <?php echo $disabled; ?>>
                                                                     <option value="">Select</option>
                                                                     <?php
                                                                     if (isset($cc_covid_status) && !empty($cc_covid_status)) {
                                                                         foreach ($cc_covid_status as $covid_status) {
                                                                             echo '<option value="'.$covid_status['OoscDropdownContent']['odrc_id'].'">'.$covid_status['OoscDropdownValue']['odv_value'].'</option>';
+                                                                        }
+                                                                    }
+                                                                    ?>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <select class="form-control select_tabular" name="covid_impact_reason_<?php echo $counter;?>" data-rule-mandatory="true" disabled>
+                                                                    <option value="">Select</option>
+                                                                    <?php
+                                                                    if (isset($cc_covid_impact_reason) && !empty($cc_covid_impact_reason)) {
+                                                                        foreach ($cc_covid_impact_reason as $covid_impact_reason) {
+                                                                            echo '<option value="'.$covid_impact_reason['OoscDropdownContent']['odrc_id'].'">'.$covid_impact_reason['OoscDropdownValue']['odv_value'].'</option>';
                                                                         }
                                                                     }
                                                                     ?>
@@ -1786,6 +1745,18 @@
                                                                         ?>
                                                                 </select>
                                                             </td>
+                                                            <td>
+                                                                <select class="form-control select_tabular" id="plan_enrolment_duration_<?php echo $counter;?>" name="plan_enrolment_duration_<?php echo $counter;?>" data-rule-mandatory="true">
+                                                                        <option value="">Select Duration</option>
+                                                                        <?php
+                                                                        if (isset($pi_enrol_plan_duration) && !empty($pi_enrol_plan_duration)) {
+                                                                                foreach ($pi_enrol_plan_duration as $enrol_plan_duration) {
+                                                                                        echo '<option value="' . $enrol_plan_duration['OoscDropdownContent']['odrc_id'] . '">' . $enrol_plan_duration['OoscDropdownValue']['odv_value'] . '</option>';       
+                                                                                }
+                                                                        }
+                                                                        ?>
+                                                                </select>
+                                                            </td>
                                                         </tr>
                                                         <?php
                                                         $counter++;
@@ -1797,6 +1768,8 @@
                                 </div>
                             </div>
                         </div>
+                        <!--added a note to let the user know that the OOSC survey should also be completed before approving/disapproving the survey. By Saurav Choudhary on 28-Dec-2021-->
+                        <br><small class="display-block"><i class="icon-info22 position-left"></i> Before approving/disapproving the survey, kindly ensure that the survey of associated OOSC (if any) is also completed </small>
                         <?php //BOC: Added the HTML to capture the reason of disapproval. It will be intially disabled and hidden. It will activate if user click on the "Disapprove" button.
                         //Made changes by Arihant Jain on 04-Dec-2020 to select reason from the predefined dropdown. In case of other selected, ask reason for the same
                         ?>

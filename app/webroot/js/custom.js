@@ -121,7 +121,8 @@ function ajaxResponseCall() {
 }
 
 $(document).ready(function () {
-    $("#scheduleExport").hide();
+    //$("#scheduleExport").hide();
+    $("#pdfExport").hide();
 });
 //Function to switch Export Modal Class
 function switch_export_modal_class(id) {
@@ -142,6 +143,25 @@ function switch_export_modal_class(id) {
     }
 }
 
+//function to switch export modal class b/w export to excel and export to pdf on reported child listing page
+function reported_child_switch_export_modal_class(id){
+    if (id == 'excelExportBtn') {
+        $("#excelExportBtn").removeClass('bg-scale-1');
+        $("#excelExportBtn").addClass('bg-primary');
+        $("#pdfExportBtn").removeClass('bg-primary');
+        $("#pdfExportBtn").addClass('bg-scale-1');
+        $("#pdfExport").hide();
+        $("#excelExport").show();
+    } else if (id == 'pdfExportBtn') {
+        $("#pdfExportBtn").addClass('bg-primary');
+        $("#pdfExportBtn").removeClass('bg-scale-1');
+        $("#excelExportBtn").addClass('bg-scale-1');
+        $("#excelExportBtn").removeClass('bg-primary');
+        $("#pdfExport").show();
+        $("#excelExport").hide();
+    }
+}
+
 //Function to get blocks
 function get_blocks(url, district, block_id, selectall, alloption, cluster_id, check_status) {
     if (url != '' && district != '' && block_id != '') {
@@ -153,7 +173,7 @@ function get_blocks(url, district, block_id, selectall, alloption, cluster_id, c
             }
         }
         $("#" + block_id).select({
-            placeholder: "Blocks are loading..."
+            placeholder: "Zones are loading..."
         });
         
         if (check_status != '0') {
@@ -177,7 +197,7 @@ function get_blocks(url, district, block_id, selectall, alloption, cluster_id, c
                         if (alloption) {
                             data.block = '<option value="0" selected>All</option>' + data.block;
                         } else {
-                            data.block = '<option value="" selected>Select Block</option>' + data.block;
+                            data.block = '<option value="" selected>Select Zone</option>' + data.block;
                         }
                         $("#" + block_id).html(data.block);
                         $("#" + block_id + "-error").html('').hide();
@@ -185,29 +205,29 @@ function get_blocks(url, district, block_id, selectall, alloption, cluster_id, c
                         if (selectall) {
                             $("#" + block_id).html('<option value="0" selected>All</option>');
                         } else {
-                            $("#" + block_id).html('<option value="" selected>Select Block</option>');
-                            $("#" + block_id + "-error").html('No Block available for selected District.').show();
+                            $("#" + block_id).html('<option value="" selected>Select Zone</option>');
+                            $("#" + block_id + "-error").html('No Zone available for selected District.').show();
                         }
                     }
                 } else {
                     if (selectall) {
                         $("#" + block_id).html('<option value="0" selected>All</option>');
                     } else {
-                        $("#" + block_id).html('<option value="" selected>Select Block</option>');
-                        $("#" + block_id + "-error").html('No Block available for selected District.').show();
+                        $("#" + block_id).html('<option value="" selected>Select Zone</option>');
+                        $("#" + block_id + "-error").html('No Zone available for selected District.').show();
                     }
 
                 }
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 $("#" + block_id).select({
-                    placeholder: "Select Block"
+                    placeholder: "Select Zone"
                 });
                 $("#" + block_id + "-error").html("Some error occurred. Please try after some time.").show();
             }
         });
     } else {
-        $("#" + block_id).html('<option value="" selected>Select Block</option>');
+        $("#" + block_id).html('<option value="" selected>Select Zone</option>');
     }
 }
 
@@ -221,7 +241,7 @@ function get_blocks(url, district, block_id, selectall, alloption, cluster_id, c
  *  3. assembly_id - html element id of assembly
  *  4. selectall - To show the default value in the village dropdown.
  *  5. alloption - To show "All" or "Select Panchayat" in the dropdown.
- *  6. block_id - html element id of block
+ *  6. block_id - html element id of zone
  *  7. check_status - 0/1 (To fetch the panchayat which are active)
  * RETURN VALUES:
  *   N/A
@@ -242,7 +262,7 @@ function get_assembly(url, district, assembly_id, selectall, alloption, block_id
             if (selectall) {
                 $("#" + block_id).html('<option value="0" selected>All</option>');
             } else {
-                $("#" + block_id).html('<option value="0" selected>Select Block</option>');
+                $("#" + block_id).html('<option value="0" selected>Select Zone</option>');
             }
         }
         $("#" + assembly_id).select({
@@ -308,18 +328,86 @@ function get_assembly(url, district, assembly_id, selectall, alloption, block_id
  * PM ID: 119823
  */
 
+function get_cdblock(url, district, cdblock_id, selectall, alloption, block_id, check_status) {
+    if (url != '' && district != '' && cdblock_id != '') {
+        if (block_id != '') {
+            if (selectall) {
+                $("#" + block_id).html('<option value="0" selected>All</option>');
+            } else {
+                $("#" + block_id).html('<option value="0" selected>Select Zone</option>');
+            }
+        }
+        $("#" + cdblock_id).select({
+            placeholder: "CDBlocks are loading..."
+        });
+        
+        if (check_status != '0') {
+            check_status = 1;
+        }
+        //Show loader and its overlay
+        $(".loader-overlay").show();
+        $(".loader").show();
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: 'district=' + district + '&check_status=' + check_status,
+            complete: function () {
+                $(".loader-overlay").hide();
+                $(".loader").hide();
+            },
+            success: function (data) {
+                if ($.trim(data) != 'failure') {
+                    data = $.parseJSON(data);
+                    if (data.cdblock != '') {
+                        if (alloption) {
+                            data.cdblock = '<option value="0" selected>All</option>' + data.cdblock;
+                        } else {
+                            data.cdblock = '<option value="" selected>Select CDBlock</option>' + data.cdblock;
+                        }
+                        $("#" + cdblock_id).html(data.cdblock);
+                        $("#" + cdblock_id + "-error").html('').hide();
+                    } else {
+                        if (selectall) {
+                            $("#" + cdblock_id).html('<option value="0" selected>All</option>');
+                        } else {
+                            $("#" + cdblock_id).html('<option value="" selected>Select CDBlock</option>');
+                            $("#" + cdblock_id + "-error").html('No CDBlock available for selected District.').show();
+                        }
+                    }
+                } else {
+                    if (selectall) {
+                        $("#" + cdblock_id).html('<option value="0" selected>All</option>');
+                    } else {
+                        $("#" + cdblock_id).html('<option value="" selected>Select CDBlock</option>');
+                        $("#" + cdblock_id + "-error").html('No CDBlock available for selected District.').show();
+                    }
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                $("#" + cdblock_id).select({
+                    placeholder: "Select CDBlock"
+                });
+                $("#" + cdblock_id + "-error").html("Some error occurred. Please try after some time.").show();
+            }
+        });
+    } else {
+        $("#" + cdblock_id).html('<option value="" selected>Select CDBlock</option>');
+    }
+}
+
+
 ///////////////////////////////////////////////////////////////////////////
 /* Start:
  * Function Name: get_blocks_by_assembly
- * PURPOSE: Function to get blocks by Assembly. It will help to populate the dropdown value of block on changing the assembly by AJAX.
+ * PURPOSE: Function to get zones by Assembly. It will help to populate the dropdown value of zone on changing the assembly by AJAX.
  * PARAMETERS:
  *  1. url - Ajax URL to fetch the panachayat
  *  2. assembly - id of the select assembly
- *  3. block_id - html element id of block
+ *  3. block_id - html element id of zone
  *  4. selectall - To show the default value in the cluster dropdown.
- *  5. alloption - To show "All" or "Select Block" in the dropdown.
- *  6. cluster_id - html element id of block
- *  7. check_status - 0/1 (To fetch the block which are active)
+ *  5. alloption - To show "All" or "Select Zone" in the dropdown.
+ *  6. cluster_id - html element id of zone
+ *  7. check_status - 0/1 (To fetch the zone which are active)
  * RETURN VALUES:
  *   N/A
  * CALLED FROM:
@@ -343,7 +431,7 @@ function get_blocks_by_assembly(url, assembly, block_id, selectall, alloption, c
             }
         }
         $("#" + block_id).select({
-            placeholder: "Blocks are loading..."
+            placeholder: "Zones are loading..."
         });
         if (check_status != '0') {
             check_status = 1;
@@ -366,7 +454,7 @@ function get_blocks_by_assembly(url, assembly, block_id, selectall, alloption, c
                         if (alloption) {
                             data.block = '<option value="0" selected>All</option>' + data.block;
                         } else {
-                            data.block = '<option value="" selected>Select Block</option>' + data.block;
+                            data.block = '<option value="" selected>Select Zone</option>' + data.block;
                         }
                         $("#" + block_id).html(data.block);
                         $("#" + block_id + "-error").html('').hide();
@@ -374,28 +462,28 @@ function get_blocks_by_assembly(url, assembly, block_id, selectall, alloption, c
                         if (selectall) {
                             $("#" + block_id).html('<option value="0" selected>All</option>');
                         } else {
-                            $("#" + block_id).html('<option value="" selected>Select Block</option>');
-                            $("#" + block_id + "-error").html('No Block available for selected Assembly.').show();
+                            $("#" + block_id).html('<option value="" selected>Select Zone</option>');
+                            $("#" + block_id + "-error").html('No Zone available for selected Assembly.').show();
                         }
                     }
                 } else {
                     if (selectall) {
                         $("#" + block_id).html('<option value="0" selected>All</option>');
                     } else {
-                        $("#" + block_id).html('<option value="" selected>Select Block</option>');
-                        $("#" + block_id + "-error").html('No Block available for selected Assembly.').show();
+                        $("#" + block_id).html('<option value="" selected>Select Zone</option>');
+                        $("#" + block_id + "-error").html('No Zone available for selected Assembly.').show();
                     }
                 }
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 $("#" + block_id).select({
-                    placeholder: "Select Block"
+                    placeholder: "Select Zone"
                 });
                 $("#" + block_id + "-error").html("Some error occurred. Please try after some time.").show();
             }
         });
     } else {
-        $("#" + block_id).html('<option value="" selected>Select Block</option>');
+        $("#" + block_id).html('<option value="" selected>Select Zone</option>');
     }
 }
 /* End:
@@ -410,7 +498,7 @@ function get_clusters(url, block, cluster_id, selectall, alloption, village_id, 
             if (selectall) {
                 $("#" + village_id).html('<option value="0" selected>All</option>');
             } else {
-                $("#" + village_id).html('<option value="0" selected>Select Village</option>');
+                $("#" + village_id).html('<option value="0" selected>Select Village/Ward</option>');
             }
         }
         $("#" + cluster_id).select({
@@ -447,7 +535,7 @@ function get_clusters(url, block, cluster_id, selectall, alloption, village_id, 
                             $("#" + cluster_id).html('<option value="0" selected>All</option>');
                         } else {
                             $("#" + cluster_id).html('<option value="" selected>Select Cluster</option>');
-                            $("#" + cluster_id + "-error").html('No Cluster available for selected Block.').show();
+                            $("#" + cluster_id + "-error").html('No Cluster available for selected Zone.').show();
                         }
                     }
                 } else {
@@ -455,7 +543,7 @@ function get_clusters(url, block, cluster_id, selectall, alloption, village_id, 
                         $("#" + cluster_id).html('<option value="0" selected>All</option>');
                     } else {
                         $("#" + cluster_id).html('<option value="" selected>Select Cluster</option>');
-                        $("#" + cluster_id + "-error").html('No Cluster available for selected Block.').show();
+                        $("#" + cluster_id + "-error").html('No Cluster available for selected Zone.').show();
                     }
 
                 }
@@ -479,11 +567,11 @@ function get_panchayats(url, block, panchayat_id, selectall, alloption, village_
             if (selectall) {
                 $("#" + village_id).html('<option value="0" selected>All</option>');
             } else {
-                $("#" + village_id).html('<option value="0" selected>Select Village</option>');
+                $("#" + village_id).html('<option value="0" selected>Select Village/Ward</option>');
             }
         }
         $("#" + panchayat_id).select({
-            placeholder: "Panchayats are loading..."
+            placeholder: "Panchayats/Municipals are loading..."
         });
         
         if (check_status != '0') {
@@ -507,7 +595,7 @@ function get_panchayats(url, block, panchayat_id, selectall, alloption, village_
                         if (alloption) {
                             data.panchayat = '<option value="0" selected>All</option>' + data.panchayat;
                         } else {
-                            data.panchayat = '<option value="" selected>Select Panchayat</option>' + data.panchayat;
+                            data.panchayat = '<option value="" selected>Select Panchayat/Municipal</option>' + data.panchayat;
                         }
                         $("#" + panchayat_id).html(data.panchayat);
                         $("#" + panchayat_id + "-error").html('').hide();
@@ -515,29 +603,29 @@ function get_panchayats(url, block, panchayat_id, selectall, alloption, village_
                         if (selectall) {
                             $("#" + panchayat_id).html('<option value="0" selected>All</option>');
                         } else {
-                            $("#" + panchayat_id).html('<option value="" selected>Select Panchayat</option>');
-                            $("#" + panchayat_id + "-error").html('No Panchayat available for selected Block.').show();
+                            $("#" + panchayat_id).html('<option value="" selected>Select Panchayat/Municipal</option>');
+                            $("#" + panchayat_id + "-error").html('No Panchayat/Municipal available for selected Zone.').show();
                         }
                     }
                 } else {
                     if (selectall) {
                         $("#" + panchayat_id).html('<option value="0" selected>All</option>');
                     } else {
-                        $("#" + panchayat_id).html('<option value="" selected>Select Panchayat</option>');
-                        $("#" + panchayat_id + "-error").html('No Panchayat available for selected Block.').show();
+                        $("#" + panchayat_id).html('<option value="" selected>Select Panchayat/Municipal</option>');
+                        $("#" + panchayat_id + "-error").html('No Panchayat/Municipal available for selected Zone.').show();
                     }
 
                 }
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 $("#" + panchayat_id).select({
-                    placeholder: "Select Panchayat"
+                    placeholder: "Select Panchayat/Municipal"
                 });
                 $("#" + panchayat_id + "-error").html("Some error occurred. Please try after some time.").show();
             }
         });
     } else {
-        $("#" + panchayat_id).html('<option value="" selected>Select Panchayat</option>');
+        $("#" + panchayat_id).html('<option value="" selected>Select Panchayat/Municipal</option>');
     }
 }
 
@@ -572,11 +660,11 @@ function get_panchayats_by_cluster(url, cluster, panchayat_id, selectall, allopt
             if (selectall) {
                 $("#" + village_id).html('<option value="0" selected>All</option>');
             } else {
-                $("#" + village_id).html('<option value="0" selected>Select Village</option>');
+                $("#" + village_id).html('<option value="0" selected>Select Village/Ward</option>');
             }
         }
         $("#" + panchayat_id).select({
-            placeholder: "Panchayats are loading..."
+            placeholder: "Panchayats/Municipals are loading..."
         });
         if (check_status != '0') {
             check_status = 1;
@@ -599,7 +687,7 @@ function get_panchayats_by_cluster(url, cluster, panchayat_id, selectall, allopt
                         if (alloption) {
                             data.panchayat = '<option value="0" selected>All</option>' + data.panchayat;
                         } else {
-                            data.panchayat = '<option value="" selected>Select Panchayat</option>' + data.panchayat;
+                            data.panchayat = '<option value="" selected>Select Panchayat/Municipal</option>' + data.panchayat;
                         }
                         $("#" + panchayat_id).html(data.panchayat);
                         $("#" + panchayat_id + "-error").html('').hide();
@@ -607,28 +695,28 @@ function get_panchayats_by_cluster(url, cluster, panchayat_id, selectall, allopt
                         if (selectall) {
                             $("#" + panchayat_id).html('<option value="0" selected>All</option>');
                         } else {
-                            $("#" + panchayat_id).html('<option value="" selected>Select Panchayat</option>');
-                            $("#" + panchayat_id + "-error").html('No Panchayat available for selected Cluster.').show();
+                            $("#" + panchayat_id).html('<option value="" selected>Select Panchayat/Municipal</option>');
+                            $("#" + panchayat_id + "-error").html('No Panchayat/Municipal available for selected Cluster.').show();
                         }
                     }
                 } else {
                     if (selectall) {
                         $("#" + panchayat_id).html('<option value="0" selected>All</option>');
                     } else {
-                        $("#" + panchayat_id).html('<option value="" selected>Select Panchayat</option>');
-                        $("#" + panchayat_id + "-error").html('No Panchayat available for selected Cluster.').show();
+                        $("#" + panchayat_id).html('<option value="" selected>Select Panchayat/Municipal</option>');
+                        $("#" + panchayat_id + "-error").html('No Panchayat/Municipal available for selected Cluster.').show();
                     }
                 }
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 $("#" + panchayat_id).select({
-                    placeholder: "Select Panchayat"
+                    placeholder: "Select Panchayat/Municipal"
                 });
                 $("#" + panchayat_id + "-error").html("Some error occurred. Please try after some time.").show();
             }
         });
     } else {
-        $("#" + panchayat_id).html('<option value="" selected>Select Panchayat</option>');
+        $("#" + panchayat_id).html('<option value="" selected>Select Panchayat/Municipal</option>');
     }
 }
 /* End:
@@ -646,7 +734,7 @@ function get_villages(url, cluster, village_id, selectall, alloption, habitation
             }
         }
         $("#" + village_id).select({
-            placeholder: "Villages are loading..."
+            placeholder: "Villages/Wards are loading..."
         });
         
         if (check_status != '0') {
@@ -670,7 +758,7 @@ function get_villages(url, cluster, village_id, selectall, alloption, habitation
                         if (alloption) {
                             data.village = '<option value="0" selected>All</option>' + data.village;
                         } else {
-                            data.village = '<option value="" selected>Select Village</option>' + data.village;
+                            data.village = '<option value="" selected>Select Village/Ward</option>' + data.village;
                         }
                         $("#" + village_id).html(data.village);
                         $("#" + village_id + "-error").html('').hide();
@@ -678,29 +766,29 @@ function get_villages(url, cluster, village_id, selectall, alloption, habitation
                         if (selectall) {
                             $("#" + village_id).html('<option value="0" selected>All</option>');
                         } else {
-                            $("#" + village_id).html('<option value="" selected>Select Village</option>');
-                            $("#" + village_id + "-error").html('No Village available for selected Cluster.').show();
+                            $("#" + village_id).html('<option value="" selected>Select Village/Ward</option>');
+                            $("#" + village_id + "-error").html('No Village/Ward available for selected Cluster.').show();
                         }
                     }
                 } else {
                     if (selectall) {
                         $("#" + village_id).html('<option value="0" selected>All</option>');
                     } else {
-                        $("#" + village_id).html('<option value="" selected>Select Village</option>');
-                        $("#" + village_id + "-error").html('No Village available for selected Cluster.').show();
+                        $("#" + village_id).html('<option value="" selected>Select Village/Ward</option>');
+                        $("#" + village_id + "-error").html('No Village/Ward available for selected Cluster.').show();
                     }
 
                 }
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 $("#" + village_id).select({
-                    placeholder: "Select Village"
+                    placeholder: "Select Village/Ward"
                 });
                 $("#" + village_id + "-error").html("Some error occurred. Please try after some time.").show();
             }
         });
     } else {
-        $("#" + village_id).html('<option value="" selected>Select Village</option>');
+        $("#" + village_id).html('<option value="" selected>Select Village/Ward</option>');
     }
 }
 
@@ -715,7 +803,7 @@ function get_villages_by_block(url, block, village_id, selectall, alloption, hab
             }
         }
         $("#" + village_id).select({
-            placeholder: "Villages are loading..."
+            placeholder: "Villages/Wards are loading..."
         });
         
         if (check_status != '0') {
@@ -736,10 +824,12 @@ function get_villages_by_block(url, block, village_id, selectall, alloption, hab
                 if ($.trim(data) != 'failure') {
                     data = $.parseJSON(data);
                     if (data.village != '') {
-                        if (alloption) {
+                        if (alloption == 'no_default') {
+                                //Skipping to add default option in the multi select village because in the select2 it is added as option.
+                        }else if (alloption) {
                             data.village = '<option value="0" selected>All</option>' + data.village;
                         } else {
-                            data.village = '<option value="" selected>Select Village</option>' + data.village;
+                            data.village = '<option value="" selected>Select Village/Ward</option>' + data.village;
                         }
                         $("#" + village_id).html(data.village);
                         $("#" + village_id + "-error").html('').hide();
@@ -747,29 +837,29 @@ function get_villages_by_block(url, block, village_id, selectall, alloption, hab
                         if (selectall) {
                             $("#" + village_id).html('<option value="0" selected>All</option>');
                         } else {
-                            $("#" + village_id).html('<option value="" selected>Select Village</option>');
-                            $("#" + village_id + "-error").html('No Village available for selected Cluster.').show();
+                            $("#" + village_id).html('<option value="" selected>Select Village/Ward</option>');
+                            $("#" + village_id + "-error").html('No Village/Ward available for selected Cluster.').show();
                         }
                     }
                 } else {
                     if (selectall) {
                         $("#" + village_id).html('<option value="0" selected>All</option>');
                     } else {
-                        $("#" + village_id).html('<option value="" selected>Select Village</option>');
-                        $("#" + village_id + "-error").html('No Village available for selected Cluster.').show();
+                        $("#" + village_id).html('<option value="" selected>Select Village/Ward</option>');
+                        $("#" + village_id + "-error").html('No Village/Ward available for selected Cluster.').show();
                     }
 
                 }
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 $("#" + village_id).select({
-                    placeholder: "Select Village"
+                    placeholder: "Select Village/Ward"
                 });
                 $("#" + village_id + "-error").html("Some error occurred. Please try after some time.").show();
             }
         });
     } else {
-        $("#" + village_id).html('<option value="" selected>Select Village</option>');
+        $("#" + village_id).html('<option value="" selected>Select Village/Ward</option>');
     }
 }
 
@@ -808,7 +898,7 @@ function get_villages_by_panchayat(url, panchayat, village_id, selectall, allopt
             }
         }
         $("#" + village_id).select({
-            placeholder: "Villages are loading..."
+            placeholder: "Villages/Wards are loading..."
         });
         if (check_status != '0') {
             check_status = 1;
@@ -833,7 +923,7 @@ function get_villages_by_panchayat(url, panchayat, village_id, selectall, allopt
                         } else if (alloption) {
                             data.village = '<option value="0" selected>All</option>' + data.village;
                         } else {
-                            data.village = '<option value="" selected>Select Village</option>' + data.village;
+                            data.village = '<option value="" selected>Select Village/Ward</option>' + data.village;
                         }
                         $("#" + village_id).html(data.village);
                         $("#" + village_id + "-error").html('').hide();
@@ -841,28 +931,28 @@ function get_villages_by_panchayat(url, panchayat, village_id, selectall, allopt
                         if (selectall) {
                             $("#" + village_id).html('<option value="0" selected>All</option>');
                         } else {
-                            $("#" + village_id).html('<option value="" selected>Select Village</option>');
-                            $("#" + village_id + "-error").html('No Village available for selected Panchayat.').show();
+                            $("#" + village_id).html('<option value="" selected>Select Village/Ward</option>');
+                            $("#" + village_id + "-error").html('No Village/Ward available for selected Panchayat/Municipal.').show();
                         }
                     }
                 } else {
                     if (selectall) {
                         $("#" + village_id).html('<option value="0" selected>All</option>');
                     } else {
-                        $("#" + village_id).html('<option value="" selected>Select Village</option>');
-                        $("#" + village_id + "-error").html('No Village available for selected Panchayat.').show();
+                        $("#" + village_id).html('<option value="" selected>Select Village/Ward</option>');
+                        $("#" + village_id + "-error").html('No Village/Ward available for selected Panchayat/Municipal.').show();
                     }
                 }
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 $("#" + village_id).select({
-                    placeholder: "Select Village"
+                    placeholder: "Select Village/Ward"
                 });
                 $("#" + village_id + "-error").html("Some error occurred. Please try after some time.").show();
             }
         });
     } else {
-        $("#" + village_id).html('<option value="" selected>Select Village</option>');
+        $("#" + village_id).html('<option value="" selected>Select Village/Ward</option>');
     }
 }
 /* End:
@@ -931,7 +1021,7 @@ function get_schools_by_village(url, village, school_id, selectall, alloption, c
                             $("#" + school_id).html('<option value="0" selected>All</option>');
                         } else {
                             $("#" + school_id).html('<option value="" selected>Select School</option>');
-                            $("#" + school_id + "-error").html('No School available for selected Village.').show();
+                            $("#" + school_id + "-error").html('No School available for selected Village/Ward.').show();
                         }
                     }
                 } else {
@@ -939,7 +1029,7 @@ function get_schools_by_village(url, village, school_id, selectall, alloption, c
                         $("#" + school_id).html('<option value="0" selected>All</option>');
                     } else {
                         $("#" + school_id).html('<option value="" selected>Select School</option>');
-                        $("#" + school_id + "-error").html('No School available for selected Village.').show();
+                        $("#" + school_id + "-error").html('No School available for selected Village/Ward.').show();
                     }
 
                 }
@@ -956,9 +1046,10 @@ function get_schools_by_village(url, village, school_id, selectall, alloption, c
     }
 }
 /* End:
- * Function Name: get_schools_by_village
+ * Function Name: get_habitations
  * PM ID: 119820
  */
+
 //Function to get Habitations
 function get_habitations(url, village, habitation_id, selectall, alloption, check_status) {
     if (url != '' && village != '' && habitation_id != '') {
@@ -988,7 +1079,7 @@ function get_habitations(url, village, habitation_id, selectall, alloption, chec
                         if (alloption) {
                             data.habitation = '<option value="0" selected>All</option>' + data.habitation;
                         } else {
-                            data.habitation = '<option value="" selected>Select Tola</option>' + data.habitation;
+                            data.habitation = '<option value="" selected>Select Habitation</option>' + data.habitation;
                         }
                         $("#" + habitation_id).html(data.habitation);
                         $("#" + habitation_id + "-error").html('').hide();
@@ -996,29 +1087,102 @@ function get_habitations(url, village, habitation_id, selectall, alloption, chec
                         if (selectall) {
                             $("#" + habitation_id).html('<option value="0" selected>All</option>');
                         } else {
-                            $("#" + habitation_id).html('<option value="" selected>Select Tola</option>');
-                            $("#" + habitation_id + "-error").html('No Tola available for selected Village.').show();
+                            $("#" + habitation_id).html('<option value="" selected>Select Habitation</option>');
+                            $("#" + habitation_id + "-error").html('No Habitation available for selected Village/Ward.').show();
                         }
                     }
                 } else {
                     if (selectall) {
                         $("#" + habitation_id).html('<option value="0" selected>All</option>');
                     } else {
-                        $("#" + habitation_id).html('<option value="" selected>Select Tola</option>');
-                        $("#" + habitation_id + "-error").html('No Tola available for selected Village.').show();
+                        $("#" + habitation_id).html('<option value="" selected>Select Habitation</option>');
+                        $("#" + habitation_id + "-error").html('No Habitation available for selected Village/Ward.').show();
                     }
 
                 }
             },
             error: function (xhr, ajaxOptions, thrownError) {
                 $("#" + habitation_id).select({
-                    placeholder: "Select Tola"
+                    placeholder: "Select Habitation"
                 });
                 $("#" + habitation_id + "-error").html("Some error occurred. Please try after some time.").show();
             }
         });
     } else {
-        $("#" + habitation_id).html('<option value="" selected>Select Tola</option>');
+        $("#" + habitation_id).html('<option value="" selected>Select Habitation</option>');
+    }
+}
+
+//Function to get_habitations_on_basis_of_user. This function is ti get all habitation which are tagged with the selected village for the logged in user.
+//This is only for Surveyor and Planning officer user and this function is used to get the habitations on change of village on capture household detail page.
+function get_habitations_on_basis_of_user(url, village, habitation_id, selectall, alloption, check_status, user_id, user_type_id) {
+    if (url != '' && village != '' && habitation_id != '' && user_id != '' && user_type_id != '') {
+        
+        $("#" + habitation_id).select({
+            placeholder: "Habitations are loading..."
+        });
+        
+        if (check_status != '0') {
+            check_status = 1;
+        }
+        //Show loader and its overlay
+        $(".loader-overlay").show();
+        $(".loader").show();
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: 'village=' + village + '&check_status=' + check_status + '&user_id=' + user_id + '&user_type_id=' + user_type_id,
+            complete: function () {
+                $(".loader-overlay").hide();
+                $(".loader").hide();
+            },
+            success: function (data) {
+                if ($.trim(data) != 'failure') {
+                    if($.trim(data) != 'no habitation tagged failure'){
+                        data = $.parseJSON(data);
+                        if (data.habitation != '') {
+                            if (alloption) {
+                                data.habitation = '<option value="0" selected>All</option>' + data.habitation;
+                            } else {
+                                data.habitation = '<option value="" selected>Select Habitation</option>' + data.habitation;
+                            }
+                            $("#" + habitation_id).html(data.habitation);
+                            $("#" + habitation_id + "-error").html('').hide();
+                        } else {
+                            if (selectall) {
+                                $("#" + habitation_id).html('<option value="0" selected>All</option>');
+                            } else {
+                                $("#" + habitation_id).html('<option value="" selected>Select Habitation</option>');
+                                $("#" + habitation_id + "-error").html('No Habitation available for selected Village/Ward.').show();
+                            }
+                        }
+                    }else{
+                        if (selectall) {
+                            $("#" + habitation_id).html('<option value="0" selected>All</option>');
+                        } else {
+                            $("#" + habitation_id).html('<option value="" selected>Select Habitation</option>');
+                            $("#" + habitation_id + "-error").html('No Habitation tagged to selected Village/Ward for you.').show();
+                            alert('No Habitation tagged to selected Village/Ward for you.');  //Need to check and change why "#" + habitation_id + "-error" does npot exist in html.
+                        }
+                    }
+                } else {
+                    if (selectall) {
+                        $("#" + habitation_id).html('<option value="0" selected>All</option>');
+                    } else {
+                        $("#" + habitation_id).html('<option value="" selected>Select Habitation</option>');
+                        $("#" + habitation_id + "-error").html('No Habitation available for selected Village/Ward.').show();
+                    }
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                $("#" + habitation_id).select({
+                    placeholder: "Select Habitation"
+                });
+                $("#" + habitation_id + "-error").html("Some error occurred. Please try after some time.").show();
+            }
+        });
+    } else {
+        $("#" + habitation_id).html('<option value="" selected>Select Habitation</option>');
     }
 }
 
@@ -1031,50 +1195,46 @@ function set_user_area_fields(user) {
             //District Officer
             $("#district").attr('disabled', false);
             $("#block").attr('disabled', true);
-            $("#cluster").attr('disabled', true);
-            $("#panchayat").attr('disabled', true);
             $("#village").attr('disabled', true);
-            $("#habitation").attr('disabled', true);
             $("#school").attr('disabled', true);
-        } else if (selected_user.toLowerCase().indexOf('- block level') != -1) {
-            //Block Officer
+        } else if (selected_user.toLowerCase().indexOf('- zone level') != -1 || selected_user.toLowerCase().indexOf('- monitoring officer') != -1) {
+            //Block Officer and Monitoring officer
             $("#district").attr('disabled', false);
             $("#block").attr('disabled', false);
-            $("#cluster").attr('disabled', true);
-            $("#panchayat").attr('disabled', true);
             $("#village").attr('disabled', true);
-            $("#habitation").attr('disabled', true);
-            $("#school").attr('disabled', true);
-        } else if (selected_user.toLowerCase().indexOf('- cluster level') != -1 || selected_user.toLowerCase().indexOf('- monitoring officer') != -1) {
-            //Cluster and Monitoring Officer
-            $("#district").attr('disabled', false);
-            $("#block").attr('disabled', false);
-            $("#cluster").attr('disabled', false);
-            $("#panchayat").attr('disabled', true);
-            $("#village").attr('disabled', true);
-            $("#habitation").attr('disabled', true);
             $("#school").attr('disabled', true);
         } else if (selected_user.toLowerCase().indexOf('- surveyor') != -1 || selected_user.toLowerCase().indexOf('- planning officer') != -1) {
             //Planning Officer and Surveyor
             $("#district").attr('disabled', false);
             $("#block").attr('disabled', false);
-            $("#cluster").attr('disabled', false);
-            $("#panchayat").attr('disabled', false);
             $("#village").attr('disabled', false);
-            $("#habitation").attr('disabled', false);
             $("#school").attr('disabled', false);
         } else {
             $("#district").attr('disabled', false);
             $("#block").attr('disabled', false);
-            $("#cluster").attr('disabled', false);
-            $("#panchayat").attr('disabled', false);
             $("#village").attr('disabled', false);
-            $("#habitation").attr('disabled', false);
             $("#school").attr('disabled', false);
         }
-        
     }
     //EOC: Made changes to enable/disable the area according to the hierarchy on Add/Edit User Area module. By Akash Roshan On 18-November-2020 PM ID: 119820
+}
+
+//Function to make email and contact mandatory for state, district and zone level (Added by Arihant Jain on 19-Oct-2021 PM ID: 125348)
+function set_email_contact_validation(user_type_id) {
+    if (user_type_id != '') {
+        //for state, district and block level user
+        if (user_type_id == '2' || user_type_id == '3' || user_type_id == '4'){
+            $("#email").removeAttr('data-rule-notrequiredemail');
+            $("#contact_no").removeAttr('data-rule-notrequiredmobile');
+            $("#email").attr('data-rule-email', 'true');
+            $("#contact_no").attr('data-rule-mobile', 'true');
+        } else {
+            $("#email").removeAttr('data-rule-email');
+            $("#contact_no").removeAttr('data-rule-mobile');
+            $("#email").attr('data-rule-notrequiredemail', 'true');
+            $("#contact_no").attr('data-rule-notrequiredmobile', 'true');
+        }
+    }
 }
 
 //Functiont o mark notification status as read
@@ -1295,10 +1455,11 @@ function update_dashboard_data(url, type, redirectUrl, tab) {
         
         var district_id = $("#district").val();
         var block_id = $("#block").val();
+        var age_group = $("#agegroup").val();
         $.ajax({
             type: "POST",
             url: url,
-            data: 'district=' + district_id + '&block=' + block_id + '&type=' + type,
+            data: 'district=' + district_id + '&block=' + block_id + '&agegroup=' + age_group + '&type=' + type,
             complete: function () {
                 $(".loader-overlay").hide();
                 $(".loader").hide();
@@ -1316,6 +1477,131 @@ function update_dashboard_data(url, type, redirectUrl, tab) {
     }
 }
 
+function apply_dashboard_filter(url, selection_id, type) {
+    
+    var district_value = 0;
+    var block_value = 0;
+    var age_group_value = '';
+    
+    if (type == 'district'){
+        district_value = selection_id;
+        if ($("#age_group").length > 0) {
+                age_group_value = $("#age_group").val();;
+        }
+    } else if (type == 'block'){
+        district_value = $("#district").val();;
+        block_value = selection_id;
+        if ($("#age_group").length > 0) {
+                age_group_value = $("#age_group").val();;
+        }
+    } else if(type == 'age_group'){
+        age_group_value = selection_id;
+        district_value = $("#district").val();;
+        block_value = $("#block").val();;
+    }
+    
+    var form_start = '<form action="' + url + '" method="post">';
+    var form_end = '</form>';
+
+    var hidden_field = '';
+    hidden_field += '<input type="text" name="district" value="' + district_value + '" />'
+    hidden_field += '<input type="text" name="block" value="' + block_value + '" />'
+        
+    if (age_group_value != '') {
+        hidden_field += '<input type="text" name="age_group" value="' + age_group_value + '" />'
+    }
+
+    if (hidden_field != '') {
+            hidden_field += '<input type="text" name="filter" value="1" />';
+    }
+
+    var form = $(form_start + hidden_field + form_end);
+	
+	/*var form = $('<form action="' + url + '" method="post"></form>');
+    if(district_value == 0){
+        var form = $('<form action="' + url + '" method="post"></form>');
+    }else{
+        var form = $('<form action="' + url + '" method="post">' +
+      '<input type="text" name="filter" value="1" />' +
+      '<input type="text" name="district" value="' + district_value + '" />' +
+      '<input type="text" name="block" value="' + block_value + '" />' +
+      '</form>');
+    }*/
+    
+    $('body').append(form);
+    form.submit();
+}
+
+function apply_oosc_planning_Dashboard_filter(url, selection_id, type) {
+    
+    var district_value = 0;
+    var block_value = 0;
+    var agegroup_value = 0;
+    
+    if(type == 'district'){
+        district_value = selection_id;
+        agegroup_value = $("#agegroup").val();
+    }else if(type == 'block'){
+        district_value = $("#district").val();
+        block_value = selection_id;
+        agegroup_value = $("#agegroup").val();
+    }else if(type == 'agegroup'){
+        district_value = $("#district").val();
+        block_value = $("#block").val();
+        agegroup_value = selection_id;
+    }
+    
+    var form = $('<form action="' + url + '" method="post">' +
+      '<input type="text" name="filter" value="1" />' +
+      '<input type="text" name="district" value="' + district_value + '" />' +
+      '<input type="text" name="block" value="' + block_value + '" />' +
+      '<input type="text" name="agegroup" value="' + agegroup_value + '" />' +
+      '</form>');
+    
+    $('body').append(form);
+    form.submit();
+    
+}
+
+//function added to enable drill-down listing on survey progress dashboard
+function apply_survey_progress_dashboard_filter(url, selection_id, type) {
+    var district_value = 0;
+    var block_value = 0;
+    var village_value = 0;
+    var survey_year = 0;
+    var date_range = 0;
+    
+    if(type == 'district'){
+        district_value = selection_id;
+        survey_year = $("#survey_year").val();
+        date_range = $("#date_range_village_dashboard").val();
+    }else if(type == 'block'){
+        district_value = $("#district").val();
+        block_value = selection_id;
+        survey_year = $("#survey_year").val();
+        date_range = $("#date_range_village_dashboard").val();
+    }else if(type == 'village'){
+        district_value = $("#district").val();
+        block_value = $("#block").val();
+        village_value = selection_id;
+        survey_year = $("#survey_year").val();
+        date_range = $("#date_range_village_dashboard").val();
+    }
+    
+    var form = $('<form action="' + url + '" method="post">' +
+      '<input type="text" name="filter" value="1" />' +
+      '<input type="text" name="district" value="' + district_value + '" />' +
+      '<input type="text" name="block" value="' + block_value + '" />' +
+      '<input type="text" name="village" value="' + village_value + '" />' +
+      '<input type="text" name="survey_year" value="' + survey_year + '" />' +
+      '<input type="text" name="date_range" value="' + date_range + '" />' +
+      '</form>');
+    
+    $('body').append(form);
+    form.submit();
+    
+}
+
 function reset_filter(url) {
     var form = $('<form action="' + url + '" method="post">' +
       '<input type="text" name="reset" value="1" />' +
@@ -1323,3 +1609,279 @@ function reset_filter(url) {
     $('body').append(form);
     form.submit();
 }
+
+//Function to get Assemblies by District through disecodes mapping (Arihant Jain on 09-March-2021)
+function get_assemblies_by_district_through_disecodes(url, district, assembly_id, selectall, alloption, block_id, check_status) {
+    if (url != '' && district != '' && assembly_id != '') {
+        if (block_id != '') {
+            if (selectall) {
+                $("#" + block_id).html('<option value="0" selected>All</option>');
+            } else {
+                $("#" + block_id).html('<option value="0" selected>Select Block</option>');
+            }
+        }
+        $("#" + assembly_id).select({
+            placeholder: "Assemblies are loading..."
+        });
+        
+        if (check_status != '0') {
+            check_status = 1;
+        }
+        //Show loader and its overlay
+        $(".loader-overlay").show();
+        $(".loader").show();
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: 'district=' + district + '&check_status=' + check_status,
+            complete: function () {
+                $(".loader-overlay").hide();
+                $(".loader").hide();
+            },
+            success: function (data) {
+                if ($.trim(data) != 'failure') {
+                    data = $.parseJSON(data);
+                    if (data.assembly != '') {
+                        if (alloption) {
+                            data.assembly = '<option value="0" selected>All</option>' + data.assembly;
+                        } else {
+                            data.assembly = '<option value="" selected>Select Assembly</option>' + data.assembly;
+                        }
+                        $("#" + assembly_id).html(data.assembly);
+                        $("#" + assembly_id + "-error").html('').hide();
+                    } else {
+                        if (selectall) {
+                            $("#" + assembly_id).html('<option value="0" selected>All</option>');
+                        } else {
+                            $("#" + assembly_id).html('<option value="" selected>Select Assembly</option>');
+                            $("#" + assembly_id + "-error").html('No Assembly available for selected District.').show();
+                        }
+                    }
+                } else {
+                    if (selectall) {
+                        $("#" + assembly_id).html('<option value="0" selected>All</option>');
+                    } else {
+                        $("#" + assembly_id).html('<option value="" selected>Select Assembly</option>');
+                        $("#" + assembly_id + "-error").html('No Assembly available for selected District.').show();
+                    }
+
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                $("#" + assembly_id).select({
+                    placeholder: "Select Assembly"
+                });
+                $("#" + assembly_id + "-error").html("Some error occurred. Please try after some time.").show();
+            }
+        });
+    } else {
+        $("#" + assembly_id).html('<option value="" selected>Select Assembly</option>');
+    }
+}
+
+//Function to get Assemblies by District through disecodes mapping (Saurav Choudhary on 16-March-2021)
+function get_cdblocks_by_district_through_disecodes(url, district, cdblock_id, selectall, alloption, block_id, check_status) {
+    if (url != '' && district != '' && cdblock_id != '') {
+        if (block_id != '') {
+            if (selectall) {
+                $("#" + block_id).html('<option value="0" selected>All</option>');
+            } else {
+                $("#" + block_id).html('<option value="0" selected>Select Block</option>');
+            }
+        }
+        $("#" + cdblock_id).select({
+            placeholder: "CD Blocks are loading..."
+        });
+        
+        if (check_status != '0') {
+            check_status = 1;
+        }
+        //Show loader and its overlay
+        $(".loader-overlay").show();
+        $(".loader").show();
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: 'district=' + district + '&check_status=' + check_status,
+            complete: function () {
+                $(".loader-overlay").hide();
+                $(".loader").hide();
+            },
+            success: function (data) {
+                if ($.trim(data) != 'failure') {
+                    data = $.parseJSON(data);
+                    if (data.cdblock != '') {
+                        if (alloption) {
+                            data.cdblock = '<option value="0" selected>All</option>' + data.cdblock;
+                        } else {
+                            data.cdblock = '<option value="" selected>Select CD Block</option>' + data.cdblock;
+                        }
+                        $("#" + cdblock_id).html(data.cdblock);
+                        $("#" + cdblock_id + "-error").html('').hide();
+                    } else {
+                        if (selectall) {
+                            $("#" + cdblock_id).html('<option value="0" selected>All</option>');
+                        } else {
+                            $("#" + cdblock_id).html('<option value="" selected>Select CD Block</option>');
+                            $("#" + cdblock_id + "-error").html('No CD Blocks available for selected District.').show();
+                        }
+                    }
+                } else {
+                    if (selectall) {
+                        $("#" + cdblock_id).html('<option value="0" selected>All</option>');
+                    } else {
+                        $("#" + cdblock_id).html('<option value="" selected>Select CD Block</option>');
+                        $("#" + cdblock_id + "-error").html('No CD Blocks available for selected District.').show();
+                    }
+
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                $("#" + cdblock_id).select({
+                    placeholder: "Select Assembly"
+                });
+                $("#" + cdblock_id + "-error").html("Some error occurred. Please try after some time.").show();
+            }
+        });
+    } else {
+        $("#" + cdblock_id).html('<option value="" selected>Select CD Block</option>');
+    }
+}
+
+
+//Function to get Clusters by Block through disecodes mapping (Arihant Jain on 09-March-2021)
+function get_clusters_by_block_through_disecodes(url, block, cluster_id, selectall, alloption, panchayat_id, check_status) {
+    if (url != '' && block != '' && cluster_id != '') {
+        if (panchayat_id != '') {
+            if (selectall) {
+                $("#" + panchayat_id).html('<option value="0" selected>All</option>');
+            } else {
+                $("#" + panchayat_id).html('<option value="0" selected>Select Panchayat/Municipal</option>');
+            }
+        }
+        $("#" + cluster_id).select({
+            placeholder: "Clusters are loading..."
+        });
+        
+        if (check_status != '0') {
+            check_status = 1;
+        }
+        //Show loader and its overlay
+        $(".loader-overlay").show();
+        $(".loader").show();
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: 'block=' + block + '&check_status=' + check_status,
+            complete: function () {
+                $(".loader-overlay").hide();
+                $(".loader").hide();
+            },
+            success: function (data) {
+                if ($.trim(data) != 'failure') {
+                    data = $.parseJSON(data);
+                    if (data.cluster != '') {
+                        if (alloption) {
+                            data.cluster = '<option value="0" selected>All</option>' + data.cluster;
+                        } else {
+                            data.cluster = '<option value="" selected>Select Cluster</option>' + data.cluster;
+                        }
+                        $("#" + cluster_id).html(data.cluster);
+                        $("#" + cluster_id + "-error").html('').hide();
+                    } else {
+                        if (selectall) {
+                            $("#" + cluster_id).html('<option value="0" selected>All</option>');
+                        } else {
+                            $("#" + cluster_id).html('<option value="" selected>Select Cluster</option>');
+                            $("#" + cluster_id + "-error").html('No Cluster available for selected Block.').show();
+                        }
+                    }
+                } else {
+                    if (selectall) {
+                        $("#" + cluster_id).html('<option value="0" selected>All</option>');
+                    } else {
+                        $("#" + cluster_id).html('<option value="" selected>Select Cluster</option>');
+                        $("#" + cluster_id + "-error").html('No Cluster available for selected Block.').show();
+                    }
+
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                $("#" + cluster_id).select({
+                    placeholder: "Select Cluster"
+                });
+                $("#" + cluster_id + "-error").html("Some error occurred. Please try after some time.").show();
+            }
+        });
+    } else {
+        $("#" + cluster_id).html('<option value="" selected>Select Cluster</option>');
+    }
+}
+
+//Function to get panchayats by block through disecodes mapping (Arihant Jain on 09-March-2021)
+function get_panchayats_by_block_through_disecodes(url, block, panchayat_id, selectall, alloption, village_id, check_status) {
+    if (url != '' && block != '' && panchayat_id != '') {
+        if (village_id != '') {
+            if (selectall) {
+                $("#" + village_id).html('<option value="0" selected>All</option>');
+            } else {
+                $("#" + village_id).html('<option value="0" selected>Select Village/Ward</option>');
+            }
+        }
+        $("#" + panchayat_id).select({
+            placeholder: "Panchayats/Municipals are loading..."
+        });
+        if (check_status != '0') {
+            check_status = 1;
+        }
+        //Show loader and its overlay
+        $(".loader-overlay").show();
+        $(".loader").show();
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: 'block=' + block + '&check_status=' + check_status,
+            complete: function () {
+                $(".loader-overlay").hide();
+                $(".loader").hide();
+            },
+            success: function (data) {
+                if ($.trim(data) != 'failure') {
+                    data = $.parseJSON(data);
+                    if (data.panchayat != '') {
+                        if (alloption) {
+                            data.panchayat = '<option value="0" selected>All</option>' + data.panchayat;
+                        } else {
+                            data.panchayat = '<option value="" selected>Select Panchayat/Municipal</option>' + data.panchayat;
+                        }
+                        $("#" + panchayat_id).html(data.panchayat);
+                        $("#" + panchayat_id + "-error").html('').hide();
+                    } else {
+                        if (selectall) {
+                            $("#" + panchayat_id).html('<option value="0" selected>All</option>');
+                        } else {
+                            $("#" + panchayat_id).html('<option value="" selected>Select Panchayat/Municipal</option>');
+                            $("#" + panchayat_id + "-error").html('No Panchayat/Municipal available for selected Block.').show();
+                        }
+                    }
+                } else {
+                    if (selectall) {
+                        $("#" + panchayat_id).html('<option value="0" selected>All</option>');
+                    } else {
+                        $("#" + panchayat_id).html('<option value="" selected>Select Panchayat/Municipal</option>');
+                        $("#" + panchayat_id + "-error").html('No Panchayat/Municipal available for selected Block.').show();
+                    }
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                $("#" + panchayat_id).select({
+                    placeholder: "Select Panchayat/Municipal"
+                });
+                $("#" + panchayat_id + "-error").html("Some error occurred. Please try after some time.").show();
+            }
+        });
+    } else {
+        $("#" + panchayat_id).html('<option value="" selected>Select Panchayat/Municipal</option>');
+    }
+}
+

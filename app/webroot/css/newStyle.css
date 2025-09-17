@@ -1,0 +1,293 @@
+.reportDetails {
+    display: inline-block;
+    width: 100%;
+    border-bottom: 1px solid #efefef;
+    padding: 5px 0;
+}
+.reportDetails > div {
+    float: left;
+    width: 50%;
+}
+.reportLabel {
+    min-width: 120px;
+    color: #000;
+    font-weight: 500;
+}
+
+.generatedReport {
+    max-width: 400px;
+    margin: 0 auto;
+}
+.reportmodal .modal-header {
+    text-align: left;
+    text-transform: uppercase;
+    border-bottom: 1px solid #eeeded;
+    padding-bottom: 10px;
+}
+.reportValue {
+    text-align: right;
+}
+.navbar-top{
+	    display: inline-block;
+}
+.getChildReportForm {
+    padding-right: 350px;
+}
+.getChildReportFielddetails {
+    position: fixed;
+    right: 20px;
+    width: 330px;
+}
+.fieldsInfo {
+    background: #f7fafe;
+    padding: 10px;
+}
+.unicefLogo {
+    max-width: 410px;
+    max-height: 53px;
+    float: right;
+    padding: 5px 0px;
+}
+.navbar-top {
+    width: 100%;
+}
+.card.stickyHelpdesk {
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px #e2e5e8;
+    border: none;
+    margin-bottom: 30px;
+    transition: all 0.5s ease-in-out;
+}
+.fieldsInfo h4 {
+    font-size: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e5e8;
+}
+.fieldsInfo ul {
+    padding: 0;
+    list-style: none;
+}
+.fielsDetails {
+    background: #eff0f1;
+    padding: 5px;
+    margin-bottom: 5px;
+    display: none;
+}
+.fielsDetails h5 {
+    font-size: 13px;
+    padding-top: 5px;
+	margin: 0;
+    font-weight: 600;
+}
+.fielsDetails p {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+.fielsDetails.active {
+    background: #e1e8fd;
+    border-radius: 4px;
+    outline: #ccc;
+    display: block;
+}
+
+.card.optionDetails {
+    background: #fde9b6;
+    text-align: center;
+    padding: 40px 15px;
+    border: 0px solid #f9f9f9;
+    border-radius: 4px;
+}
+.childOptions {
+    max-width: 900px;
+    margin: 130px auto 130px
+}
+.childStatus{
+	max-width:960px;
+	margin: 0 auto 40px;
+}
+.childStatus .alert .panel-title {
+    margin-bottom: 10px;
+    font-size: 16px;
+    /* text-transform: capitalize; */
+    color: #19666f;
+}
+.childStatus .alert .panel-body {
+    padding: 0;
+}
+.childStatus .alert .panel-title i {
+    font-size: 24px;
+    margin-right: 6px;
+}
+.childStatus .alert ul {
+    padding-left: 22px;
+}
+.childStatus .alert ul li strong {
+    margin-right: 5px;
+}
+.card.optionDetails img {
+    max-width: 100px;
+}
+.card.optionDetails h5 {
+   text-transform: uppercase;
+    color: #fff;
+    background: #ff4f4f;
+    padding: 5px;
+    border-radius: 5px;
+    max-width: 400px;
+    margin: 30px auto 0;
+}
+.card.optionDetails i {
+    font-size: 20px;
+    margin-left: 10px;
+    color: #ffffff;
+}
+.form-details {
+    width: 50%;
+    float: left;
+    padding: 10px 0;
+    
+}
+.form-details-33 {
+    width: 33.33%;
+    float: left;
+    padding: 10px 0;
+    
+}
+.form-details span.dataTitle {
+    font-weight: 500;
+    margin-right: 10px;
+    width: 150px;
+    display: inline-block;
+}
+
+.form-details-33 span.dataTitle{
+    font-weight: 500;
+    margin-right: 10px;
+    width: 120px;
+    display: inline-block;
+}
+
+.form-details.fullWidth{
+	width:100%;
+}
+span.dataValue.badge.badge-success {
+    border-radius: 4px;
+    font-size: 10px;
+	text-transform: uppercase
+}
+.statusReport {
+	    max-width: 960px;
+    margin: 0 auto 40px;
+    margin-bottom: 130px;
+}
+.wizard > .steps > ul > li.done .number {
+    font-size: 0;
+    background-color: #4caf50;
+    border-color: #4caf50;
+    color: #fff;
+}
+.wizard > .steps > ul > li.pending .number {
+    font-size: 0;
+    background-color: #ff4f4f;
+    border-color: #ff4f4f;
+    color: #fff;
+}
+.wizard > .steps > ul > li.pending .number:after {
+    content: '\e9b6';
+    font-family: 'icomoon';
+    display: inline-block;
+    font-size: 24px;
+    line-height: 34px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-transition: all 0.15s ease-in-out;
+    -o-transition: all 0.15s ease-in-out;
+    transition: all 0.15s ease-in-out;
+}
+.wizard > .steps > ul > li.pending a, .wizard > .steps > ul > li.pending a:hover, .wizard > .steps > ul > li.pending a:focus {
+    color: #999999;
+}
+.wizard > .steps > ul > li:before, .wizard > .steps > ul > li:after{
+	background-color: #4caf50;
+}
+.wizard > .steps > ul > li.current .number {
+    font-size: 0;
+    border-color: #ff9800;
+    background-color: #fff;
+    color: #ff9800;
+}
+.middleChildForm{
+	max-width: 960px;
+    margin: 0 auto 40px;
+}
+@media(max-width:769px){
+	.navbar-header img {
+    max-width: 180px;
+}
+.unicefLogo {
+    max-width: 300px;
+    float: right;
+}
+}
+@media(max-width:768px){
+		.heading-elements:not(.not-collapsible), .breadcrumb-elements:not(.not-collapsible) {
+    display: block !important;
+    margin-bottom: 10px;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    padding: 20px;
+}
+.heading-elements-toggle {
+    display: none;
+}
+.page-title.pt-20.pb-20 {
+    text-align: center;
+    padding-right: 0;
+}
+.card.optionDetails {
+    margin-bottom: 30px;
+}
+.childOptions {
+    margin: 0;
+    padding: 50px 20px;
+}
+.heading-btn-group .btn {
+    margin-bottom: 10px;
+    margin-left: 5px !important;
+    margin-right: 5px;
+}
+.form-details {
+    width: 100%;
+}
+}
+@media(max-width:767px){
+	.navbar-header {
+    min-width: 180px;
+}
+.getChildReportFielddetails{display:none;}
+.getChildReportForm {
+    padding-right: 0px;
+}
+}
+@media(max-width:767px){
+	.navbar-header {
+    min-width: 180px;
+}
+
+@media(max-width:530px){
+	.navbar-header img {
+    max-width: 190px;
+}
+
+.unicefLogo {
+    max-width: 130px;
+    padding: 5px 0
+}
+}
+@media(max-width:360px){
+.navbar.navbar-inverse.navbar-fixed-top [class*="col-"] {
+    width: 100%;
+    text-align: center;
+}
+.navbar.navbar-inverse.navbar-fixed-top [class*="col-"] img{margin: 0 auto;float: none;}
+}

@@ -1,4 +1,4 @@
-<?php
+<?php 
     echo $this->element('export');
 ?>
 <form name="OoscAssembly" id="search_assembly" action="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'assemblyList')); ?>" method="post">
@@ -11,7 +11,7 @@
     <span></span>
 </div>
 <input type="hidden" name="excel_export_status_url" id="excel_export_status_url" value="<?php echo $this->Html->Url(array('controller' => 'Users', 'action' => 'excelExportStatus', 'assemblies')); ?>" />
-
+<div class="row min-height-400">
 <div class="panel panel-flat">
     <div class="container-fluid mt-20">
         <div class="row">
@@ -19,26 +19,6 @@
                 <?php
                 //Search Term
                 echo $this->Form->input("search_term", array('class'=>'form-control','label' => 'Search','div' => array('class' => 'form-group'),'value' => isset($assembly_search_details['OoscAssembly']['search_term']) ? $assembly_search_details['OoscAssembly']['search_term'] : ''));
-                ?>
-            </div>
-            <div class="col-md-2">
-                <?php
-                // District
-                $district_options = array('0'=>'All');
-                if (isset($district_options)) {
-                    foreach ($district_details as $district) {
-                        $district_options[$district['OoscDistrict']['od_id']] = $district['OoscDistrict']['od_district_name'];
-                    }
-                }
-                echo $this->Form->input('district', array(
-                        'options' => $district_options,
-                        'class'=>'form-control select',
-                        'id' => 'district',
-                        'label' => 'District',
-                        'div' => array('class' => 'form-group'),
-                        'value' => isset($assembly_search_details['OoscAssembly']['district']) ? $assembly_search_details['OoscAssembly']['district'] : 0
-                    )
-                );
                 ?>
             </div>
             <div class="col-md-2">
@@ -76,9 +56,8 @@
                                 <th>S.No.</th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscAssembly.oa_assembly_name','title' => 'Assembly Name')); ?></th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscAssembly.oa_id','title' => 'Assembly Id')); ?></th>
-                                <th>District Name</th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscAssembly.oa_status','title' => 'Status')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscAssembly.oa_date_added','title' => 'Added On')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscAssembly.oa_date_added','title' => 'Added/Updated On')); ?></th>
                                 <th class='text-center'>Action</th>
                             </tr>
                         </thead>
@@ -97,9 +76,8 @@
                                         <td><?php echo $record_counter; ?></td>
                                         <td><?php echo $result['OoscAssembly']['oa_assembly_name']; ?></td>
                                         <td><?php echo $result['OoscAssembly']['oa_id']; ?></td>
-                                        <td><?php echo $result['OoscDistrict']['od_district_name']; ?></td>
                                         <td><span class="label<?php if($status === true) {echo ' bg-success';}else if($status ===false){ echo ' bg-danger';}?>"><?php echo $status_value; ?></span></td>
-                                        <td><?php echo date("d-M-Y", strtotime($result['OoscAssembly']['oa_date_added'])); ?></td>
+                                        <td><?php echo date("d-M-Y", strtotime($result['OoscAssembly']['oa_date_updated'])); ?></td>
                                         <td class="text-center">
                                             <ul class="icons-list">
                                                 <?php 
@@ -149,6 +127,7 @@
         </div>
     <?php echo $this->element('table_paginator'); ?>
     </div>
-</div>    
+</div>  
+</div>
 </form>
 

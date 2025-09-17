@@ -1,4 +1,4 @@
-<?php
+<?php 
     echo $this->element('export');
 ?>
 <form name="OoscLanguage" id="search_district" action="<?php echo $this->Html->url(array('controller' => 'systems', 'action' => 'languageList')); ?>" method="post">
@@ -11,7 +11,7 @@
     <span></span>
 </div>
 <input type="hidden" name="excel_export_status_url" id="excel_export_status_url" value="<?php echo $this->Html->Url(array('controller' => 'Users', 'action' => 'excelExportStatus', 'languages')); ?>" />
-
+<div class="row min-height-400">
 <div class="panel panel-flat">
     <div class="container-fluid mt-20">
         <div class="row">
@@ -56,7 +56,7 @@
                                 <th>S.No.</th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscLanguage.ol_language_name','title' => 'Language Name')); ?></th>
                                 <th><?php echo $this->element('pagination_sort',array('field'=>'OoscLanguage.ol_status','title' => 'Status')); ?></th>
-                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscLanguage.ol_date_added','title' => 'Added On')); ?></th>
+                                <th><?php echo $this->element('pagination_sort',array('field'=>'OoscLanguage.ol_date_added','title' => 'Added/Updated On')); ?></th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -74,7 +74,7 @@
                                 <td><?php echo $record_counter; ?></td>
                                 <td><?php echo $result['OoscLanguage']['ol_language_name']; ?> </td>  
                                 <td><span class="label<?php if($status === true) {echo ' bg-success';}else if($status ===false){ echo ' bg-danger';}?>"><?php echo $status_value; ?></span></td>
-                                <td><?php echo date("d-M-Y", strtotime($result['OoscLanguage']['ol_date_added'])); ?></td>
+                                <td><?php echo date("d-M-Y", strtotime($result['OoscLanguage']['ol_date_updated'])); ?></td>
                                 <td class="text-center">
                                     <ul class="icons-list">
                                         <?php 
@@ -127,4 +127,5 @@
     <?php echo $this->element('table_paginator'); ?>
     </div>
 </div> 
+</div>
 </form>

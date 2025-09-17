@@ -4,13 +4,13 @@
 			<div><i class="icon-user"></i></div>
 			<span>Identification</span>
 		</li>
+                <li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_planning_status']) && $children_detail['OoscChildrenTempDetail']['ocd_planning_status'] == '1'){?> class="validated" <?php } ?>>
+			<div><i class="icon-stack2"></i></div>
+			<span>Planning for Enrolment</span>
+		</li>
 		<li style="cursor: default;" <?php if(isset($children_detail['OoscHouseholdTempDetails']['ohd_approval_status']) && ($children_detail['OoscHouseholdTempDetails']['ohd_approval_status'] == '2' || $children_detail['OoscHouseholdTempDetails']['ohd_approval_status'] == '3')  ){?> class="validated" <?php } ?> >
 			<div><i class="icon-user-check"></i></div>
 			<span>Data Approval/Disapproval</span>
-		</li>
-		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_planning_status']) && $children_detail['OoscChildrenTempDetail']['ocd_planning_status'] == '1'){?> class="validated" <?php } ?>>
-			<div><i class="icon-stack2"></i></div>
-			<span>Planning for Enrolment</span>
 		</li>
 		<li style="cursor: default;" <?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_enrolment_status']) && $children_detail['OoscChildrenTempDetail']['ocd_enrolment_status'] == '1'){?> class="validated" <?php } ?>>
 			<div><i class="icon-paste2"></i></div>
@@ -28,6 +28,7 @@
 </div>
 
 <form name="form_monitoring" id="form_monitoring" class="validateJs" method="post" enctype="multipart/form-data">
+    <?php echo $this->MyForm->csrfField();?>
     <div class="panel panel-default add-campaign-panel">
         <div class="panel-body">
             <div class="default_layout">
@@ -45,7 +46,7 @@
 
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
-                                <label class="display-block">S.No. of OOSC</label>
+                                <label class="display-block">S.No. of Child</label>
                                 <span class="text-semibold"><?php echo $children_detail['OoscChildrenTempDetail']['ocd_sno']; ?></span>
                             </div>
                         </div>
@@ -69,7 +70,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div class="form-group">
                                 <label class="display-block">Mother's Name</label>
-                                <span class="text-semibold"><?php echo $children_detail['OoscChildrenTempDetail']['ocd_mother_name']; ?></span>
+                                <span class="text-semibold"><?php if(isset($children_detail['OoscChildrenTempDetail']['ocd_mother_name']) && $children_detail['OoscChildrenTempDetail']['ocd_mother_name'] != ''){ echo $children_detail['OoscChildrenTempDetail']['ocd_mother_name']; }else{ echo "N/A"; } ?></span>
                             </div>
                         </div>
 

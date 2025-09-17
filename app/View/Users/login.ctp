@@ -1,101 +1,217 @@
 
 <style>
-    .brandLogo img{max-width: 85px;}
-</style>
+	body.login-container {
+		background: url(../img/login-bg.png) no-repeat;
+		background-size: cover;
+	}
+	.panel.panel-body.login-form {
+		margin-bottom: 0;
+	}
+	.contentDetails {
+		background: rgb(1, 135, 210, 75%);
+		border-radius: 5px;
+		max-width: 900px;
+		margin: 0 auto;
+	}
+	.leftSection {
+		padding: 20px;
+		text-align: center;
+		width: 100%;
+	}
+	.leftSection img {
+		margin: 0 auto;
+	}
+	.leftSection {
+		padding: 20px;
+		text-align: center;
+		width: 100%;
+		height: 430px;
+		vertical-align: middle;
+		display: table;
+	}
+	.leftSectionCell {
+		height: 100%;
+		vertical-align: middle;
+		display: table-cell;
+		padding-top: 22px;
+	}
+	.centerLogo {
+		margin-top: 60px;
+	}
+	.centerLogo p {
+		color: #fff;
+		margin-top: 20px;
+		font-size: 16px;
+	}
+	.panel.panel-body.login-form {
+		margin-bottom: 0;
+		padding: 10px 0;
+		border-radius: 0;
+	}
+	.btn.btn-ornge {
+		background: #eaa130;
+		color: #fff;
+		margin-top: 20px;
+		text-transform: uppercase;
+	}
+	.login-form h5.content-group-lg {
+		text-align: left;
+		margin-top: 0px;
+		padding: 0 10px 10px;
+		border-bottom: 2px solid #ececec;
+		text-transform: uppercase;
+		margin-bottom: 0 !important;
+	}
+	.loginFields {
+		padding: 0 40px;
+	}
+	button.btn.bg-blue.btn-block {
+		background: #2196f3;
+		color: #fff;
+		text-transform: uppercase;
+	}
+	.loginFields .form-control {
+		border: 0;
+		border-bottom: 1px solid #ccc;
+		border-radius: 0;
+	}
+	.loginFields .form-group:first-child {
+		margin-bottom: 10px;
+	}
+	@media (min-width: 769px){
+	.page-container {
+		height: 100vh;
+	}
+	.content-wrapper{
+		vertical-align: middle;
+	}
+	.content {
+		padding: 0 20px 20px 20px;
+	}
 
-<div class="row">
-    
-    <div class="col-lg-9 col-md-9 col-sm-6">
-        <div class="card">
-            <h5 class="card-header">About Us</h5>
-            <div class="card-body">
-                <p class="text-justify">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages.</p>
-                <p class="text-justify">Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source.</p>
-                <div class="row">
-                    <div class="col-lg-8 col-md-8 col-sm-6">
-                        <ul style="list-style-type: circle !important;">
-                            <li>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. </li>
-                            <li>The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.</li>
-                            <li>Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy.</li>
-                            <li>Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).</li>
-                            <li>The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.</li>
-                            <li>Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy.</li>
-                        </ul>
-                    </div>
-                    <div class="col-lg-4 col-md-4 col-sm-6">
-                        <?php echo $this->Html->image('about_us.jpeg', array('class' => 'logo', 'width' => '100%', 'alt' => 'About Us'));?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-3 col-md-3 col-sm-6">
-        <div class="card">
-            <h5 class="card-header">Login</h5>
-            <div class="card-body">
-            <?php
-                echo $this->Form->create('OoscUser', array("id" => "login", 'type' => 'post'));
+	}
+	@media(max-width:769px){
+		body.login-container .page-container{
+			background: url(../img/login-bg.png) no-repeat;
+			background-size: cover;
+		}
+		body.login-container{
+			background: transparent;
+			background-size: cover;
+		}
+	}
+	@media(max-width:760px){
+		.leftSection{height:auto;}
+			.content {
+			padding: 0;
+		}
+		.form-group.login-options {
+			text-align: left;
+		}
+	}
+
+	</style>
+
+<div class="contentDetails">
+	<div class="row">
+		<div class="col-lg-6 col-md-6 col-sm-6">
+			<div class="leftSection">
+				<div class="leftSectionCell">
+					<div class="topLogo">
+						<?php echo $this->Html->image('combine-logo.png', array('class' => 'img-responsive', 'alt' => 'SAMAGRA SHIKSHA'));?>
+					</div>
+					<div class="centerLogo">
+						<?php echo $this->Html->image('text-logo.png', array('class' => 'img-responsive', 'alt' => 'DAHAR'));?>
+						<p>Door to door survey to identify and enroll <br/>Out-of-School Children</p>
+						<a href="http://www.talaashjk.org/about/" target="_blank" class="btn btn-ornge">Know more</a>
+					</div>
+                                        <div class="topLogo">
+                                            <div class="login-development-partner-div">Development Partner<br><div class="login-development-partner-img"><?php echo $this->Html->image('unicef_vector_extra_small.png', array('class' => 'img-responsive', 'alt' => 'Unicef')); ?></div></div>
+                                            <div class="login-powered-by-div">Powered By<br><div class="login-powered-by-img"><?php echo $this->Html->image('velocity_extra_small.png', array('class' => 'img-responsive', 'alt' => 'Velocity')); ?></div></div>
+                                        </div>
+				</div>
+			</div>
+		</div>
+		<div class="col-lg-6 col-md-6 col-sm-6">
+			<!-- Advanced login -->
+			<?php
+			echo $this->Form->create('OoscUser', array("id" => "login", 'type' => 'post', 'autocomplete' => 'off'));
             ?>
-                <div class="login-form">
-                    <div class="text-center">
-                        <!--Added the Logo on the login page. By Akash On 27-Nov-2020-->
-                        <div class="border-slate-300 text-slate-300"><?php echo $this->Html->image('siksha.jpeg', array('class' => 'logo', 'width' => '100%', 'alt' => 'Server Logo'));?></div>
-                        <!--<h5 class="content-group">Login to your account <small class="display-block">Enter your credentials below</small></h5>-->
-                        <?php //echo $this->element('flash'); ?>
-                        <!--<div class="icon-object border-slate-300 text-slate-300"><i class="icon-reading"></i></div>-->
-                        <h5 class="content-group"><small class="display-block">Enter your credentials below</small></h5>
-                    </div>
+				<div class="panel panel-body login-form">
+					<div class="text-center">
+						<h5 class="content-group-lg">Login</h5>
+						<div class="icon-object" style="border:0"><?php echo $this->Html->image('login-icon.png', array('class' => 'img-responsive', 'alt' => 'Login'));?></div>
+						
+					</div>
+					<div class="loginFields">
+					
+						<div class="form-group form-group-material has-feedback has-feedback-left">
+							<label class="control-label">Username</label>
+							<?php
+							//Username //
+							if (isset($_COOKIE["member_login"])) {
+								$username = $_COOKIE["member_login"];
+								echo $this->Form->input("ou_user_name", array('type' => 'text', 'class' => 'form-control', 'label' => false, 'div' => false, 'placeholder' => 'Username', 'data-rule-requiredMin2Max20' => 'true', 'autocomplete' => 'off', 'value' => $username));
+							} else {
+								echo $this->Form->input("ou_user_name", array('type' => 'text', 'class' => 'form-control', 'label' => false, 'div' => false, 'placeholder' => 'Username', 'data-rule-requiredMin2Max20' => 'true', 'autocomplete' => 'off'));
+							}
+							?>
+							<div class="form-control-feedback">
+								<i class="icon-user text-muted"></i>
+							</div>
+						</div>
 
-                    <div class="form-group has-feedback has-feedback-left">
-                        <div class="form-control-feedback">
-                            <i class="icon-user text-muted"></i>
-                        </div>
-                        <?php
-                        //Username //
-                        if (isset($_COOKIE["member_login"])) {
-                            $username = $_COOKIE["member_login"];
-                            echo $this->Form->input("ou_user_name", array('type' => 'text', 'class' => 'form-control', 'label' => false, 'div' => false, 'placeholder' => 'Username', 'data-rule-requiredMin2Max20' => 'true', 'value' => $username));
-                        } else {
-                            echo $this->Form->input("ou_user_name", array('type' => 'text', 'class' => 'form-control', 'label' => false, 'div' => false, 'placeholder' => 'Username', 'data-rule-requiredMin2Max20' => 'true'));
-                        }
-                        ?>
+						<div class="form-group form-group-material has-feedback has-feedback-left">
+							<label class="control-label">Password</label>
+							<?php
+							//Password //
+							echo $this->Form->input("ou_password", array('type' => 'password', 'class' => 'form-control', 'label' => false, 'div' => false, 'placeholder' => 'Password', 'data-rule-mandatory' => 'true', 'autocomplete' => 'off'));
+							?>
+							<div class="form-control-feedback">
+								<i class="icon-lock2 text-muted"></i>
+							</div>
+						</div>
 
-                    </div>
+						<!--<div class="form-group login-options">
+							<div class="row">
+								<div class="col-sm-12">
+									<label class="checkbox-inline">
+										<input type="checkbox" id="remember" name="remember" value="1" checked>
+										Remember me
+									</label>
+								</div>
+							</div>
+						</div>-->
+                                                
+                                                <?php //Added to implement the forget password functionality by Arihant Jain on 29-Sep-2021 (PM ID: 124804) ?>
+                                                <div class="form-group login-options">
+							<div class="row">
+								<div class="col-sm-12">
+                                                                    <a href="<?php echo $this->Html->Url(array("controller" => "users", "action" => "forgetPassword")); ?>" title="Forget Password" data-original-title="Forgot Password">Forgot password?</a>
+								</div>
+							</div>
+						</div>
 
-                    <div class="form-group has-feedback has-feedback-left">
-                        <div class="form-control-feedback">
-                            <i class="icon-lock2 text-muted"></i>
-                        </div>
-                        <?php
-                        //Password //
-                        echo $this->Form->input("ou_password", array('type' => 'password', 'class' => 'form-control', 'label' => false, 'div' => false, 'placeholder' => 'Password', 'data-rule-mandatory' => 'true'));
-                        ?>
-
-                    </div>
-
-                    <div class="">
-                            <div class="checkbox-custom checkbox-primary">
-                                <input type="checkbox" id="remember" name="remember" value="1" checked>
-                                <label class="check" for="remember">Remember me</label>
-                            </div>
-                    </div>
-
-                    <div class="form-group">
-                        <?php
-                        echo $this->Form->submit(
-                                'Sign in', array('class' => 'btn btn-primary btn-block')
-                        );
-                        echo $this->Form->end();
-                        ?>
-
-                    </div>
-
-                </div>
-             <?php
-                        echo $this->Form->end();
-             ?>
-    
-            </div>
-        </div>
-    </div>
+						<div class="form-group">
+							<?php
+							echo $this->Form->submit(
+									'Sign in', array('class' => 'btn bg-primary btn-block')
+							);
+							echo $this->Form->end();
+							?>
+						</div>
+						
+						<!-- Footer -->
+                        <div class="footer text-muted text-center mt-20">
+                            Support Email: <a href="mailto:jktalaash@gmail.com">jktalaash@gmail.com</a><br/>
+                        </div>  
+                        <!-- /footer -->
+					</div>
+				</div>
+			<?php
+			echo $this->Form->end();
+			?>
+		<!-- /advanced login -->
+		</div>
+	</div>
 </div>

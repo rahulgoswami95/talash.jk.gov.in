@@ -81,11 +81,14 @@
                         'class'=>'form-control select',
                         'id' => 'block',
                         'disabled' => $disable_block_id_array,
-                        'label' => 'Block',
+                        'label' => 'Zone',
                         'div' => array('class' => 'form-group'),
                         //Made changes to load the clusters values in dropdown, if admin change the block filter. By Akash Roshan On 05-November-2020 PM ID: 119819
-                        'onchange' =>'get_clusters(\''.$this->Html->url(array("controller" => "systems", "action" => "getClusters")).'\', this.value, \'cluster\', false, true, \'\', 0)',
-                        'value' => isset($children_search_details['OoscChildrenTempDetail']['block']) ? $children_search_details['OoscChildrenTempDetail']['block'] : 0
+                        'value' => isset($children_search_details['OoscChildrenTempDetail']['block']) ? $children_search_details['OoscChildrenTempDetail']['block'] : 0,
+                        'onchange' =>'get_clusters_by_block_through_disecodes(\''.$this->Html->url(array("controller" => "systems", "action" => "getClustersByBlockThroughDisecodes")).'\', this.value, \'cluster\', false, true, \'\', 0);
+                            get_panchayats_by_block_through_disecodes(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByBlockThroughDisecodes")).'\', this.value, \'panchayat\', false, true, \'\', 0);
+                            get_villages_by_block(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByBlock")).'\', this.value, \'village\', false, true, \'\', 0);
+                        ',
                     )
                 );
                 ?>
@@ -121,7 +124,6 @@
                         'disabled' => $disable_cluster_id_array,
                         'label' => 'Cluster',
                         'div' => array('class' => 'form-group'),
-                        'onchange' =>'get_panchayats_by_cluster(\''.$this->Html->url(array("controller" => "systems", "action" => "getPanchayatsByCluster")).'\', this.value, \'panchayat\', false, false, \'\', 0)',
                         'value' => isset($children_search_details['OoscChildrenTempDetail']['cluster']) ? $children_search_details['OoscChildrenTempDetail']['cluster'] : 0
                     )
                 );
@@ -159,9 +161,8 @@
                         'class'=>'form-control select',
                         'id' => 'panchayat',
                         'disabled' => $disable_panchayat_id_array,
-                        'label' => 'Panchayat',
+                        'label' => 'Panchayat/Municipal',
                         'div' => array('class' => 'form-group'),
-                        'onchange' =>'get_villages_by_panchayat(\''.$this->Html->url(array("controller" => "systems", "action" => "getVillagesByPanchayat", $user_mapped_village_string)).'\', this.value, \'village\', false, false, \'\', 0)',
                         'value' => isset($children_search_details['OoscChildrenTempDetail']['panchayat']) ? $children_search_details['OoscChildrenTempDetail']['panchayat'] : 0
                     )
                 );
@@ -178,14 +179,27 @@
                         $village_options[$village['OoscVillage']['ov_id']] = $village['OoscVillage']['ov_village_name'];
                     }
                 }
+                //Village Disable attribute for all except the planning and surveyor user
+                $disable_village_id_array = array();
+                if (isset($user_type_id) && isset($userAreaDetails) && count($userAreaDetails) > 0) {
+                    //Enabling the village except for the admin, state, district, block and monitoring level users.
+                    if (in_array($user_type_id, array( '7', '8'))) {
+                        foreach ($village_options as $id => $value) {
+                            if ($id != $userAreaDetails[0]['OoscUserArea']['oua_village_id']) {
+                                $disable_village_id_array[] = $id;
+                            }
+                        }
+                    }
+                }
                 echo $this->Form->input('village', array(
                         'options' => $village_options,
                         'class'=>'form-control select',
                         'id' => 'village',
-                        'label' => 'Village',
+                        'disabled' => $disable_village_id_array,
+                        'label' => 'Village/Ward',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($children_search_details['OoscChildrenTempDetail']['village']) ? $children_search_details['OoscChildrenTempDetail']['village'] : 0,
-                        'onchange' =>'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,false,\'\')',
+                        'onchange' =>'get_habitations(\''.$this->Html->url(array("controller" => "systems", "action" => "getHabitations")).'\', this.value, \'habitation\',false,true,\'\')',
                     )
                 );
                 ?>
@@ -203,7 +217,7 @@
                         'options' => $habitation_options,
                         'class'=>'form-control select',
                         'id' => 'habitation',
-                        'label' => 'Tola',
+                        'label' => 'Habitation',
                         'div' => array('class' => 'form-group'),
                         'value' => isset($children_search_details['OoscChildrenTempDetail']['habitation']) ? $children_search_details['OoscChildrenTempDetail']['habitation'] : 0
                     )
@@ -245,6 +259,27 @@
                 );
                 ?>
             </div>            
+            <!--added the survey year filter. By Saurav Choudhary on 21-Jan-2022. Task #127326--> 
+            <div class="col-md-2">
+                    <?php
+                    // Year Filter
+                    $year_options = array('0'=>'All');
+                    $current_year = date("Y");
+                    //added changes to start the survey year dropdown from the least available survey year instead of hardcoded value. By Saurav Choudhary on 21-Jan-2022. Task #127326
+                    for ($i = $minimum_survey_year; $i <= $current_year; $i++) {
+                            $year_options[$i] = $i;
+                    }
+                    echo $this->Form->input('survey_year', array(
+                                    'options' => $year_options,
+                                    'class'=>'form-control select',
+                                    'id' => 'survey_year',
+                                    'label' => 'Survey Year',
+                                    'div' => array('class' => 'form-group'),
+                                    'value' => isset($children_search_details['OoscChildrenTempDetail']['survey_year']) ? $children_search_details['OoscChildrenTempDetail']['survey_year'] : 0,
+                            )
+                    );
+                    ?>
+        </div>
         </div>
         <div class="row">
             <!--BOC #115947 neeraj.kumar 19-Feb-2020 , Disability filter added-->
@@ -274,19 +309,22 @@
                         <thead>
                             <tr>
                                 <th>S.No.</th>
+                                <!--BOC: Added new column 'Registration ID' to show ID of each entry, so that it can be used in updating the reported oosc details. By Saurav Choudhary on 09-Apr-2021 PM ID : 121681-->
+                                <th>Registration ID</th>
+                                <!--EOC: Added new column 'Registration ID' to show ID of each entry, so that it can be used in updating the reported oosc details. By Saurav Choudhary on 09-Apr-2021 PM ID : 121681-->
                                 <th>Household Code</th>
                                 <th>Child S.No.</th>
                                 <th>Child Name</th>
                                 <th>Father Name</th>
                                 <th>Mother Name</th>
                                 <th>District Name</th>
-                                <th>Block Name</th>
+                                <th>Zone Name</th>
                                 <?php //BOC: Added the Cluster and Panchayat columns in the children listing page. By Akash Roshan On 05-November-2020 PM ID: 119819?>
                                 <th>Cluster</th>
-                                <th>Panchayat</th>
+                                <th>Panchayat/Municipal</th>
                                 <?php //EOC: Added the Cluster and Panchayat columns in the children listing page. By Akash Roshan On 05-November-2020 PM ID: 119819?>
-                                <th>Village</th>
-                                <th>Tola</th>
+                                <th>Village/Ward</th>
+                                <th>Habitation</th>
                                 <th>DOB</th>
                                 <th>Age</th>
                                 <th>Gender</th>
@@ -311,6 +349,9 @@
                                     <tr>
                                         <?php //BOC: Added validation to show the data if found in the result. Because it was showing "()" on the listing page. By Akash Roshan On 11-November-2020 PM ID: 119819?>
                                         <td><?php echo !empty($record_counter) ? $record_counter : 'NA'; ?></td>
+                                        <!--BOC: Added new column 'Registration ID' to show ID of each entry, so that it can be used in updating the reported oosc details. By Saurav Choudhary on 09-Apr-2021 PM ID : 121681-->
+                                        <td><?php echo !empty($result['OoscChildrenTempDetail']['ocd_id']) ? $result['OoscChildrenTempDetail']['ocd_id'] : 'NA'; ?></td>
+                                        <!--EOC: Added new column 'Registration ID' to show ID of each entry, so that it can be used in updating the reported oosc details. By Saurav Choudhary on 09-Apr-2021 PM ID : 121681-->
                                         <td><?php echo !empty($result['OoscChildrenTempDetail']['ocd_household_code']) ? $result['OoscChildrenTempDetail']['ocd_household_code'] : 'NA'; ?></td>
                                         <td><?php echo !empty($result['OoscChildrenTempDetail']['ocd_sno']) ? $result['OoscChildrenTempDetail']['ocd_sno'] : 'NA'; ?></td>
                                         <td><?php echo !empty($result['OoscChildrenTempDetail']['ocd_child_name']) ? $result['OoscChildrenTempDetail']['ocd_child_name'] : 'NA'; ?></td>
@@ -326,7 +367,7 @@
                                         <?php //EOC: Made changes to show the cluster and panchayat name on the children listing page. And also ID of each area hieararchy as we have to show it along with the name like: PALAMU (2002). By Akash Roshan On 05-November-2020 PM ID: 119819 ?>
                                         <td><?php echo date("d-M-Y", strtotime($result['OoscChildrenTempDetail']['ocd_dob'])); ?></td>
                                         <td><?php echo !empty($result['OoscChildrenTempDetail']['ocd_age']) ? $result['OoscChildrenTempDetail']['ocd_age'] . ' Years' : 'NA'; ?></td>
-                                        <td><?php echo ($result['OoscChildrenTempDetail']['ocd_gender'] == '1') ? 'Male' : 'Female'; ?></td>
+                                        <td><?php echo (($result['OoscChildrenTempDetail']['ocd_gender'] == '1') ? 'Male' : (($result['OoscChildrenTempDetail']['ocd_gender'] == '2') ? 'Female' : 'Transgender')); ?></td>
                                         <td><?php echo !empty($dropdownContentList[$result['OoscChildrenTempDetail']['ocd_marital_status']]) ? $dropdownContentList[$result['OoscChildrenTempDetail']['ocd_marital_status']] : 'NA'; ?></td>
                                         <td><?php echo ($result['OoscChildrenTempDetail']['ocd_is_child_disabled'] == '2') ? 'Yes' : 'No'; ?></td>
                                         <td><?php echo !empty($dropdownContentList[$result['OoscChildrenTempDetail']['ocd_education_status']]) ? $dropdownContentList[$result['OoscChildrenTempDetail']['ocd_education_status']] : 'NA'; ?></td>
@@ -349,9 +390,9 @@
                                         <td><?php echo ($result['OoscChildrenTempDetail']['ocd_enrolled_institute'] == '2') ? 'Yes' : 'No'; ?></td>
                                         <!--Approval Status Column added by Akash on 28-Nov-2020-->
                                         <td><?php echo ($result['OoscHouseholdTempDetails']['ohd_approval_status'] == '1') ? 'Pending for Approval' : (($result['OoscHouseholdTempDetails']['ohd_approval_status'] == '2') ? 'Approved' : 'Disapproved'); ?></td>
-                                        <td><?php echo !empty($result['OoscHouseholdTempDetails']['ohd_surveyor_name']) ? $result['OoscHouseholdTempDetails']['ohd_surveyor_name'] : 'NA'; ?></td>
+                                        <!--<td><?php //echo !empty($result['OoscHouseholdTempDetails']['ohd_surveyor_name']) ? $result['OoscHouseholdTempDetails']['ohd_surveyor_name'] : 'NA'; ?></td>-->
                                         <?php //EOC: Made changes to show the "Enrolled Institute" as Yes/No depenind on it's value. By Akash Roshan On 05-November-2020 PM ID: 119819?>
-<!--                                        <td><?php 
+                                        <td><?php 
                                             //BOC: Made changes to show the surveryor details if found otherwise showing NA. By Akash Roshan On 11-November-2020 PM ID: 119819
                                             if( (!empty($result['ou']['ou_user_first_name']) || !empty($result['ou']['ou_user_first_name']) ) && !empty($result['ou']['ou_user_name'])) {
                                                 echo $result['ou']['ou_user_first_name'] . ' ' . $result['ou']['ou_user_last_name'] . ' (' . $result['ou']['ou_user_name'] . ')';
@@ -359,7 +400,7 @@
                                                 echo 'NA';
                                             }
                                             //EOC: Made changes to show the surveryor details if found otherwise showing NA. By Akash Roshan On 11-November-2020 PM ID: 119819
-                                            ?></td>-->
+                                            ?></td>
                                         <td><?php echo date("d-M-Y", strtotime($result['OoscChildrenTempDetail']['ocd_date_added'])); ?></td>
                                         <?php //EOC: Added validation to show the data if found in the result. Because it was showing "()" on the listing page. By Akash Roshan On 11-November-2020 PM ID: 119819?>
                                         <td class="text-center">
@@ -382,7 +423,7 @@
                                                         <?php //Made changes to directly open the edit children page. By Akash Roshan On 06-November-2020 PM ID: 119819?>
                                                         <li><a href="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'addChildrenInformation', 'edit', $result['OoscChildrenTempDetail']['ocd_household_id'])); ?>"><i class="icon-pencil"></i> Edit</a></li>
                                                         <?php 
-                                                        if(isset($result['OoscHouseholdTempDetails']['ohd_approval_status']) && $result['OoscHouseholdTempDetails']['ohd_approval_status'] == '2') {
+                                                        if(isset($result['OoscHouseholdTempDetails']['ohd_approval_status']) && $result['OoscHouseholdTempDetails']['ohd_approval_status'] == '2' && !in_array($result['OoscChildrenTempDetail']['ocd_education_status'], array(346, 347, 348))) {
                                                             //BOC: Made changes to show the "Add Planning" button only if enrollment is not done. By Akash Roshan On 20-November-2020 PM ID: 119821
                                                             //if($result['OoscChildrenTempDetail']['ocd_enrolment_status'] != '1') {
                                                             ?>
@@ -404,8 +445,8 @@
                                                                     Home Based CWSN Monitoring.
                                                                     Special training Center Monitoring.
                                                                  */
-                                                                //Showing "Normal Monitoring" button except the 274, 275, 276, 281 value of enrolled while enrollment.
-                                                                if(!in_array($result['OoscChildrenTempDetail']['ocd_where_enrol'], array(274, 275, 276, 281))) {
+                                                                //Showing "Normal Monitoring" button except the 274, 275, 276, 281, 370 value of enrolled while enrollment.
+                                                                if(!in_array($result['OoscChildrenTempDetail']['ocd_where_enrol'], array(274, 275, 276, 281, 370))) {
                                                                 ?>
                                                                     <li><a href="<?php echo $this->Html->url(array('controller' => 'survey', 'action' => 'addMonitoringInformation', $result['OoscChildrenTempDetail']['ocd_id'])); ?>"><i class="icon-pencil"></i> Normal Monitoring</a></li>
                                                                 <?php

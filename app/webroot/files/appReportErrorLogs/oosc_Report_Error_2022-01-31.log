@@ -1,0 +1,4 @@
+2022-01-31 08:12:11	API: getUserAreas; RESPONSE: <pre>Array
+(
+)
+	157.37.145.131	/oosc-jammukashmir-demo/api/appReportError	[]	{"language_code":"en","error_in_response":"org.json.JSONException: Value <pre>Array of type java.lang.String cannot be converted to JSONObject","received_response":"API: getUserAreas; RESPONSE: <pre>Array\n(\n)\n"}	org.json.JSONException: Value <pre>Array of type java.lang.String cannot be converted to JSONObject

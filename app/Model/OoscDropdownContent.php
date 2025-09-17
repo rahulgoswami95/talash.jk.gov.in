@@ -33,17 +33,27 @@ class OoscDropdownContent extends AppModel {
     
     public $name = 'OoscDropdownContent';
     public $primaryKey = 'odrc_id';    
-    
+    //Memcached object and variable taken for reference in class - added by Harsh Agarwal on 09-Sep-2021
+    public $memcached = '';
+    public $memCachedRefreshTime = '';
     
     /**
      * Function to get dropdown values by form and language 
      */
     public function getDropdownValues($language_id, $fetch_type, $last_fetch_time) {
+        //Memcached class object created - by Harsh Agarwal on 09-Sep-2021
+        $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+        if ($memCachedStatus == 'ON') {
+            $this->memcached = new Memcached();
+            $this->memcached->addServer("127.0.0.1", Configure::read('MEMCACHED_PORT'));
+            $this->memCachedRefreshTime = Configure::read('MEMCACHED_REFRESH_TIME');
+        }
+        $return = '';
         if (isset($language_id) && !empty($language_id)) {
-            
+
             $conditions = array();
             $conditions['odrc_status'] = 1;
-            
+
             switch ($fetch_type) {
                 case 'full':
                     //No Condition
@@ -55,8 +65,15 @@ class OoscDropdownContent extends AppModel {
                     //No Condition
                     break;
             }
-            
-            return $this->find("all", array(
+            $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+            $memCachedKey = '';
+            if ($memCachedStatus == 'ON') {
+                $memCachedKey = 'get_dropdown_values_' . md5(serialize($language_id . $fetch_type . $last_fetch_time));
+            }
+            if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                $return = $this->memcached->get($memCachedKey);
+            } else {
+                $return = $this->find("all", array(
                     "conditions" => $conditions,
                     "joins" => array(
                         array(
@@ -67,13 +84,18 @@ class OoscDropdownContent extends AppModel {
                         ),
                     ),
                     'fields' => array('OoscDropdownValue.odv_value', 'OoscDropdownValue.odv_language_id', 'OoscDropdownContent.odrc_id', 'OoscDropdownContent.odrc_form_name', 'OoscDropdownContent.odrc_field_name', 'OoscDropdownContent.odrc_value')
-                )
-            );
+                        )
+                );
+                if ($memCachedStatus == 'ON') {
+                    $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                }
+            }
+            return $return;
         } else {
-            return '';
+            return $return;
         }
     }
-    
+
     /**
      * Function to get All Contents
      */
@@ -102,6 +124,34 @@ class OoscDropdownContent extends AppModel {
                     'fields' => array('OoscDropdownValue.odv_value', 'OoscDropdownContent.odrc_id', 'OoscDropdownContent.odrc_value')
                 )
             );
+        }
+    }
+	
+	/**
+     * Function to get dropdown values by language 
+     */
+    public function getDropdownValuesByLanguage($language_id) {
+        if (isset($language_id) && !empty($language_id)) {
+            
+            $conditions = array();
+            $conditions['odrc_status'] = 1;
+			$conditions['OoscDropdownValue.odv_language_id'] = $language_id;
+            
+            return $this->find("all", array(
+                    "conditions" => $conditions,
+                    "joins" => array(
+                        array(
+                            'type' => 'INNER',
+                            'table' => 'oosc_dropdown_values',
+                            'alias' => 'OoscDropdownValue',
+                            'conditions' => array('OoscDropdownValue.odv_field_id = odrc_id')
+                        ),
+                    ),
+                    'fields' => array('OoscDropdownValue.odv_value', 'OoscDropdownValue.odv_field_id')
+                )
+            );
+        } else {
+            return '';
         }
     }
     

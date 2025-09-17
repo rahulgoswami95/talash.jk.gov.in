@@ -1,9 +1,9 @@
 <!-- Main navbar -->
 <div class="navbar-top">
     <div class="navbar navbar-inverse navbar-fixed-top">
-        <div class="col-md-2">
+        <div class="col-md-4">
             <div class="navbar-header">
-                <a class="navbar-brand" href="<?php echo $this->Html->url("/"); ?>">Out - of School Children - Gujarat</a>
+                <a class="navbar-brand" href="<?php echo $this->Html->url("/"); ?>">J&K - TALAASH</a>
                 <ul class="nav navbar-nav visible-xs-block">
                     <li><a data-toggle="collapse" data-target="#navbar-mobile"><i class="icon-tree5"></i></a></li>
                     <li><a class="sidebar-mobile-main-toggle"><i class="icon-paragraph-justify3"></i></a></li>
@@ -11,7 +11,19 @@
             </div>
         </div>
         
-        <div class="col-md-10">
+        <!--<div class="col-md-2" style="padding-top:20px;">
+            <div class="navbar-nav navbar-left">
+                <?php //echo $this->Html->image('ministry_of_education_white_1.png', array('class' => 'img-responsive', 'alt' => 'Shiksha Ka Adhikaar'));?>
+            </div>
+        </div>
+        
+        <div class="col-md-2">
+            <div class="navbar-nav navbar-left">
+                <?php //echo $this->Html->image('siksha.png', array('class' => 'img-responsive', 'width' => '50%', 'alt' => 'Samagra Shiksha'));?>
+            </div>
+        </div>-->
+        
+        <div class="col-md-8">
             <div class="navbar-collapse collapse" id="navbar-mobile"> 
             <ul class="nav navbar-nav navbar-right">
                 <?php
@@ -94,7 +106,7 @@
                         <i class="caret"></i>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-right">
-                        <li><a href="<?php echo $this->Html->Url(array("controller" => "users", "action" => "uploadProfilePhoto")); ?>"><i class="icon-user"></i> Upload Profile Photo</a></li>
+                        <!--<li><a href="<?php echo $this->Html->Url(array("controller" => "users", "action" => "uploadProfilePhoto")); ?>"><i class="icon-user"></i> Upload Profile Photo</a></li>-->
                         <li><a href="<?php echo $this->Html->Url(array("controller" => "users", "action" => "changePassword")); ?>"><i class="icon-lock2"></i> Change Password</a></li>
                         <li><a href="<?php echo $this->Html->url(array('controller'=>'users','action'=>'logout')); ?>"><i class="icon-switch2"></i> Logout</a></li>
                     </ul>

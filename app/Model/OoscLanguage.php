@@ -32,16 +32,53 @@ App::uses('Model', 'Model');
 class OoscLanguage extends AppModel {
     
     public $name = 'OoscLanguage';
-    public $primaryKey = 'ol_id';    
+    public $primaryKey = 'ol_id'; 
+    //Memcached object and variable taken for reference in class - added by Harsh Agarwal on 09-Sep-2021
+    public $memcached = '';
+    public $memCachedRefreshTime = '';
     
     /**
      * Function to get all langauges
      */
     public function getAll($status = '') {
+        //Memcached class object created - by Harsh Agarwal on 09-Sep-2021
+        $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+        if ($memCachedStatus == 'ON') {
+            $this->memcached = new Memcached();
+            $this->memcached->addServer("127.0.0.1", Configure::read('MEMCACHED_PORT'));
+            $this->memCachedRefreshTime = Configure::read('MEMCACHED_REFRESH_TIME');
+        }
+        $return = '';
         if (isset($status) && $status != '') {
-            return $this->find("all", array("conditions" => array("ol_status" => (int) $status)));
+            $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+            $memCachedKey = '';
+            if ($memCachedStatus == 'ON') {
+                $memCachedKey = 'getAll_' . md5(serialize($status));
+            }
+            if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                $return = $this->memcached->get($memCachedKey);
+            } else {
+                $return = $this->find("all", array("conditions" => array("ol_status" => (int) $status)));
+                if ($memCachedStatus == 'ON') {
+                    $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                }
+            }
+            return $return;
         } else {
-            return $this->find("all");
+            $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+            $memCachedKey = '';
+            if ($memCachedStatus == 'ON') {
+                $memCachedKey = 'getAll_' . md5(serialize($status));
+            }
+            if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                $return = $this->memcached->get($memCachedKey);
+            } else {
+                $return = $this->find("all");
+                if ($memCachedStatus == 'ON') {
+                    $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                }
+            }
+            return $return;
         }
     }
     
@@ -49,7 +86,27 @@ class OoscLanguage extends AppModel {
      * Function to get Default Language details
      */
     public function getDefaultLanguage() {
-        $default_language = $this->find("first", array("ol_is_default" => 1, "ol_status" => 1));
+        //Memcached class object created - by Harsh Agarwal on 09-Sep-2021
+        $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+        if ($memCachedStatus == 'ON') {
+            $this->memcached = new Memcached();
+            $this->memcached->addServer("127.0.0.1", Configure::read('MEMCACHED_PORT'));
+            $this->memCachedRefreshTime = Configure::read('MEMCACHED_REFRESH_TIME');
+        }
+        $default_language = '';
+        $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+            $memCachedKey = '';
+            if ($memCachedStatus == 'ON') {
+                $memCachedKey = 'getDefaultLanguage_' . md5(serialize("getDefaultLanguage"));
+            }
+            if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                $default_language = $this->memcached->get($memCachedKey);
+            } else {
+                $default_language = $this->find("first", array("ol_is_default" => 1, "ol_status" => 1));
+                if ($memCachedStatus == 'ON') {
+                    $this->memcached->set($memCachedKey, $default_language, $this->memCachedRefreshTime);
+                }
+            }
         if (isset($default_language) && !empty($default_language)) {
             return $default_language;
         }
@@ -60,8 +117,29 @@ class OoscLanguage extends AppModel {
      * Function to get Language ID by Language Code
      */
     public function getLanguageByCode($language_code) {
+        //Memcached class object created - by Harsh Agarwal on 09-Sep-2021
+        $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+        if ($memCachedStatus == 'ON') {
+            $this->memcached = new Memcached();
+            $this->memcached->addServer("127.0.0.1", Configure::read('MEMCACHED_PORT'));
+            $this->memCachedRefreshTime = Configure::read('MEMCACHED_REFRESH_TIME');
+        }
+        $return = '';
         if (isset($language_code) && !empty($language_code)) {
-            return $this->find("first", array("conditions" => array("ol_language_short_code" => $language_code, "ol_status" => 1)));
+            $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+            $memCachedKey = '';
+            if ($memCachedStatus == 'ON') {
+                $memCachedKey = 'getLanguageByCode_' . md5(serialize($language_code));
+            }
+            if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+                $return = $this->memcached->get($memCachedKey);
+            } else {
+                $return = $this->find("first", array("conditions" => array("ol_language_short_code" => $language_code, "ol_status" => 1)));
+                if ($memCachedStatus == 'ON') {
+                    $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+                }
+            }
+            return $return;
         }
         return '';
     }
@@ -69,17 +147,39 @@ class OoscLanguage extends AppModel {
     /*
      * Function to get district details
      */
-    public function getLanguage($id, $status ='') {
+    public function getLanguage($id, $status = '') {
+        //Memcached class object created - by Harsh Agarwal on 09-Sep-2021
+        $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+        if ($memCachedStatus == 'ON') {
+            $this->memcached = new Memcached();
+            $this->memcached->addServer("127.0.0.1", Configure::read('MEMCACHED_PORT'));
+            $this->memCachedRefreshTime = Configure::read('MEMCACHED_REFRESH_TIME');
+        }
+        $return = '';
         $conditions = array();
-        if(isset($status) && $status !=''){
+        if (isset($status) && $status != '') {
             $conditions['ol_status'] = (int) $status;
         }
         if (isset($id) && !empty($id)) {
             $conditions['ol_id'] = (int) $id;
         }
-        return $this->find('first', array('conditions' => $conditions));
+        $memCachedStatus = Configure::read("MEMCACHED_STATUS");
+        $memCachedKey = '';
+        if ($memCachedStatus == 'ON') {
+            $memCachedKey = 'getLanguage_' . md5(serialize($id.$status));
+        }
+        if ($memCachedStatus == 'ON' && $this->memcached->get($memCachedKey)) {
+            $return = $this->memcached->get($memCachedKey);
+        } else {
+            $return = $this->find('first', array('conditions' => $conditions));
+            if ($memCachedStatus == 'ON') {
+                $this->memcached->set($memCachedKey, $return, $this->memCachedRefreshTime);
+            }
+        }
+        
+        return $return;
     }
-    
+
     /*
     * Function to get States Count
     */
